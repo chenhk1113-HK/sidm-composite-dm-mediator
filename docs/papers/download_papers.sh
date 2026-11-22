@@ -135,6 +135,23 @@ for pair in "2305.13358|2305.13358_lim_2025_normalizing_flows_gaia_dr3.pdf"; do
 done
 cd "$ROOT"
 
+# --- 2026-11-21 (option-1 intake from siidm.docx): inelastic two-state SIDM context round ---
+# Slots [59]-[62]. Cited context only (paper section 9.19); no parameter adopted.
+# Verified via arXiv records; 2604.15006 is a preprint (no journal_ref as of 2026-11-21).
+mkdir -p "$ROOT/docs/papers/verified"
+cd "$ROOT/docs/papers/verified"
+echo ""
+echo "=== Downloading 2026-11-21 inelastic-SIDM intake papers ==="
+for pair in "1612.06681|1612.06681_blennow_2017.pdf" "2010.08562|2010.08562_chua_2020.pdf" "2210.16328|2210.16328_oneil_2023.pdf" "2604.15006|2604.15006_duan_2026.pdf"; do
+  url_id="${pair%%|*}"; out="${pair##*|}"
+  if [ -f "$out" ]; then
+    echo "  [skip] $out already exists"
+  else
+    curl -sL "https://arxiv.org/pdf/${url_id}" -o "$out"
+    echo "  Downloaded ${url_id} -> $out ($(stat -c%s "$out" 2>/dev/null || stat -f%z "$out") bytes)"
+  fi
+done
+
 echo ""
 echo "=== Done ==="
 ls -la "$ROOT/docs/papers/verified/"*.pdf "$ROOT/docs/papers/to_verify/"*.pdf 2>&1 | wc -l

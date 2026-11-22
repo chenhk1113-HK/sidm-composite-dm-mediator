@@ -866,3 +866,20 @@ KB entry: `docs/papers/to_verify/2305.13358_lim_2025_normalizing_flows_gaia_dr3.
 
 1. **For a Sun-local rate, cite 0.32 ± 0.18, not 0.47 ± 0.05.** The 0.47 is only obtained after imposing spherical symmetry to average 15 measurements — an assumption the authors flag, and their own text says the systematic errors on the MAF-derived accelerations are "too large to draw confident conclusions".
 2. **This paper is NOT a SIDM reference.** Text search of the downloaded PDF: `self interacting` 0, `self interaction` 0, `SIDM` 0, `stream` 0. It constrains the Milky Way mass density under collisionless equilibrium. It provides no σ/m constraint, uses no stellar streams, and its title is "…and Gaia DR3" — the "…and Galactic Streams" title given in `kaggle.docx` is a citation error.
+
+## 7.14 INELASTIC TWO-STATE SIDM CONTEXT ROUND (2026-11-21 — the user's "siidm.docx", option 1)
+
+**Intake.** `siidm.docx` asked whether incorporating inelastic SIDM (two nearly-degenerate dark states, mass splitting δ) would raise the project's scientific plausibility, covering: Blennow+Clementz+Herrero-García 2017, the Vogelsberger-group inelastic halo simulations, the Duan/Tsai/Wang cosmology paper, and the LZ high-energy event interpretations. **Owner decision: option 1** — keep the elastic velocity-dependent backbone; inelasticity enters as documented literature context only (§9.19), no δ in the posterior. Decision policy: inelastic adoption requires ≥2 new independent channels (cluster-velocity core-inflation upper bound from [60]; Cloud-9 self-heating survival lower bound; DAO/Lyman-α from [62]) per the n_params-vs-n_channels pre-claim gate.
+
+**Citations verified and added (slots [59]–[62]; PDFs + summaries in `docs/papers/verified/`):**
+
+| Slot | Paper | Verification |
+|---|---|---|
+| [59] | Blennow, Clementz & Herrero-García, JCAP 03 (2017) 048, arXiv:1612.06681 | arXiv record (title/authors, v2 2017-03-29); venue via citing literature; abstract quote "suppressed or even kinematically forbidden" verified verbatim from PDF text layer |
+| [60] | Chua, Dibert, Vogelsberger & Zavala, MNRAS 500, 1531 (2020), arXiv:2010.08562 | arXiv record (submitted 2020-10-16); MNRAS page via citing literature |
+| [61] | O'Neil, Vogelsberger, Heeba, Schutz, Rose, Torrey, Borrow, Low, Adhikari, Medvedev, Slatyer & Zavala, MNRAS 524, 288 (2023), arXiv:2210.16328, doi:10.1093/mnras/stad1850 | arXiv record incl. "accepted to MNRAS" + related DOI |
+| [62] | Duan, Tsai & Wang, arXiv:2604.15006 (2026, v3 2026-11-03) | arXiv record; **no journal_ref as of 2026-11-21 — cite as preprint only** |
+
+**Intake corrections applied before import:** (1) the intake's "Vogelsberger/O'Neil 2020–2024 simulation series" is actually **Chua et al. 2020 [60] and O'Neil et al. 2023 [61]** — no 2024 inelastic halo paper by that group found; (2) the intake's LZ high-energy event paper is already slot **[50]** with KB record — no new slot needed; (3) the intake's "k ≈ 1 h/Mpc cutoff" claim: [62] abstract states the suppression scale as **k > 1 h Mpc⁻¹** — quoted as the paper states it.
+
+**Transfer limits.** [59]'s viable regions are in ITS (m_DM, m_med, δ) space — not transferable to this framework's parameter point without re-derivation. [60]/[61] core-size effects are quoted qualitatively in §9.19 only. Kinematic ladder quoted in §9.19 (½μ_χχv² = 2.2×10⁻³ keV at 28 km/s … 25 keV at 3000 km/s; DM–xenon ≤ 0.29 keV at 230 km/s) computed from constants.py m_χ = 1 GeV, not taken from the intake. No standing number, channel verdict or A.15 accounting changed.
