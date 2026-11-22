@@ -1854,6 +1854,10 @@
         "host_path_lines": 3
       },
       {
+        "path": "docs/evidence/gate_run_inelastic_context_20261121.txt",
+        "host_path_lines": 3
+      },
+      {
         "path": "docs/evidence/gate_run_repair_final_20261115.txt",
         "host_path_lines": 3
       },
@@ -2504,7 +2508,7 @@
     "pinned_source": 3,
     "pinned_exception": 3,
     "historical_frozen_code": 242,
-    "docs_prose": 175,
+    "docs_prose": 176,
     "data_artifact": 75,
     "other": 0
   },
