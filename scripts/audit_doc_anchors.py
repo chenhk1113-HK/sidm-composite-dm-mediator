@@ -163,8 +163,10 @@ EXTERNAL_DOC_REF_RE = re.compile(
 RETIRED_PAPER_SECTIONS = {
     "3.7": "retired in 799f4ef (2026-10-05 R88 paper cleanup); last a "
            "heading at ac1311c (devplan1.docx reviewer refinements)",
-    "9.3": "retired in 799f4ef (2026-10-05 R88 paper cleanup); last a "
-           "heading at 32d720b (v1.11 -> v1.12)",
+    # "9.3" removed 2026-11-21 (housekeeping per the audit's own DEAD-EXEMPTIONS
+    # report): no document cites paper section 9.3 anymore, so the exemption is
+    # dead weight; if a cite ever returns it must now surface as STALE by
+    # re-adding the entry with its re-audit provenance.
     "10.4c": "retired in 10b7552 (2026-10-05 R88 decisive copy-edit); last "
             "a heading at d1a7131",
     "10.4d": "retired in 10b7552 (2026-10-05 R88 decisive copy-edit); last "
