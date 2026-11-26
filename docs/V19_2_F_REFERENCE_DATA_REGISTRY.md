@@ -883,3 +883,38 @@ KB entry: `docs/papers/to_verify/2305.13358_lim_2025_normalizing_flows_gaia_dr3.
 **Intake corrections applied before import:** (1) the intake's "Vogelsberger/O'Neil 2020–2024 simulation series" is actually **Chua et al. 2020 [60] and O'Neil et al. 2023 [61]** — no 2024 inelastic halo paper by that group found; (2) the intake's LZ high-energy event paper is already slot **[50]** with KB record — no new slot needed; (3) the intake's "k ≈ 1 h/Mpc cutoff" claim: [62] abstract states the suppression scale as **k > 1 h Mpc⁻¹** — quoted as the paper states it.
 
 **Transfer limits.** [59]'s viable regions are in ITS (m_DM, m_med, δ) space — not transferable to this framework's parameter point without re-derivation. [60]/[61] core-size effects are quoted qualitatively in §9.19 only. Kinematic ladder quoted in §9.19 (½μ_χχv² = 2.2×10⁻³ keV at 28 km/s … 25 keV at 3000 km/s; DM–xenon ≤ 0.29 keV at 230 km/s) computed from constants.py m_χ = 1 GeV, not taken from the intake. No standing number, channel verdict or A.15 accounting changed.
+
+## 7.15 EUCLID DR1-FOUNDATION STRONG-LENSING INTAKE (2026-11-26 — the user's "euclid1.docx")
+
+**Intake.** `euclid1.docx` reports the Euclid DR1-Foundation release (2026-11-12) — a ~15,000-candidate strong-lens catalogue and the SIDM lensing theory paper arXiv:2611.27249 — and recommends a future-probes outlook paragraph plus one tension-map line, with **no** change to frozen Path F1 / Cloud-9 / Horigome numbers. **Owner instruction executed this round: download the papers concerned into the KB and return an improvement plan.** Paper body edits are NOT yet owner-approved; slots [63]+ are free (census 2026-11-26: draft uses through [62]) and remain unassigned.
+
+**Intake claims checked against primary records (2026-11-26):**
+
+| Claim | Verdict | Source |
+|---|---|---|
+| DR1-Foundation released 2026-11-12, 20 accompanying papers | VERIFIED | ESA release page; DR1 coverage (techtimes); arXiv submission dates 2026-11-11/12 |
+| "~15,000 strong-lens candidates" | VERIFIED, exact: **15,072** (6073 grade A + 8999 grade B; +9010 grade C published) | arXiv:2611.15883 abstract |
+| Grades A/B/C; automated models; Einstein radii | VERIFIED (abstract level) | arXiv:2611.15883 / 2611.15888 abstracts |
+| "~84 double-source-plane candidates" | VERIFIED, exact: **84 candidate double-source-plane lenses**; also >1000 candidate disc lenses | arXiv:2611.15883 abstract |
+| "No DR1 paper yet reports SIDM sigma/m limits or sigma(v) constraints" | NO COUNTEREXAMPLE FOUND (searched astro-ph.CO Euclid-lens titles through 2026-11-24); stated as searched-and-not-found, not proven absent | arXiv API search 2026-11-26 |
+| "15 low-surface-brightness / resolved stellar systems" | **UNVERIFIED** — not checked this round (marginal relevance) | — |
+| "Confirmed lenses with mass models: watch 2027 onward" | **CORRECTED — understates present.** ECLIPSE C already publishes automated modelling of all 15,072 candidates (2026-11-11); 4098/6073 grade A (67.5%) classified as successfully modelled | arXiv:2611.15888 abstract |
+| arXiv:2611.27249 exists; "GGSL cross sections 1.4–2.7 times CDM" | VERIFIED against abstract + body read | arXiv:2611.27249v1 |
+
+**Papers imported (KB rule 8: local PDF + .md + registry entry):**
+
+| Paper | KB location | Read depth |
+|---|---|---|
+| arXiv:2611.27249 Yang, Yang, Hou, Wang, Shu & Tsai 2026, "Baryon-Enhanced Strong Lensing Signatures of SIDM Subhalos" | `verified/2611.27249_yang_2026_baryon_sidm_lensing.{pdf,md}` (1,537,222 B) | Full Letter body + conclusions + appendix anchors (2026-11-26); Table I w-value garbled in extraction, flagged unverified |
+| arXiv:2611.15883 Euclid Collab. 2026, ECLIPSE A: Strong lens catalogue | `to_verify/2611.15883_euclid_collaboration_2026_eclipse_a.{pdf,md}` (19,188,914 B) | Abstract-level only; full read pending |
+| arXiv:2611.15888 Euclid Collab. 2026, ECLIPSE C: Lens modelling | `to_verify/2611.15888_euclid_collaboration_2026_eclipse_c.{pdf,md}` (5,651,999 B) | Abstract-level only; full read pending |
+
+Context watch items (NOT downloaded, cited by arXiv ID only): ECLIPSE B arXiv:2611.15886 (discovery pipeline; grade-A completeness 0.73^-0.15^+0.08), ECLIPSE D arXiv:2611.15877 (photometric redshifts), arXiv:2611.33363 (agentic strong-lens modelling of Euclid Q1 lenses, 2026-11-24).
+
+**Verified numbers from 2611.27249 (body-read, ASCII notation):** models sigma0/m = 20 cm^2/g with w = 500 km/s and sigma0/m = 70 cm^2/g with w = 120 km/s; mean GGSL ratios 1.43–2.34 and 1.45–2.65 over the three most massive TNG300-1 clusters (hosts 5.32e14–1.36e15 Msun; zl = 0.439, zs = 3); six live-star benchmarks on 400 kpc tangential orbits at 1000–1400 km/s; subhalo floor 10^10 Msun. Authors' own caveat on the excess (verbatim): "a reduced, methodology-dependent excess of up to a factor of about 2–3, with its magnitude remaining under debate".
+
+**Lineage (from 2611.27249's own reference list):** its ref [26] is the project's slot [43] arXiv:2305.16176 (Yang, Nadler, Yu & Zhong, JCAP 02 (2024) 032); its ref [18] is project slot [13] arXiv:2102.02375. Co-author **Daneng Yang is the first author of 2305.16176** (arXiv record 2305.16176v3 checked). The paper is a baryonic recalibration of the parametric model the project already implements; code at github.com/MeiwenYang/BaryonicPSIDM.
+
+**Transfer limits.** 2611.27249's lensing-active regime is sigma0/m = 10.7–70 cm^2/g (w = 120–500 km/s) — 2–3 orders above the standing T88.CE MAP sigma/m0 = 0.055 cm^2/g (16/84 [0.062, 0.281]). The **direction** (SIDM + baryons can enhance rather than suppress strong lensing) transfers; the **1.4–2.7 magnitude does not** — importing it to Path F1 would require a dedicated fit at project sigma/m(v) values.
+
+**Euclid channel status unchanged.** Channels 23 (Euclid Q1 strong lensing) and 24 (Euclid Q1 subhalo FORECAST, LensPop/Collett 2015) remain as recorded; **DR1-Foundation is not Q1 data** and is not a measurement of anything the project fits. No standing number, channel verdict or A.15 accounting changed.

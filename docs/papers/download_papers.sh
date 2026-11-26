@@ -152,6 +152,36 @@ for pair in "1612.06681|1612.06681_blennow_2017.pdf" "2010.08562|2010.08562_chua
   fi
 done
 
+# --- 2026-11-26 (euclid1.docx intake): Euclid DR1-Foundation strong-lensing round ---
+# 2611.27249 -> verified/ (full Letter read 2026-11-26, see KB summary).
+# ECLIPSE A/C -> to_verify/ (abstract-level only; full read pending).
+# See registry section 7.15. Context-only, no paper slot assigned.
+mkdir -p "$ROOT/docs/papers/verified" "$ROOT/docs/papers/to_verify"
+cd "$ROOT/docs/papers/verified"
+echo ""
+echo "=== Downloading 2026-11-26 Euclid DR1-Foundation intake (verified/) ==="
+for pair in "2611.27249v1|2611.27249_yang_2026_baryon_sidm_lensing.pdf"; do
+  url_id="${pair%%|*}"; out="${pair##*|}"
+  if [ -f "$out" ]; then
+    echo "  [skip] $out already exists"
+  else
+    curl -sL "https://arxiv.org/pdf/${url_id}" -o "$out"
+    echo "  Downloaded ${url_id} -> $out ($(stat -c%s "$out" 2>/dev/null || stat -f%z "$out") bytes)"
+  fi
+done
+cd "$ROOT/docs/papers/to_verify"
+echo ""
+echo "=== Downloading 2026-11-26 Euclid DR1-Foundation intake (to_verify/) ==="
+for pair in "2611.15883v2|2611.15883_euclid_collaboration_2026_eclipse_a.pdf" "2611.15888v1|2611.15888_euclid_collaboration_2026_eclipse_c.pdf"; do
+  url_id="${pair%%|*}"; out="${pair##*|}"
+  if [ -f "$out" ]; then
+    echo "  [skip] $out already exists"
+  else
+    curl -sL "https://arxiv.org/pdf/${url_id}" -o "$out"
+    echo "  Downloaded ${url_id} -> $out ($(stat -c%s "$out" 2>/dev/null || stat -f%z "$out") bytes)"
+  fi
+done
+
 echo ""
 echo "=== Done ==="
 ls -la "$ROOT/docs/papers/verified/"*.pdf "$ROOT/docs/papers/to_verify/"*.pdf 2>&1 | wc -l

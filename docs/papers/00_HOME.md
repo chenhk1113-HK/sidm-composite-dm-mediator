@@ -166,6 +166,11 @@ Balberg, Shapiro & Inagaki 2002 (astro-ph/0110561, named 11×) and [19] Fischer 
 - v40.6: 2510.05682 with wrong A&A id (corrected in v40.11)
 - v40.6: 2508.20179 with wrong v ~ 1000 km/s (corrected in v40.11)
 
+## Euclid DR1-Foundation strong-lensing intake (2026-11-26, registry §7.15)
+- [[2611.27249 Yang 2026 Baryon-Enhanced SIDM Lensing]] — baryonic extension of [[2305.16176 Yang Parametric 2024]] (slot [43]); GGSL 1.4–2.7x CDM at sigma0/m = 20–70 cm^2/g — direction transferable, magnitude NOT
+- [[2611.15883 Euclid ECLIPSE A 2026]] — 15,072 candidates (6073 A + 8999 B), 84 double-source-plane lenses — TO VERIFY (abstract-level)
+- [[2611.15888 Euclid ECLIPSE C 2026]] — automated models of the same 15,072; 4098 grade A successfully modelled — TO VERIFY (abstract-level)
+
 ## Cross-references
 - See also: `docs/V19_2_F_REFERENCE_DATA_REGISTRY.md` (the canonical registry)
 - See also: `constants.py` (locked values)
