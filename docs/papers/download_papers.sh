@@ -171,8 +171,8 @@ for pair in "2611.27249v1|2611.27249_yang_2026_baryon_sidm_lensing.pdf"; do
 done
 cd "$ROOT/docs/papers/to_verify"
 echo ""
-echo "=== Downloading 2026-11-26 Euclid DR1-Foundation intake (to_verify/) ==="
-for pair in "2611.15883v2|2611.15883_euclid_collaboration_2026_eclipse_a.pdf" "2611.15888v1|2611.15888_euclid_collaboration_2026_eclipse_c.pdf"; do
+echo "=== Downloading 2026-11-26 Euclid DR1-Foundation intake (to_verify/) + Roche 2026 (2611.27249 ref [24]) ==="
+for pair in "2611.15883v2|2611.15883_euclid_collaboration_2026_eclipse_a.pdf" "2611.15888v1|2611.15888_euclid_collaboration_2026_eclipse_c.pdf" "2608.30079v1|2608.30079_roche_2026_ggsl_excess.pdf"; do
   url_id="${pair%%|*}"; out="${pair##*|}"
   if [ -f "$out" ]; then
     echo "  [skip] $out already exists"

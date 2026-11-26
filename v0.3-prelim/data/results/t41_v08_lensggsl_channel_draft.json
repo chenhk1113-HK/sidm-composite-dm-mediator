@@ -1,0 +1,410 @@
+{
+  "script": "t41_v08_lensggsl_baryonic_psidm_channel.py",
+  "seed": 20261126,
+  "upstream_repo": "https://github.com/MeiwenYang/BaryonicPSIDM",
+  "upstream_commit": "34bd48e72de759dd78bebdc485a474a3b204ba0a",
+  "paper": "arXiv:2611.27249v1 (equations read from arXiv HTML5 LaTeX)",
+  "status": "DRAFT channel - not wired into posterior or paper",
+  "validation_A_sigma_eff": {
+    "BM13": {
+      "published": 1.65,
+      "computed": 1.62,
+      "nu_eff_kms": 287.0,
+      "residual_pct": -1.8
+    },
+    "BM12": {
+      "published": 5.0,
+      "computed": 5.311,
+      "nu_eff_kms": 129.1,
+      "residual_pct": 6.2
+    },
+    "BM12_c": {
+      "published": 4.5,
+      "computed": 4.669,
+      "nu_eff_kms": 145.4,
+      "residual_pct": 3.8
+    },
+    "BM11": {
+      "published": 6.5,
+      "computed": 6.319,
+      "nu_eff_kms": 106.8,
+      "residual_pct": -2.8
+    },
+    "BM11_c": {
+      "published": 9.0,
+      "computed": 8.818,
+      "nu_eff_kms": 58.9,
+      "residual_pct": -2.0
+    },
+    "BM10_c": {
+      "published": 8.0,
+      "computed": 8.726,
+      "nu_eff_kms": 60.6,
+      "residual_pct": 9.1
+    }
+  },
+  "validation_B0_tcb": {
+    "BM11_DMO": {
+      "published": 65.8691,
+      "computed": 65.8691,
+      "assumed_sigma": 10.0,
+      "implied_sigma_for_exact_match": 10.0,
+      "residual_pct": 0.0
+    },
+    "BM11_B": {
+      "published": 25.3438,
+      "computed": 25.3438,
+      "assumed_sigma": 10.0,
+      "implied_sigma_for_exact_match": 10.0,
+      "residual_pct": 0.0
+    },
+    "BM11_R2": {
+      "published": 32.2079,
+      "computed": 32.2079,
+      "assumed_sigma": 10.0,
+      "implied_sigma_for_exact_match": 10.0,
+      "residual_pct": 0.0
+    },
+    "BM11_M2": {
+      "published": 11.8922,
+      "computed": 45.5441,
+      "assumed_sigma": 10.0,
+      "implied_sigma_for_exact_match": 38.2973,
+      "residual_pct": 282.973
+    },
+    "BM12_MW": {
+      "published": 8.9547,
+      "computed": 31.8515,
+      "assumed_sigma": 5.0,
+      "implied_sigma_for_exact_match": 17.7848,
+      "residual_pct": 255.696
+    }
+  },
+  "validation_E_gamma_conventions": {
+    "published_gamma_sigma0": {
+      "BM13": -0.0034,
+      "BM12": 0.0025,
+      "BM12_c": 0.0403,
+      "BM11": -0.0285,
+      "BM11_c": 0.0999,
+      "BM10_c": 0.2026
+    },
+    "shipped_order3_computed": {
+      "BM10_c": 198.2709,
+      "BM11_c": 201.0501,
+      "BM12_c": 181.4816,
+      "BM11": 82.2122,
+      "BM12": 173.9291,
+      "BM13": 159.735
+    },
+    "order1_computed": {
+      "BM10_c": 0.2032,
+      "BM11_c": 0.186,
+      "BM12_c": 0.2429,
+      "BM11": -0.0351,
+      "BM12": 0.0025,
+      "BM13": -0.0034
+    }
+  },
+  "validation_D_model_vs_sim_order3": {
+    "BM10_c": {
+      "tcb_gyr": 1.439,
+      "tau_final": 0.3127,
+      "mean_rel_err": 0.217,
+      "final_rel_err": 0.4621,
+      "max_rel_err": 0.4621,
+      "n_snaps": 10
+    },
+    "BM11_c": {
+      "tcb_gyr": 0.56,
+      "tau_final": 0.8927,
+      "mean_rel_err": 0.8125,
+      "final_rel_err": 0.9303,
+      "max_rel_err": 0.9303,
+      "n_snaps": 2
+    },
+    "BM12_c": {
+      "tcb_gyr": 47.412,
+      "tau_final": 0.02,
+      "mean_rel_err": 0.8475,
+      "final_rel_err": 0.9419,
+      "max_rel_err": 0.9419,
+      "n_snaps": 20
+    },
+    "BM11": {
+      "tcb_gyr": 9.906,
+      "tau_final": 0.2928,
+      "mean_rel_err": 0.662,
+      "final_rel_err": 0.7796,
+      "max_rel_err": 0.7796,
+      "n_snaps": 30
+    },
+    "BM12": {
+      "tcb_gyr": 6.786,
+      "tau_final": 0.9283,
+      "mean_rel_err": 0.6411,
+      "final_rel_err": 0.5412,
+      "max_rel_err": 0.7032,
+      "n_snaps": 22
+    },
+    "BM13": {
+      "tcb_gyr": 11.359,
+      "tau_final": 0.1937,
+      "mean_rel_err": 0.7119,
+      "final_rel_err": 0.8201,
+      "max_rel_err": 0.8201,
+      "n_snaps": 23
+    }
+  },
+  "validation_D_model_vs_sim_order1": {
+    "BM10_c": {
+      "tcb_gyr": 1.439,
+      "tau_final": 0.3127,
+      "mean_rel_err": 0.217,
+      "final_rel_err": 0.4621,
+      "max_rel_err": 0.4621,
+      "n_snaps": 10
+    },
+    "BM11_c": {
+      "tcb_gyr": 0.56,
+      "tau_final": 0.8927,
+      "mean_rel_err": 0.8125,
+      "final_rel_err": 0.9303,
+      "max_rel_err": 0.9303,
+      "n_snaps": 2
+    },
+    "BM12_c": {
+      "tcb_gyr": 47.412,
+      "tau_final": 0.02,
+      "mean_rel_err": 0.8475,
+      "final_rel_err": 0.9419,
+      "max_rel_err": 0.9419,
+      "n_snaps": 20
+    },
+    "BM11": {
+      "tcb_gyr": 9.906,
+      "tau_final": 0.2928,
+      "mean_rel_err": 0.426,
+      "final_rel_err": 0.5406,
+      "max_rel_err": 0.5437,
+      "n_snaps": 30
+    },
+    "BM12": {
+      "tcb_gyr": 6.786,
+      "tau_final": 0.9283,
+      "mean_rel_err": 0.3604,
+      "final_rel_err": 0.2042,
+      "max_rel_err": 0.4069,
+      "n_snaps": 22
+    },
+    "BM13": {
+      "tcb_gyr": 11.359,
+      "tau_final": 0.1937,
+      "mean_rel_err": 0.4977,
+      "final_rel_err": 0.6122,
+      "max_rel_err": 0.6122,
+      "n_snaps": 23
+    }
+  },
+  "validation_D_model_vs_sim_0.1rs": {
+    "BM10_c": {
+      "tcb_gyr": 1.439,
+      "tau_final": 0.3127,
+      "mean_rel_err": 0.217,
+      "final_rel_err": 0.4621,
+      "max_rel_err": 0.4621,
+      "n_snaps": 10
+    },
+    "BM11_c": {
+      "tcb_gyr": 0.56,
+      "tau_final": 0.8927,
+      "mean_rel_err": 0.8125,
+      "final_rel_err": 0.9303,
+      "max_rel_err": 0.9303,
+      "n_snaps": 2
+    },
+    "BM12_c": {
+      "tcb_gyr": 47.412,
+      "tau_final": 0.02,
+      "mean_rel_err": 0.8475,
+      "final_rel_err": 0.9419,
+      "max_rel_err": 0.9419,
+      "n_snaps": 20
+    },
+    "BM11": {
+      "tcb_gyr": 9.906,
+      "tau_final": 0.2928,
+      "mean_rel_err": 0.426,
+      "final_rel_err": 0.5406,
+      "max_rel_err": 0.5437,
+      "n_snaps": 30
+    },
+    "BM12": {
+      "tcb_gyr": 6.786,
+      "tau_final": 0.9283,
+      "mean_rel_err": 0.3604,
+      "final_rel_err": 0.2042,
+      "max_rel_err": 0.4069,
+      "n_snaps": 22
+    },
+    "BM13": {
+      "tcb_gyr": 11.359,
+      "tau_final": 0.1937,
+      "mean_rel_err": 0.4977,
+      "final_rel_err": 0.6122,
+      "max_rel_err": 0.6122,
+      "n_snaps": 23
+    }
+  },
+  "gamma_convention_choice": {
+    "mode": "order1",
+    "rationale": "published gamma_sigma,0 values and the fitted gate center gamma*=0.099 are on the log-first-derivative scale; shipped order3 helper saturates the gate on every configuration"
+  },
+  "n_subhalos": 182,
+  "validation_B_ages_gyr": {
+    "median": 5.3,
+    "p16_p84": [
+      2.72,
+      9.02
+    ],
+    "max": 30.17,
+    "n_over_13_gyr": 7,
+    "note": "t_i = tau_pub * t_cb; plausibility check, formation-time scale"
+  },
+  "validation_C_ggsl_proxy": {
+    "proxy_model_B": 0.9536084218033295,
+    "n_selected_SIDM_B": 11,
+    "proxy_model_A": 0.6434219667544512,
+    "n_selected_SIDM_A": 5,
+    "n_selected_CDM": 13,
+    "published_halo1_B": 1.45,
+    "published_halo1_A": 1.51,
+    "note": "isolated-lens proxy, host convergence/shear and the 11-view average omitted; sigma_T proxied by theta_E^2 (calibrated 1.01-1.13 against their Table 1)"
+  },
+  "our_model_scenarios": {
+    "canonical_live": {
+      "R_GGSL": 0.9085751204538441,
+      "R_boot_16_84": [
+        0.7813,
+        1.0871
+      ],
+      "n_selected_SIDM": 13,
+      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
+        0.000283,
+        0.000987,
+        0.001788
+      ],
+      "tau_ours_median": 3.6e-05
+    },
+    "t88ce_MAP_bg": {
+      "R_GGSL": 0.9084534680432957,
+      "R_boot_16_84": [
+        0.7791,
+        1.0686
+      ],
+      "n_selected_SIDM": 13,
+      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
+        0.000298,
+        0.001038,
+        0.001874
+      ],
+      "tau_ours_median": 3.8e-05
+    },
+    "t88ce_p16_bg": {
+      "R_GGSL": 0.90823444162957,
+      "R_boot_16_84": [
+        0.7736,
+        1.0728
+      ],
+      "n_selected_SIDM": 13,
+      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
+        0.000336,
+        0.001167,
+        0.002091
+      ],
+      "tau_ours_median": 4.3e-05
+    },
+    "t88ce_median_bg": {
+      "R_GGSL": 0.9669276181411584,
+      "R_boot_16_84": [
+        0.8154,
+        1.1397
+      ],
+      "n_selected_SIDM": 15,
+      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
+        0.001232,
+        0.004231,
+        0.007242
+      ],
+      "tau_ours_median": 0.000153
+    },
+    "t88ce_p84_bg": {
+      "R_GGSL": 0.9770141480737606,
+      "R_boot_16_84": [
+        0.8556,
+        1.1969
+      ],
+      "n_selected_SIDM": 15,
+      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
+        0.00153,
+        0.005248,
+        0.008952
+      ],
+      "tau_ours_median": 0.000189
+    },
+    "no_peak_nuisance": {
+      "R_GGSL": 0.9085751318785916,
+      "R_boot_16_84": [
+        0.777,
+        1.0811
+      ],
+      "n_selected_SIDM": 13,
+      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
+        0.000283,
+        0.000967,
+        0.001625
+      ],
+      "tau_ours_median": 3.5e-05
+    },
+    "flat_peak_047_floor": {
+      "R_GGSL": 1.0142433744749524,
+      "R_boot_16_84": [
+        0.8505,
+        1.25
+      ],
+      "n_selected_SIDM": 15,
+      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
+        0.002556,
+        0.008757,
+        0.014849
+      ],
+      "tau_ours_median": 0.000316
+    }
+  },
+  "required_boost_scan": {
+    "k_vs_R": {
+      "10": 0.9304668902900933,
+      "100": 0.9444552577138269,
+      "1000": 0.9744536195886059
+    },
+    "k_star_for_R_ge_1.43": null,
+    "note": "k multiplies the whole canonical sigma_eff curve"
+  },
+  "data_point_status": {
+    "published_sidm_prediction_band": [
+      1.43,
+      2.65
+    ],
+    "observed_excess_status": "'a reduced, methodology-dependent excess of up to a factor of about 2-3, with its magnitude remaining under debate' (2611.27249 Sec I, verbatim)",
+    "candidate_excess_source_unverified_identity": "arXiv:2608.30079 Roche, McDonald, Natarajan, Sharon, Dutra, Meneghetti & Vogelsberger 2026 (resolved 2026-11-26 from 2611.27249 ref list; KB to_verify/2608.30079_roche_2026_ggsl_host_dependence.md). Earlier guess arXiv:2309.05799 = Meneghetti+2023 = their ref [21], not [24].",
+    "adoption_gate": "record-only; not a likelihood until the excess magnitude settles"
+  },
+  "limits_declared": [
+    "isolated-lens proxy: host convergence/shear and 11-view average omitted",
+    "sigma_T proxied by theta_E^2 (calibrated to their own Table 1 ratios, residual 1-13%)",
+    "single cluster (TNG300-1 main0 published subhalo CSV), not three clusters",
+    "our sigma(v) treated as angle-integrated transport cross section in the v^5-f average",
+    "posterior scenarios vary background amplitude only; peak amplitude held canonical"
+  ],
+  "wall_time_s": 221.0
+}

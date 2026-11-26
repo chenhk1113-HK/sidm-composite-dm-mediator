@@ -1,0 +1,916 @@
+                                              Draft version September 1, 2026
+                                              Typeset using LATEX twocolumn style in AASTeX7.0.1
+
+arXiv:2608.30079v1 [astro-ph.CO] 30 Aug 2026       Host Dependence and Line-of-Sight Effects on Galaxy-Galaxy Strong Lensing in Clusters
+
+                                              Cian Roche ,1 Michael McDonald ,1 Priyamvada Natarajan ,2, 3 Keren Sharon ,4 Isaque Dutra ,2
+                                                                                    Massimo Meneghetti ,5 and Mark Vogelsberger 1, 6
+
+                                                                              1Department of Physics and Kavli Institute for Astrophysics and Space Research,
+                                                                                         Massachusetts Institute of Technology, Cambridge, MA 02139, USA
+
+                                                                                      2Department of Physics, Yale University, New Haven, CT 06511, USA
+                                                                                   3Department of Astronomy, Yale University, New Haven, CT 06511, USA
+                                                        4Department of Astronomy, University of Michigan, 1085 South University Avenue, Ann Arbor, MI 48109, USA
+                                                      5INAF-Osservatorio di Astrofisica e Scienza dello Spazio di Bologna, Via Piero Gobetti 93/3, 40129 Bologna, Italy
+                                                                               6Fachbereich Physik, Philipps Universita¨t Marburg, D-35032 Marburg, Germany
+
+                                                                                                              ABSTRACT
+
+                                                      The cross section for galaxy-galaxy strong lensing (GGSL) events in galaxy clusters has repeatedly
+                                                   been found to be higher in observations than in cosmological simulations. We revisit this discrep-
+                                                   ancy using updated simulation methodology and investigate the dependence of the GGSL probability,
+                                                   PGGSL, on host-cluster lensing properties, baryonic physics, and correlated and uncorrelated line-of-
+                                                   sight structure. We find that correlated material within  35 cMpc of the cluster along the line of sight
+                                                   enhances PGGSL by a few percent for typical systems and by up to  15% for the most efficient lenses.
+                                                   At fixed cluster mass, dark-matter-only simulations yield GGSL probabilities up to an order of mag-
+                                                   nitude lower than hydrodynamical simulations. We also find a strong dependence on the host-cluster
+                                                   Einstein radius, with an approximate scaling PGGSL  E2 . Matching simulated and observed clusters
+                                                   in both mass and Einstein radius seems to reduce the discrepancy relative to previous comparisons.
+                                                   However, our analysis does not clearly resolve the GGSL discrepancy, as the inferred tension depends
+                                                   strongly on the field-of-view definition: square fields are approximately consistent with simulations,
+                                                   while cluster member-bounded fields yield observed probabilities a factor of  2­3 higher. Until obser-
+                                                   vations and simulations share a matched selection function and matched measurement methodology,
+                                                   the residual tension cannot be cleanly attributed to either astrophysics or cosmology.
+
+                                              Keywords: Strong gravitational lensing (1643) -- Cold dark matter (265) -- Galaxy clusters (584) --
+                                                            Hydrodynamical simulations (767)
+
+                                                                    1. INTRODUCTION                      2026). The field of cluster strong lensing has seen sig-
+                                                                                                         nificant advances in observational resolution and depth
+                                                Galaxy clusters have proven to be a valuable test-       in recent years, with Hubble Space Telescope (HST)
+                                              ing ground for dark matter physics. They provided          programs such as CLASH (Postman et al. 2012), HST
+                                              the first compelling observational evidence for an un-     Frontier Fields (Lotz et al. 2017), GLASS (Schmidt
+                                              seen and dominant matter component (Zwicky 1933,           et al. 2014; Treu et al. 2015), and RELICS (Coe et al.
+                                              2009), have acted as a powerful probe of dark matter       2019). This progress has continued with James Webb
+                                              self-interaction properties in merging systems (Randall    Space Telescope (JWST) programs such as GLIMPSE
+                                              et al. 2008; Robertson et al. 2017), and as gravita-       (Atek et al. 2025), SLICE (Cerny et al. 2026), VENUS
+                                              tional lenses they have been used to constrain the mass    (Fujimoto et al. 2025) and UNCOVER (Bezanson et al.
+                                              distribution of clusters to high precision without assum-  2024), pushing the number of observed multiple image
+                                              ing dynamic equilibrium (Natarajan et al. 2024; Cerny      constraints for a single cluster to as many as  300 (Ri-
+                                              et al. 2025). In addition, they offer a unique oppor-      htarsic et al. 2025). This leap in depth and constraining
+                                              tunity to study the objects behind these lenses (Zitrin    power has enabled the study of fainter and more distant
+                                                                                                         objects than ever before (Welch et al. 2022; Boylan-
+                                              Email: roche@mit.edu                                       Kolchin 2023; Yan et al. 2023; Atek et al. 2023) and has
+2  Roche et al.
+
+allowed for a deeper interrogation of the properties of        Some features of this tension remain to be under-
+dark matter halos on small scales (Keeley et al. 2024;       stood, such as the exact effect of mismatched selection
+Nierenberg et al. 2024; Ephremidze et al. 2025; Gan-         functions and the methodology used to determine the
+non et al. 2025; Perera et al. 2026; Gilman et al. 2026;     mass distribution in observations and simulations. The
+Natarajan et al. 2026).                                      observational GGSL probability estimates are subject
+                                                             to a selection function, and the mass distribution of
+  Recently, a tension has emerged between observations       each observed cluster is reconstructed by modeling the
+and simulations with regard to the lensing properties        gravitational lensing potential from observed strong-
+of member galaxies in clusters. In particular, the total     and weak-lensing evidence, which is subject to gravi-
+cross section for galaxy-galaxy strong lensing (GGSL)        tational lens modeling choices and the availability of
+events within clusters has been identified as significantly  constraints. In contrast, in simulations, one has access
+higher in observations than in simulated clusters, po-       to 3D position information for all star particles, dark
+tentially implying that cluster members in simulations       matter particles, and gas cells, and the projected mass
+are significantly less compact than in reality or that the   distribution can be computed directly. Furthermore,
+distribution in mass or space of subhalos in simulated       limited simulation resolution and gravitational soften-
+clusters is not consistent with observed clusters (Natara-   ing limit the interpretability of the mass distribution
+jan et al. 2017). This was first identified in Meneghetti    below certain mass and length scales (Power et al. 2003;
+et al. (2020) (hereafter M20), after which the depen-        van den Bosch & Ogiya 2018; Roche et al. 2024). While
+dence of the GGSL probability on simulation resolution       observations unavoidably include the effect of all ma-
+and feedback schemes was identified as a potential so-       terial along the line of sight, not only the cluster of
+lution to the reported tension (Robertson 2021; Bah´e        interest, in simulations it is common to extract only the
+2021). However, follow-up studies found that improving       gravitationally bound massive object identified as the
+simulation resolution could not resolve the discrepancy,     cluster to be used as the primary lens. The effect of
+and that while the feedback scheme could make a signif-      line of sight material has been estimated preliminarily
+icant difference to the simulated cross section, adopting    in M20, where it was found to contribute insignificantly
+feedback that significantly reduces the GGSL tension         to the cross section, but this test was limited to sam-
+introduces other tensions with observations, such as the     pled analytic profiles in an assumed unbiased sample
+introduction of very large, bright galaxies not seen in      of the universe, not accounting for correlations between
+observations (Ragagnin et al. 2022; Meneghetti et al.        structures.
+2022, 2023). It was also observed that the redistribu-
+tion of mass within the Einstein radius in a manner            To resolve these problems, it is in principle necessary
+consistent with cold dark matter (CDM) is insufficient       to produce strong lensing mocks from simulated clus-
+to explain the difference between observations and sim-      ters with properties as comparable as possible to the
+ulations (Tokayer et al. 2024; T24). These facts have        observed clusters, including the effect of all line of sight
+been interpreted as a direct challenge to the standard       structure, and to lens model those mocks in precisely
+cosmological paradigm of CDM with a cosmological             the same manner as the observations. This requires
+constant  (Natarajan et al. 2026). It has been demon-        significant lens modeling effort, or an automated lens
+strated in Dutra et al. (2025) that sufficiently steep       modeling pipeline for the simulations that does not yet
+inner density slopes could resolve the tension, but such     exist, and would in any case not match the procedure
+slopes are inconsistent with CDM, even with baryonic         used for modeling observations previously used to study
+contributions, and thus could signal a scenario consis-      the GGSL tension. In this paper, we attempt an up-
+tent with steeper slopes characteristic of core-collapse     dated estimate of the line-of-sight effects using light
+self-interacting dark matter (SIDM) in the observa-          cones generated from cosmological simulations. We ex-
+tions. The strong lensing efficiency of individual cluster   tract information directly from these light cones rather
+member galaxies can be understood as arising from a          than inferring the lensing properties via lens modeling.
+combination of intrinsic properties and additional boost     We also study the dependence of the GGSL probability
+provided by the large-scale cluster environment, and         on the mass and Einstein radius of the host cluster, and
+disentangling these effects is important for understand-     test the status of the tension with a sample of simu-
+ing the underlying dark matter physics. This will be         lated clusters matched in both of these parameters to
+studied in detail in Dutra et al. 2026 (in prep).            observed clusters which have been used to study the
+                                                             GGSL tension in the literature.
+                           GGSL Host and Line of Sight Dependence                                                                   3
+
+Table 1. Observed clusters used to determine the GGSL probability. Parameters are as follows, from left to right: (1)
+
+the object identifier, (2) the cluster redshift z, (3) the redshift range used to define cluster membership z, (4) the
+
+effective Einstein radius E, (5) the mass definition used to report the inferred cluster mass, (6) the cluster mass, where
+ means the estimate comes from a different strong lens model than the one used to measure the GGSL probability, (7)
+the GGSL probability with a 200 square field of view (Tokayer et al. 2024), (8) the GGSL probability with the bounding
+curve field of view, with median square root area of  160 (Meneghetti et al. 2023). (9) Reference for the lens model.
+A source plane redshift of zs = 6 is used for columns 4, 7, and 8. GGSL probabilities are reported in units of 10-6.
+
+    Object     z    z         E []            Mass Type            Mass [1015 M]   PGGSL,    PGGSL,b                  Model
+                                                                                      856
+ Abell 2744  0.308  0.040  26.03-+00..2191  Menc(1.3 Mpc)                  2.2        361   1782-+533477     Mahler et al. (2018)
+Abell S1063  0.346  0.027  36.79-+00..3445       M200c                2.03 ± 0.67     343   1772+-731936   Bergamini et al. (2019)
+MACS J0416   0.397  0.028  31.31+-00..2325       M200c                1.04 ± 0.22     1168  1449+-624683   Bergamini et al. (2023)
+MACS J1206   0.439  0.028  33.19-+00..2185       M200c                1.59 ± 0.36     452   5456-+9190273  Bergamini et al. (2019)
+ PSZ1 G311   0.443  0.024  34.69+-00..6092                          0.200 ± 0.001           3074-+2231103  Pignataro et al. (2021)
+                                            Menc(200 kpc)
+
+  The remainder of this paper is structured as follows:            were also selected for possessing large amounts of lens-
+in Sec. 2 we outline the sample of observed clusters               ing evidence, which is related to several properties of
+(Sec. 2.1) and simulated data (Sec. 2.2) we will use               the clusters including their mass, elongation along the
+to study the GGSL discrepancy. In Sec. 3 we outline                line of sight, and their concentration (Natarajan et al.
+the definition and computation of the GGSL probabil-               2024). This results in a complicated selection function
+ity, and in Sec. 4 we examine the dependence of that               that we do not attempt to reproduce in the simulations;
+probability on the properties of the cluster (Sec. 4.1),           future work utilizing a sample of observed cluster lens
+correlated and uncorrelated structure along the line of            models with a well-understood selection function, such
+sight (Sec. 4.2), and the inclusion or exclusion of baryons        as the sample of SPT clusters observed by the Gladders
+(Sec. 4.3). We then determine the status of the tension            (2017) HST/SNAP program (Remolina Gonzalez 2021)
+in this data in Sec. 4.4. We conclude in Sec. 5 with               or the SLICE survey (Mahler et al. 2024; Cerny et al.
+recommendations for future work that will aid in miti-             2026), would significantly improve the reliability of the
+gating systematics and establishing a more robust mea-             observation-simulation comparison.
+sure of the GGSL discrepancy. We use the cosmological
+parameters of Planck Collaboration et al. (2016) for all             We collect the properties of the observed sample in
+computations, unless otherwise stated.                             Table 1, which contains much of the information of Ta-
+                                                                   ble 1 in Meneghetti et al. (2023) and Table 1 in Tokayer
+                              2. DATA                              et al. (2024). The mass of MACS J0416 has been quoted
+                                                                   as M132c = (1.3 ± 0.3) × 1015 M by Umetsu et al.
+                        2.1. Observations                          (2016), as noted in Tokayer et al. (2024), but here we
+                                                                   report the Bergamini et al. (2019) model mass because
+  For our observational comparisons, we include the                an M200c estimate is available for that model. Addi-
+GGSL probability measurements of Meneghetti et al.                 tionally, Mahler et al. (2018) does not report uncertain-
+(2023) and Tokayer et al. (2024)7. A part of this                  ties on the enclosed mass for Abell 2744, but Jauzac
+sample comprises the "reference sample" of M20 ­                   et al. (2016) determine with weak lensing that the mass
+MACS J1206.2-0847 (MACS J1206), MACS J0416.1-                      enclosed within the same radius is Menc(1.3 Mpc) =
+2403 (MACS J0416), and Abell S1063 ­ which were                    (2.3 ± 0.1) × 1015 M. All observed mass models used
+selected on the basis of having well-constrained lens              here are parametric and have been constrained using
+models and available stellar kinematics of galaxy cluster          Lenstool (Jullo et al. 2007; Kneib et al. 2011), an open-
+members. In addition to the M20 reference sample ob-               source code commonly used to invert the lens equation
+jects, Abell 2744 and PSZ1-G311.65-18.48 (PSZ1 G311)               for cluster lenses.
+are included, again with stellar kinematics data to con-
+strain the properties of the cluster members in the lens                                 2.2. Simulation Data
+models. In addition to stellar kinematics these clusters
+                                                                     For the theoretical predictions, we make use of two
+ 7 We use the dual-Pseudo-Isothermal-Elliptical models from this   suites of cosmological simulations with different and
+    paper, as the truncated NFW results are intended to boost the  complementary strengths: one with a large number of
+    GGSL probability.
+4  Roche et al.
+
+massive cluster zoom-in simulations, and another with         minimum adaptive gas softening length is 0.25 ckpc h-1.
+a uniform box that can be used to construct light cones.
+We describe each set of simulation data below.                  We construct the TNG300-1 light cones according to
+                                                              the simulated cluster strong lensing pipeline described
+                        2.2.1. TNG-Cluster                    in Roche et al. (2026) (hereafter R26). This method
+                                                              uses all snapshots of a parent simulation between some
+  For generating a large number of massive cluster            minimum and maximum redshifts zmin and zmax to gen-
+lens planes without including correlated or uncorre-          erate source and lens planes along a line of sight, with
+lated structure along the line of sight, we use the suite     a large group (cluster) at some redshift z, chosen to
+of cluster zoom-in simulations TNG-Cluster (Nelson            match observed strong lensing cluster redshifts. When
+et al. 2024). These simulations were initially run in a       discussing the dependence of GGSL on the inclusion of
+low-resolution, dark matter only box with side length         correlated structure, the midpoint in redshift between
+(1 Gpc), in which 352 massive cluster targets were iden-      the snapshot at z and its neighboring snapshots are
+tified. These regions were then re-simulated with higher      used as bounds along the line of sight, resulting in
+resolution and the IllustrisTNG galaxy formation model        z  0.02 and a corresponding thickness in comoving
+(Pillepich et al. 2017a). The resulting clusters span a       distance of  ±35 cMpc in these tests. When comput-
+mass range from roughly 1014 M to 1015.5 M, but with          ing GGSL in TNG, we select only those groups with
+a mass function weighted toward larger objects. These         M200c > 3 × 1014 M, a lower cut than used for TNG-
+objects are conducive to the present analysis, as the ob-     Cluster. This results in 18 objects at z = 0.38.
+served clusters we will compare to are very massive or
+elongated along the line of sight, resulting in a large Ein-    The cosmology used in both TNG and TNG-Cluster
+stein radius (Table 1). The mass resolution of the dark       is that of Planck Collaboration et al. 2016 with param-
+matter particles in TNG-Cluster is 6.1×107 M and the          eters m = CDM + b = 0.3089, b = 0.0486,  =
+mean baryonic cell mass is 1.2 × 107 M, with a gravita-       0.6911, 8 = 0.8159, ns = 0.9667, h = 0.6774. All mass
+tional softening of 1.48 kpc for the dark matter and star     planes are computed from the simulation particles us-
+particles, with a minimum adaptive softening for the gas      ing the plane creation pipeline described in R26, which
+of 370 pc. For the results discussed in Sec. 4, we select     involves smoothing particles of a given species accord-
+only those groups for which M200c > 5 × 1014 M at the         ing to the local density of that species onto a grid. We
+redshift of the chosen snapshot (which always matches         use the fiducial axis ratios for the box remapping, as
+the redshift of the primary lens in lensing computations      described in R26, resulting in zmax = 4.2 for the light
+z). This results in 142 objects at z = 0.38.                  cones. We include only groups with a mass of at least
+                                                              200 times the dark matter particle mass of the simu-
+                        2.2.2. IllustrisTNG                   lation in the mass planes, and we use 64 nearest neigh-
+                                                              bors for the smoothing length computation for dark mat-
+  The TNG-Cluster simulations are not well-suited             ter, 32 neighbors for star particles, and the smoothing
+for testing the impact of correlated and uncorrelated         lengths for gas cells are computed from the cell volumes
+structure, since the material outside of re-simulation        Vcell as (3Vcell/4)1/3.
+regions is low-resolution and runs without hydrody-
+namics. Therefore, for these tests, we instead make use                             3. METHODOLOGY
+of the uniform hydrodynamical simulations on which
+TNG-Cluster is based, namely IllustrisTNG (TNG;                                   3.1. Lensing Formalism
+Springel et al. 2017; Pillepich et al. 2017b; Marinacci
+et al. 2018; Naiman et al. 2018; Nelson et al. 2021). We        We first review the formalism we will use to describe
+construct light cones from the TNG300-1 box, which is         the lensing variables. See Meneghetti (2022) for a more
+the highest-resolution variant of the largest TNG box         detailed overview. Given an assumed "thin" lens at red-
+and therefore contains the most relevant cluster lens         shift z with surface mass density , and a source plane
+objects for comparison with our observations, but no-         at redshift zs, one may compute the dimensionless sur-
+tably contains significantly fewer massive clusters than      face mass density, or "convergence"
+TNG-Cluster. TNG300-1 was run in a 205 Mpc h-1
+box, uses 25003 dark matter particles and an identi-          =  ()    ,  where  crit  =   c2    Ds  (1)
+cal initial number of gas particles, a baryonic mass                                      4G   DDs
+resolution of 7.6 × 106 M h-1 and DM mass resolu-                crit
+tion of 4.0 × 107 M h-1. The gravitational softening
+length of the stars and DM is 1 kpc h-1 at z = 0 and the      which depends on the vector position on the image plane
+                                                               = (1, 2) and is defined in terms of the cosmology-
+
+                                                              dependent angular diameter distances between the ob-
+                                          GGSL Host and Line of Sight Dependence           5
+
+server and source (Ds), the observer and lens (D), and                to the source plane produces the so-called "caustics" for
+the lens and source (Ds). The lensing potential  then                 this primary lens. We define the "effective Einstein ra-
+satisfies the Poisson equation                                        dius" of a tangential critical curve with area Acrit in the
+                                                                      image plane as
+                         2 = 2().                              (2)
+                                                                                  Acrit ,
+The Jacobian A for the transformation from points on                  E =                  (9)
+the source plane  = (1, 2) to points on the image
+                                                                      which is interpretable as an exact radius in the case of
+plane can be written as                                               axially symmetric mass distributions.
+
+                 Aij  =  i      =  ij  -   2                   (3)      Generalizing this to the case where matter is dis-
+                         j                         .                  tributed at multiple redshifts typically involves the ap-
+                                                                      proximation of multi-plane lensing, in which the deflec-
+                                          ij                          tion of light at any given plane depends on the deflec-
+                                                                      tions at all planes before it. We will not describe the
+The convergence is recovered via the trace of the Jaco-               formalism here, but instead direct the reader to other
+                                                                      previously published resources (Schneider et al. 1992;
+bian, since tr(A) = 2 - 2 = 2(1 - ), and the "shear"                  Petkova et al. 2014). In this paper, we will frequently
+                                                                      discuss both single-plane lenses and multi-plane lenses
+tensor  is  the  trace-free  part  S   =     A-  1    tr(A)I2  where  with  70 planes distributed throughout a light cone.
+                                                 2
+
+I2 is the identity matrix in 2 dimensions. This can be
+
+expressed in matrix form as
+
+                 S=         -1() -2()
+                            -2() 1()
+
+where
+
+                 1()  :=     1  2 2                            (4)      3.2. The Galaxy-Galaxy Strong Lensing Probability
+                             2  12 - 22                        (5)
+                                                         12 + 22        The lensing efficiency of member galaxies in galaxy
+                 2()  :=      2        =   2                          clusters depends on several factors, such as the shape of
+                             12           21                          their density profile, the properties of their environment,
+                                                                      and the redshifts of the cluster and source planes. The
+If we then define the shear magnitude  =                              shape of the inner density profile in the cores of galax-
+and rewrite the Jacobian as                                           ies is a powerful probe of the properties of dark matter
+                                                                      (Navarro et al. 1996; de Blok 2010; Bull et al. 2016; Bul-
+            A = 1 -  - 1 -2                           ,        (6)    lock & Boylan-Kolchin 2017), and strong gravitational
+                         -2 1 -  + 1                                  lensing has proven a valuable tool in studying the mass
+                                                                      distribution of galaxies on  10 kpc scales (Treu 2010;
+we can compute the magnification as                                   Shajib et al. 2024). The galaxy-galaxy strong lensing
+                                                                      probability is an aggregate metric of the lensing power
+                         1                1                    (7)    of all galaxy-scale members of a galaxy cluster, defined
+                 µ = detA = (1 - )2 - 2                               as follows.
+
+We can now identify the "critical curves" in the image                  Once the critical curves of a cluster lens have been
+plane where the magnification diverges, i.e. the inverse              identified (for some source plane redshift zs), to be
+magnification is zero                                                 consistent with the literature we consider only those
+                                                                      critical curves with an effective Einstein radius 0.5 <
+            µ-1 = (1 -  - )(1 -  + ) = 0                       (8)    E <3.0 , chosen to select for galaxy cluster mem-
+                                                                      bers. The upper limit excludes large merging/infalling
+which occurs where  +  = 1 (the "tangential" criti-                   groups, or very large member galaxies produced in the
+cal curves) or  -  = 1 (the "radial" critical curves).                simulations which do not appear to have a counter-
+For a smooth isolated lens, the condition to be "super-               part in the observations and dominate the GGSL signal
+critical" (that is, to produce critical curves, and hence             (Meneghetti et al. 2022, 2023; M22, M23). We examine
+caustics and multiple images) is that there exists a re-              the presence of large-E critical curves in the observa-
+gion of nonzero area within which µ < 0 (Schneider et al.             tions and simulations considered here in Sec. 4. The
+1992, Sec. 5.4.3).8 Mapping each of these curves back                 lower limit is used to ensure that included objects and
+                                                                      their corresponding curves are well-resolved in simula-
+8 Intuitively, the inverse magnification µ-1 = det A is a smooth      tions, and well-constrained in observations. We denote
+                                                                      the areas of the corresponding caustic curves as i. We
+  function that tends to unity far from the lens and vanishes
+  on the critical curves. If µ-1 < 0 on some region, continuity
+
+  therefore guarantees that this region is bounded by a locus
+  µ-1 = 0, i.e. by a critical curve.
+6                               Roche et al.
+
+then define the galaxy-galaxy strong lensing cross sec-     properties of the host can be of significant importance
+tion for this cluster to be                                 to the measured GGSL cross section, since a larger en-
+                                                            vironmental convergence can boost subcritical galaxy
+   GGSL := i, 0.5 < E,i < 3.0.  (10)                        members to criticality or raise their Einstein radii above
+                                                            the lower E cut in the GGSL cross section definition
+                        i                                   (Eq. 10). In Fig. 1 (left) we show the GGSL proba-
+                                                            bilities at zs = 6 for both the observed lens models
+  The corresponding GGSL probability is obtained by         (Sec. 2.1) and simulated data (Sec. 2.2). The simula-
+normalizing this summed source plane area by the area       tions utilize only the cluster group for the mass map
+of the field of view, mapped back to the source plane.      and do not include correlated structure or uncorrelated
+                                                            structure along the line of sight. The GGSL probability
+   PGGSL  =  GGSL .             (11)                        for some clusters is effectively zero, and these objects do
+             FOV                                            not appear on the plot (4 objects of 18 in TNG300-1,
+                                                            for example), though such clusters are likely not com-
+In recent works, the source plane field of view FOV         parable to lensing-selected observations.
+is computed differently in observations and simulations
+(Meneghetti et al. 2022, 2023). In simulations, the field     The most apparent feature of this comparison is that
+of view used to compute the mass distribution is a          the simulations have not produced many clusters with
+square; however, in observations, the mass distribution     comparable Einstein radii to those of clusters used in
+is only constrained to the modeled region, approxi-         the literature for GGSL analysis, meaning the observed
+mately described by a curve enclosing the outermost         and simulated data inhabit largely distinct parts of the
+cluster member galaxies included in the lens model.         PGGSL - E parameter space. This is somewhat unsur-
+To reflect the fact that any galaxy-scale lenses outside    prising, as the observed clusters were selected for being
+this region are not explicitly modeled and thus would       extraordinary lenses, whereas the simulations include
+not contribute to the GGSL probability, the area of         all cluster scale objects above a minimum mass cut.
+the source-plane counterpart to the curve bounding the      The simulated data also utilize the z-axis as the pro-
+outermost member galaxies is used for FOV.                  jection axis for all objects, regardless of the favorability
+                                                            of that projection. Additionally, since the number of
+  This mismatch in definitions has the potential to in-     clusters at very large masses is relatively small, if the
+troduce a bias toward higher GGSL probabilities in the      z-axis happens to be an unfavorable projection for the
+observations, as only the reconstructed cluster area is     largest objects on average, we will not see the simu-
+used in the computation, whereas in simulations the         lations populate the large-E region of the parameter
+whole field of view is used regardless of the projected     space. We also show approximate power law fits to each
+shape of the cluster. A highly elongated cluster, for ex-   simulation dataset of the form PGGSL(E)  (E/ 10)b,
+ample, could "miss" critical curves near the ends while     and find that the scaling of PGGSL with E is consis-
+including much "empty" space in a manner that would         tent between the TNG300 and TNG-Cluster simulated
+not appear in the observations. Any extra space in-         datasets (b  2), though there are an insufficient num-
+cluded in the simulation fields of view that does not       ber of points to confidently establish a similar power
+contain any subhalos will artificially reduce PGGSL rel-    law index for the observations. This simulation power
+ative to the observations. As a result, in Sec. 4 we will   law index may be slightly underestimated due to the
+examine GGSL probabilities for the observed clusters        fact that objects with zero GGSL probability do not
+determined using a bounding-curve field of view defini-     contribute to the fit, and such objects tend to have
+tion (as in Meneghetti et al. (2023)), and using a square   smaller Einstein radii.
+field of view (as in Tokayer et al. (2024)), noting that
+some value between both estimates, but closer to the          To estimate the consistency of the observed and sim-
+boundary curve result, is likely the most appropriate       ulated datasets on more equal footing, for each cluster
+comparison to simulation data. Of course, performing        we find the axis among 100 random projections, sam-
+strong lens modeling on simulated images and recon-         pled uniformly on the sphere, that maximizes E for
+structing the GGSL probability in precisely the same        the TNG-Cluster objects. We show the corresponding
+way as the observations is preferable, but we leave this    GGSL probabilities for these efficient lenses in Fig. 1
+for future work.                                            (right). Here it can be seen that a significant number of
+                                                            simulated objects overlap with the parameter space of
+                           4. RESULTS
+
+                 4.1. Primary Lens Properties
+
+  Here we examine the dependence of the GGSL prob-
+ability on the lensing efficiency of the host cluster. The
+                                                                     GGSL Host and Line of Sight Dependence                                      7
+
+                       104 Observations
+
+                                   M(beonuengdhaeryttiF+o2V0)23
+
+                       103
+
+PGGSL (×10 6; zs = 6)  102                                                                                              P E2.2
+
+                                                                                         P E1.9
+                                                                                         P E1.8
+
+                       101                                                   Simulations
+
+                                                                       TNG300-1 (z projection)                                Simulations
+                                                                     TNG-Cluster (z projection)
+                                                                                                                 TNG-Cluster (max E projection)
+
+                            3  5                                 10  20 30 50 3                  5           10  20 30 50
+                                  primary E (arcsec)                                                primary E (arcsec)
+
+Figure 1. The Galaxy-Galaxy Strong Lensing (GGSL) probability in observations and simulations as a function of the primary
+
+lens effective Einstein radius. Simulations use only the friends-of-friends identified group as the lens with no correlated structure,
+and all simulated lenses are placed at z = 0.38. Power law fits are assumed to have the form PGGSL(E)  (E/ 10)b and
+are fit with least squares in log space. Simulations use a 150 square field of view. Orange diamonds are observations which
+
+utilize a curve bounding the outermost cluster members in the strong lens model as the field of view. (Left) TNG300-1 groups
+with M200c > 3 × 1014 M and TNG-Cluster groups with M200c > 5 × 1014 M, each projected along z^. (Right) The same,
+
+additionally showing the TNG-Cluster data projected along axes optimizing E.
+
+the observations, enabling a better matched comparison                                             Since all simulated clusters have thus far been placed
+between the datasets which we will address in more                                               at z = 0.38 to approximately match the median of the
+detail in Sec. 4.2. We also see that some simulated clus-                                        observed cluster redshifts, we also examine the evolu-
+ters reach Einstein radii of up to  50. The number of                                            tion of the GGSL probability with lens redshift. Two
+clusters in the universe with Einstein radii above 40                                            effects play a role in shaping the lensing properties of
+is expected to be on the order of 101 to 102 at zs = 6                                           the cluster members here; first, the geometric effect of
+(Oguri & Blandford 2009). There are no such objects                                              moving the primary lens for a fixed source plane red-
+in this simulated dataset when using effectively random                                          shift, and second, any evolutionary differences in the
+lines of sight, but we find that optimizing the projec-                                          cluster properties or distribution and density profiles
+tion axis produces  5 such large-E clusters, which                                               of cluster members at different epochs. We show the
+may be useful for future comparisons with very efficient                                         distribution of GGSL probabilities as a function of z,
+lensing clusters such as El Gordo (Jee et al. 2014) or                                           binned by mass, in Fig. 2. Here we see that despite the
+PLCK-G287 (Zitrin et al. 2017). Note, however, that                                              fact that critical curves decrease in size as z increases
+Oguri & Blandford (2009) make this prediction with the                                           for fixed zs, the GGSL cross section actually increases as
+WMAP1 (m = 0.270, 8 = 0.900, Spergel et al. 2003),                                               a function of z in each mass bin. This is consistent with
+WMAP3 (m = 0.238, 8 = 0.761, Spergel et al. 2007),                                               the findings of M23 for zs = 3 and zs = 6, where the
+and WMAP5 (m = 0.258, 8 = 0.796, Komatsu et al.                                                  lens-plane redshift evolution was tested for the whole
+2009) cosmologies, whereas the TNG simulations utilize                                           dataset rather than being broken down into mass bins.
+the Planck 2015 cosmology (m = 0.3089, 8 = 0.8159,
+Planck Collaboration et al. 2016), and it has been                                                 There are some observed clusters (MACS J1206, Abell
+demonstrated that the number of cluster lenses depends                                           2744 and PSZ1 G311) using the member-boundary field
+strongly on both m and 8 (Li et al. 2006).                                                       of view definition which exhibit significantly higher val-
+                                                                                                 ues of PGGSL than the simulated counterparts at similar
+                                                                                                 E, as seen in Fig. 1 (right). To study what remaining
+8                                                                                 Roche et al.
+
+                               50    25               12                    1     ing with the primary critical curve, some secondaries
+                               51    33               21                    4     enlarging, and some new secondaries appearing. More
+                          103  94    81               58                    35    striking is the difference made when including the full
+                                                                                  line of sight in the light cone, in which case the density
+                                     Number of Clusters                           of secondary critical structures is significantly enhanced.
+                                                                                  The increase in the number of critical curves as a func-
+   PGGSL (×10 6, zs = 4)  102                                                     tion of effective Einstein radius is quantified in R26.
+                                                                                  Many new structures appear in the outer regions, but
+                                                          M200c  (1015 M       )  we caution that if these curves arise from objects sig-
+                                                                                  nificantly separated in redshift from the cluster, lens
+                                        Observations             [0.5, 0.75]      models in observations would typically not explicitly
+                                                                 [0.75, 1]        model them, and thus they would not contribute to the
+                                     0.3 0.4 z 0.5               >1               measured GGSL probability.
+                          101
+                                0.2                       0.6 0.7                   We also see an example of the potential systematic
+                                                                                  effect of mismatched FOV definitions in Fig. 3. Look-
+Figure 2. Evolution of the Galaxy-Galaxy Strong Lensing                           ing at the middle panel, which contains subhalos likely
+(GGSL) probability with the redshift of the primary lens                          identified as cluster members in observations, we see a
+cluster, binned by cluster mass. Points are medians and                           void in the lower left corner. The area of this void traced
+errorbars shown are 95% confidence intervals, and quantities                      back to the source plane contributes to FOV, thus de-
+in the top panel reflect the number of clusters at that redshift                  creasing PGGSL. The same is true for the top right void
+in that mass bin used to compute the errorbar. The range of                       to a lesser degree. However, in observations, when se-
+lens redshifts for the observations used here is annotated in                     lecting a field of view curve encompassing the modeled
+orange. A square field of view of side length 200 was used.                       cluster members, such regions may be excluded, increas-
+The median probability changes by  15% over the window                            ing PGGSL relative to the simulations. Quantifying the
+in z defined by the observations.                                                 exact extent of this systematic requires implementing
+                                                                                  the same field of view restriction in simulations as in
+systematics could be contributing to this discrepancy,                            the observed data, or better yet, modeling mock strong
+we next examine the effect of line of sight structure,                            lensing images in simulations in a manner matched to
+which has not yet been included in the comparison.                                the observations.
+
+                     4.2. The Line of Sight                                         We quantify the effect of including correlated or full
+                                                                                  line of sight structure on the GGSL probability in Fig. 4
+  In Fig. 3 we show the critical curve and caustic struc-                         (left). Here we label the cluster group-only GGSL prob-
+ture for group 0 in the TNG300-1 group catalog with                               ability PGGSL,c, the probability including correlated
+z = 0.38, zs = 4.0 in three cases: using only particles                           structure as PGGSL,cc, and the probability with the full
+associated with the group as the lens, including cor-                             light cone as PGGSL,lc. We perform this test on TNG
+related structure by extracting a shell centered on the                           data only, since we require the uniform box for the
+cluster from the simulation with depth  ±35 Mpc, and                              correlated structure and light cone tests (Sec. 2.2), and
+finally using a full light cone with  70 planes. Note                             therefore there are only 18 objects to consider. As in
+that the primary lens plane in the "Light Cone" case is                           Fig. 1 only 14 of these appear in the figure due to some
+precisely the same as the lens plane used in the "Clus-                           cases having effectively PGGSL = 0, but such objects
+ter+Correlated" case. We also show the magnification                              are not comparable to the observations. Here we see
+map for each considered distribution of matter in the                             that the effect of correlated structure is to increase the
+top row, and color-code the critical curves and caustics                          GGSL probability on average, with a larger fractional
+by those that contribute and do not contribute to the                             boost for systems with large cross sections (and there-
+GGSL probability, i.e., those tangential curves that pass                         fore likely large Einstein radii and masses). The boost
+the E cuts (Eq. 10).                                                              is on the order of  10% in most cases, with one case
+                                                                                  having a large fractional increase of  50%, though this
+  Immediately obvious from the comparison between                                 object has a small cross section in the "cluster only"
+these panels is that the inclusion of correlated structure                        case, and the addition of only a small number of su-
+makes only a small difference to the critical structure                           percritical correlated objects significantly increases the
+relative to the cluster only case, with some curves merg-
+                       Cluster  GGSL Host and Line of Sight Dependence  Light Cone              9
+                                                                                     | 1|0 50
+                                                 Cluster+Correlated               1
+
+Critical Curves
+
+                 20''
+                                                                                                                                   GGSL Secondary
+
+                                                                                                                                 Primary/Unresolved
+
+Caustics
+
+                 10''
+
+Figure 3. Comparison of the critical curve and caustic structure for a simulated cluster only, that simulated cluster and the
+
+surrounding correlated structure, and a full light cone with multi-plane ray tracing. (Top row ) The critical curves are overlaid
+on the magnification map, each with source plane redshift zs = 4.0 in a 150 field of view. (Bottom row ) The caustics are shown
+in the source plane in a 50 field of view. The primary lens is at z = 0.38, and the mass map is computed using the particle
+
+data for Group 0 in the TNG300-1 redshift 0.38 group catalog.
+
+cross section in a manner unlikely at larger values of       objects. Therefore, the fractional effect will be larger for
+PGGSL. A boost of up to  20% is insufficient to over-        smaller or lower-PGGSL cluster lenses. We caution that
+come the entirety of the discrepancy between observed        the exact boost seen is a strong function of the chosen
+and simulated datasets in isolation, but it may be one       field of view, and again, many such curves would not be
+of several biases which, when considered together, sig-      included in observational lens models. This is an impor-
+nificantly reduce the gap. Note that the depth of the        tant point to remember while comparing observations
+cluster in the "Cluster+Correlated" case is  0.02, but       to the light cone versions. Much of the enhancement to
+in the observations the mean depth is  0.03, so some         PGGSL,lc arises from critical curves that are not at the
+structure identified as part of the cluster in observations  cluster redshift and hence lens models do not include
+may not even be included in our correlated structure         them in the computation of the GGSL probability. It is
+tests. Such material will be present in the light cone       notable that the cross section for galaxy-galaxy strong
+case, however.                                               lensing due to cluster member galaxies appears to be
+                                                             comparable to the cross section for non-members in the
+  The light cone adds significantly more power, but in       same field of view. The presence of the cluster boosts the
+contrast, it has a greater effect on smaller objects. This   cross section for other objects along the line of sight, and
+is expected because the uncorrelated line of sight adds a    this environmental dependence will be examined further
+significant number of secondary critical curves, the num-    in Dutra et al. 2026 (in prep).
+ber of which scales strongly with the field of view and
+does not preferentially add structure to smaller or larger
+10                                                                 Roche et al.                      zzFso==V=061..305800''
+
+        1.4 zFzso==V=041..305810''  Cluster+Correlated Structure
+        1.2
+        1.0PGGSL, cc/PGGSL, c                                                 102PGGSL [×10 6]
+                                                      Light Cone
+         3
+         2PGGSL, lc / PGGSL, c                                                                  101
+
+                      1                                                                                                                          Full hydro
+                                                                                                                                                 DM-only
+                         101        102                     103                                 3 × 1014 4 × 1014            6 × 1014
+                                    PGGSL, c [×10 6]                                                                          M200c [M ]  1015
+
+Figure 4. Systematics tests for Galaxy-Galaxy Strong Lensing (GGSL) probability measurements in TNG300-1. (Left) The
+impact on the GGSL probability when including correlated structure (top) and full light cone information (bottom) for a galaxy
+cluster lens, relative to using only the friends-of-friends identified group as the lens. Subscript "c" means Cluster, "cc" means
+Cluster + Correlated, and "lc" means Light Cone. (Right) Effect of including baryonic physics on the GGSL measurement,
+using the cluster only as the lens. All groups above M200c = 3 × 1014 M in the group catalog at z = 0.38 are used in each
+panel, and the z^ axis is used as the projection axis in all cases.
+
+                    4.3. The Relevance of Baryonic Physics                                           4.4. Status of the GGSL Tension
+
+  We examine the effect of the IllustrisTNG feedback                               We now attempt to quantify the status of the GGSL
+model on the GGSL probability, to complement studies                             tension, accounting for the effect of line of sight struc-
+of the effect of feedback models in M22 and M23. We                              ture and using samples matched in mass and Einstein
+show the GGSL probability for samples with a match-                              radius. In Fig. 5 we show PGGSL for the max E pro-
+ing mass cut of M200c  3 × 1014 M in TNG300-1 and                                jection TNG-cluster objects with M200c  1015 M to
+TNG300-1 Dark in Fig. 4 (right). The dark matter-only                            approximately match the observations (Table 1), and
+simulations are systematically lower than the hydrody-                           in a E window from 26 (Abell 2744) to 37 (Abell
+namical simulations by  0.5-1 dex, as the central den-                           S1063). We show histograms for both 150 and 200
+sities of the cluster member galaxies are not enhanced by                        fields of view in the simulations, to be comparable to
+the presence of centrally-dominant baryons. Since these                          the M23 data and T24 data, respectively. The bins in
+simulations are run with similar initial conditions, the                         PGGSL are chosen in each case such that the left edge
+largest objects in the box have approximately the same                           of the leftmost bin and the right edge of the rightmost
+mass, visible on the high-mass side of Fig. 4 (right). The                       bin are set by the min and max PGGSL values in the
+dark matter density profile itself is also typically con-                        simulated samples, thus making the footprint of the
+tracted in the hydrodynamical simulations (Wang et al.                           histogram as small as possible. We also show PGGSL for
+2020; Roche et al. 2024), enhancing the effect beyond                            the observations as measured with the boundary curve
+the simple addition of baryons onto dark matter-only                             field of view curve definition of M22 and M23, and with
+mass distributions. We confirm a strong impact of the                            the square field of view definition used in M20, T24 and
+inclusion of baryonic physics on the lensing properties                          Dutra et al. (2025). Again the boundary field of view
+of cluster member galaxies, and that only hydrodynami-                           definition is likely more accurate for the observations
+cal simulations should be used for comparing the GGSL                            than the square field of view, with the most appropri-
+probability to observations. Notably, this precludes us-                         ate comparison to simulations lying somewhere between.
+ing the DM-only TNG-Cluster cluster parent simulation
+for tests of correlated and uncorrelated structure.                                In Fig. 5 we observe that despite being matched in
+                                                                                 mass and Einstein radius, a clear offset exists between
+                                                                                 the simulation distributions and their field of view-
+                                GGSL Host and Line of Sight Dependence                    11
+
+                       200 FoV  Simulations                                               is present in the observations but not simulations (see
+                                1T((cmN5o%Garrx-eCblolauEotsepstdtreorsjetrcutciotnu)re)  Fig. 2).
+                    6  150 FoV
+                                                                                             We also demonstrate the evolution of the tension with
+Number of Clusters  4                                                                     different datasets and the various stages in methodolog-
+                                                                                          ical development in Fig. 6. Here we represent the dif-
+   2                                         Observations                                 ference between the observed and simulated datasets as
+                                                                                          a function of previous work (left) and the systematics
+   0                                                 (MbeonuengdhaeryttiF+o2V0)23         discussed in this paper (right). A number of caveats for
+                                                     T(2o0ka0y"esrq+u2a0re24FoV)          this figure are important to note.
+M1206
+PG311                  500 1000 2000 3000 5000                                            1. The datasets used, observed, simulated, or both, dif-
+A2744                      PGGSL (×10 6; zs = 6)                                             fer for each of the M20, M22, M23, and "This work"
+A1063                                                                                        portions of the plot. The simulation names are an-
+M0416                                                                                        notated, and in the case of M20 the (Planelles et al.
+                                                                                             2014) simulations were used for the theoretical pre-
+     200 300                                                                                 dictions. For the observations the same objects are
+                                                                                             frequently shared between columns, but in some cases
+Figure 5. (Top) The distribution of Galaxy-Galaxy Strong                                     with different field of view definition or specific lens
+Lensing Probabilities PGGSL for TNG-Cluster objects, pro-                                    models.
+jected along axes maximizing their effective primary Ein-
+stein radii with both 150 and 200 fields of view. A version                               2. The field of view definition changes across datasets,
+of each histogram shifted to the right by 15% is included                                    in particular for the simulations, which has a direct
+to approximate conservatively the effect of correlated struc-                                impact on the scale of PGGSL.
+ture not modelled in the TNG-Cluster data. The simula-
+tion data is matched to the window in E defined by Abell                                  3. The "Host match" column in this work is not the first
+2744 (26) and Abell S1063 (37), and restricted to masses                                     time that the Einstein radius has been used to match
+M200c  1015 M. (Bottom) The observed clusters with both                                      the observed and simulated samples, as noted by the
+a 200 square boundary (square points) and the boundary                                       Match column for M23, but is the first time that both
+curve field of view definition. Also marked are the mean (ver-                               the Einstein radius and mass were simultaneously ex-
+tical lines) and standard error on the mean (vertical bands)                                 plicitly matched. The cluster mass distribution in
+for each distribution. The standard error is not included for                                M23 is likely not poorly matched to the observations,
+the boosted simulation distributions, and the dotted line is                                 as the 324 most massive objects from a 1 Gpc box are
+the mean of the square-fov observations.                                                     used in that analysis, but TNG-Cluster also utilizes a
+                                                                                             1 Gpc box from which we find only 15 matches (these
+matched counterparts in the observations. In the lower                                       matched clusters are the simulation data presented in
+panel, the means and standard error on the means for                                         Fig. 5 and Fig. 6).
+each distribution are shown, where it is apparent that
+the boundary-curve observations lie significantly above                                   4. The E, max used as the upper limit in the GGSL
+the simulations, and the square field of view observations                                   definition (Eq. 10) is not consistent across the plot,
+are approximately consistent with the 200 simulations.                                       with E, max = 5 in M20, and 3 elsewhere.
+The boosted simulation distributions approximate the
+effect of correlated structure in this sample using the                                   5. The magnitude of the effect of uncorrelated structure
+small number of objects at high PGGSL in TNG300-                                             is not known, and is difficult to quantify without per-
+1, which experience a boost in GGSL probability of                                           forming lens modeling on simulated data in a manner
+ 15%. Even comparing the means of the boosted dis-                                           matched to the observations. This effect is approxi-
+tributions with the M23 data the offset remains clear.                                       mated here as an increase in the scatter by 20%, mo-
+Note that the horizontal axis is logarithmic and that                                        tivated by the scatter introduced in total cluster criti-
+the magnitude of this discrepancy is large. Note also                                        cal area within 100 of the cluster potential minimum
+that since the observations exhibit a spread in z and                                        found in R26, but this approximation is crude. Since
+the simulations all use z = 0.38, an additional scatter                                      this effect is also likely to introduce additional galaxy-
+of a similar magnitude to the correlated structure boost                                     scale objects that are not in our correlated volume but
+                                                                                             may be considered as cluster galaxies by the redshift
+                                                                                             ranges used in observations (Table 1), we also display
+                                                                                             an upward arrow indicating that this effect is likely to
+12                                       Roche et al.
+
+      Match Mass     Mass    BounEdary BMoausnsd+arEy            BMoausnsd+arEy            BMoausnsd+arEy  Mass+   E
+    Obs. FoV 200"  Boundary                                        150"                      150"          Bound/
+    Sim. FoV 200"            160"                          150"                                            150"
+                     150"
+
+103PGGSL (×10 6; zs = 6)                                   TNG-Cluster
+
+                                               This workDianogaGizmo-Simba
+
+102                Dianoga   Gadget-X
+
+     Planelles+2014                                                      Observations (99% band)
+                                                                           Simulations (99% band)
+                                                           Simulations overproducing large galaxies
+
+     M20 M22                 M23  Host                     matCchorrelatedULnocSorrelated  LoS  systematic
+                                                                                           FoV
+
+Figure 6. A schematic of the status of the Galaxy-Galaxy Strong Lensing (GGSL) tension over time, as various new datasets
+were considered and methodological improvements were made. The dark central line in the observations band is the mean due
+to small sample size (matching M23), while for the simulations it is the median. All points to the right of the gray dotted
+line come from the data discussed in this paper. The effects to the right of the dashed line are shown cumulatively, so each
+PGGSL value includes the contribution of those effects to the left. The vertical arrow for "Uncorrelated LoS" indicates that the
+effect likely increases the median, but this has not been quantified. The lower side of the dark region in the "FoV Systematic"
+column marks the mean PGGSL when using square fields of view in the observations rather than the boundary curve definition,
+approximated by scaling the T24 observations mean by the ratio of the median 200 and 150 PGGSL values in the mass- and
+E-matched simulation distributions. The low side of the observations band in that column has been reduced to a fraction below
+the T24 mean equal to the fraction it would otherwise fall below the M23 mean. Since the GGSL probability scales inversely
+with the source plane field of view area, the field of view for each measurement is also noted above the plot area. Care should
+be taken comparing points horizontally with differing fields of view, but vertical comparisons reflect the status of the tension at
+that stage in time/development.
+
+  increase the simulation median (or equivalently, de-     or in mass seems to be insufficient, and the nature
+  crease the probability in the observations if accounted  of the feedback model implemented in the simulations
+  for).                                                    is undoubtedly highly impactful. This is made clear
+                                                           by the fact that the max-projection TNG-Cluster data
+  This means data points cannot be compared on ex-         matched in E but not mass to the observations in Fig. 1
+actly equal footing across columns. Instead, this visual-  is in lower tension with the M23 observations than the
+ization primarily attempts to demonstrate schematically    E-matched simulations of M23. We show as individual
+the status of the tension at each stage and how that ten-  errorbars the simulation distributions from M22 and
+sion evolves with different methodologies and data.        M23 which are computed using simulation data that
+                                                           was demonstrated to overproduce massive galaxies rel-
+  What seems to be suggested by this figure is that        ative to the observations. In these cases the feedback
+matching the host properties is very important for the     model produces higher-PGGSL clusters more in line with
+consistency of the two datasets. Matching only in E
+                                                    GGSL Host and Line of Sight Dependence               13
+
+                                       GGSL window          (1 modelOubnsceerrvtaatiniotnys)             uncertainty in the lens models. Here we see a deficit of
+                                                    TNG-Cluster((1MasxamEpplerosjeccattitoenr))          E  1.5 objects by a factor of up to  2, consistent
+                                                                                                         with Gizmo-Simba clusters from M23, and 10xB20 clus-
+5-cluster mean counts / arcmin2  100                20000 dzra=Mw02s20.630oc8f,5z1cs0El=u1s56tM3.e07r0s  ters from M22. Note however that the boundary curve
+                                                                                                         field of view definition could bias the observations curve
+                                 10 1                                                                    high, as regions without galaxies in the outskirts will not
+                                                                                                         reduce the mean counts per area in that case. Both the
+                                 10 2                                                                    Gizmo-Simba and 10xB20 simulations are those marked
+                                                                                                         as overproducing large galaxies in Fig. 6. However, be-
+    10 3                                                                                                 yond 4 we find that for 5-object samples, the simulation
+         01234567                                                                                        histogram is everywhere consistent with zero, indicating
+                           E = Acrit/ (arcsec)                                                           that massive galaxies are not significantly overproduced
+                                                                                                         in TNG-Cluster. This said, larger-E objects do exist in
+Figure 7. The distribution of effective Einstein radii for crit-                                         the simulated clusters. A simple figure for comparison
+ical curves in the matched observed and simulated datasets,                                              is that in 27% of the 20000 draws of 5 clusters without
+averaged over the 5 considered observations, and samples of                                              replacement from the matched clusters, there were no
+5 clusters drawn without replacement from the matched sim-                                               clusters with a secondary critical curve above 4.5 (the
+ulations. The simulation data here includes no contribution                                              largest E in the observed cluster members). This does
+from correlated or uncorrelated structure, and uses a 150                                                not represent a confident tension between the datasets.
+field of view. The simulations band is based on the variability                                          Note also that the small sample of matched clusters from
+in each bin due to different samples of clusters, whereas the                                            which we draw samples of 5 (15 total clusters) limits the
+observations band is based upon uncertainty in the strong                                                robustness of this test, as many samples of 5 will be very
+lens model of these objects.                                                                             close or the same as others. A further complication is
+                                                                                                         that only the simulation group is used as the lens in this
+observations, at the expense of producing galaxies which                                                 comparison, including no correlated structure or the ef-
+do not appear to have observational counterparts. It is                                                  fect of uncorrelated line of sight material. This may
+therefore reasonable to ask if the relative success of the                                               resolve the deficit in simulations at low-E, or create a
+TNG-Cluster data is paired with a similar discrepancy                                                    discrepancy at large-E as seen in M22 and M23, though
+in the distribution of Einstein radii.                                                                   these studies did not include correlated structure in the
+                                                                                                         computations.
+  In Fig. 7 we produce the same test as performed in
+M22 and M23, which is to examine the average number                                                                             5. CONCLUSIONS
+of critical curves per square arcminute binned in effec-
+tive Einstein radius. In observations this represents an                                                    In this paper we have studied the established tension
+average across the whole sample, but in simulations the                                                  in the lensing efficiency of galaxy cluster member galax-
+appropriate comparison is to the collection of curves ob-                                                ies between a) lens models of observed strong lensing
+tained by, for each curve, sampling 5 objects randomly                                                   clusters, and b) ray-traced mass maps created from clus-
+from the mass- and E-matched clusters, computing the                                                     ters and their environments in cosmological simulations.
+mean counts per arcminute in each bin across that sam-                                                   This tension is quantified by the Galaxy-Galaxy Strong
+ple of 5, and obtaining many such 5-object means per                                                     Lensing (GGSL) probability PGGSL (Eq. 11). We have
+bin. We produce 20000 such curves in the simulation                                                      focused in particular on the dependence of the GGSL
+data, and show the median and 16th/84th percentiles of                                                   probability on the properties of the host cluster, namely
+these curves as a line with a band. The simulation bands                                                 the lensing efficiency of the large-scale halo quantified by
+thus represent a variance due to sampling different ob-                                                  the primary critical curve effective Einstein radius E,
+jects, whereas the observed bands arise from utilizing                                                   and the redshift of the cluster z. We also study the in-
+different samples in the Markov chain used to constrain                                                  clusion of baryonic physics and systematic effects of the
+the lens model, and can thus be considered statistical                                                   line of sight in simulated data, comparing the inferred
+                                                                                                         GGSL probability when only the simulated cluster is
+                                                                                                         used, or when including correlated and/or uncorrelated
+                                                                                                         structure along the line of sight. We make the following
+                                                                                                         observations:
+
+                                                                                                         · The GGSL probability scales strongly with the
+                                                                                                            Einstein radius of the host cluster, approximately
+14                                                          Roche et al.
+
+   PGGSL  E 2 but with significant scatter on the or-           terestingly, we find that a galaxy-galaxy lens in a
+   der of ±0.5 dex in highly-sampled regimes. Matching          cluster field (in a 150 × 150 square field of view) is
+   the simulated data to the observations in mass and           approximately equally likely to be a cluster member
+   Einstein radius, the latter by choosing favorable lines      as it is to be located elsewhere along the line of sight.
+   of sight for the simulated clusters, brings the observed
+   and simulated datasets into closer agreement than pre-       However, this comparison remains subject to signif-
+   viously reported. However, a persistent deficit in the     icant limitations, and to robustly establish the magni-
+   simulation GGSL probability of roughly a factor of         tude of this tension a number of major systematics must
+    2 - 3 between E = 26 and E = 37 remains                   be addressed. First, the selection function of the obser-
+   when using the cluster member-bounding curve field         vations used must be well-understood, and reproduced
+   of view definition of M22 and M23.                         in the simulations. This is difficult because only clusters
+                                                              with robust lens models including stellar kinematics for
+· The field of view definition is highly impactful for the    the cluster members can be used, since the cluster mem-
+   inferred GGSL probabilities, and the simulated data        ber properties and large-scale mass distribution must be
+   is not in significant tension with the observations with   simultaneously well-constrained to make this measure-
+   square fields of view. The square field of view certainly  ment. Second, the methods of measuring PGGSL, in-
+   underestimates the probability, while the cluster mem-     cluding the field of view definition, must be matched
+   ber boundary definition can overestimate PGGSL de-         in the observations and simulations. The mass distribu-
+   pending on the large-scale properties of the cluster       tion in observations is constrained through the standard
+   such as ellipticity in the plane of the sky, in addition   techniques of cluster strong lens modeling, but in simu-
+   to the methods used to select cluster members.             lations the mass distribution is measured directly from
+                                                              the simulation particles and cells. Ideally, mock strong
+· Correlated line of sight structure, modeled here as ma-     lensing images with a matched selection function to the
+   terial within  35 cMpc of the cluster plane along the      observations should be modeled in a manner comparable
+   line of sight, enhances the GGSL probability on av-        to the observations, such that the systematics of strong
+   erage, with a larger fractional effect for objects with    lensing mass reconstruction are reproduced in the sim-
+   large GGSL probabilities. This is accomplished by          ulation data. This is difficult both because generating
+   both enhancing the sizes of small critical curves into     such mocks from the simulation data is very challeng-
+   the window used to compute PGGSL (and rarely, out          ing, and because once those mocks exist they must be
+   of that window), and by introducing additional su-         modeled, a process which is highly specialized and de-
+   percritical objects which would likely be identified as    manding on cluster scales. In R26 we took the first step
+   cluster members in observations. This accounts for         and introduced a pipeline to generate such simulation
+   a  15% boost to PGGSL over using the friends-of-           mocks. Overcoming the remaining barriers of matching
+   friends identified group only for the largest objects in   the selection function and performing methodologically-
+   the simulation, but such objects are few in number.        matched lens modeling in the simulations would place
+                                                              the comparison between observed and simulated GGSL
+· Uncorrelated structure along the line of sight intro-       probabilities on firmer ground.
+   duces a significant boost to PGGSL for all systems,
+   with the largest effect (factor of  2) for clusters with                      ACKNOWLEDGMENTS
+   low-PGGSL in isolation, and a diminished effect (an
+   increase of  20%) for the systems with the highest           This work makes use of the following software:
+   PGGSL in isolation. This is not directly comparable        Python (Van Rossum & Drake 2009), numpy (Har-
+   to inferred GGSL probability for observations, how-        ris et al. 2020), scipy (Virtanen et al. 2020), astropy
+   ever, because only those galaxies identified as cluster    (Astropy Collaboration et al. 2013, 2018), jupyter
+   members contribute to PGGSL in the lens model. In-         (Kluyver et al. 2016).
+
+    REFERENCES
+
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J.,    Astropy Collaboration, Price-Whelan, A. M., Sipocz, B. M.,
+   et al. 2013, A&A, 558, A33,                                   et al. 2018, AJ, 156, 123, doi: 10.3847/1538-3881/aabc4f
+   doi: 10.1051/0004-6361/201322068
+                                                              Atek, H., Shuntov, M., Furtak, L. J., et al. 2023, MNRAS,
+                                                                 519, 1201, doi: 10.1093/mnras/stac3144
+GGSL Host and Line of Sight Dependence                         15
+
+Atek, H., Chisholm, J., Kokorev, V., et al. 2025, arXiv        Jullo, E., Kneib, J.-P., Limousin, M., et al. 2007, New
+   e-prints, arXiv:2511.07542,                                    Journal of Physics, 9, 447,
+   doi: 10.48550/arXiv.2511.07542                                 doi: 10.1088/1367-2630/9/12/447
+
+Bah´e, Y. M. 2021, Monthly Notices of the Royal                Keeley, R. E., Nierenberg, A. M., Gilman, D., et al. 2024,
+   Astronomical Society, 505, 1458,                               MNRAS, 535, 1652, doi: 10.1093/mnras/stae2458
+   doi: 10.1093/mnras/stab1392
+                                                               Kluyver, T., Ragan-Kelley, B., P´erez, F., et al. 2016, in
+Bergamini, P., Rosati, P., Mercurio, A., et al. 2019, A&A,        Positioning and Power in Academic Publishing: Players,
+   631, A130, doi: 10.1051/0004-6361/201935974                    Agents and Agendas, ed. F. Loizides & B. Schmidt, IOS
+                                                                  Press, 87 ­ 90
+Bergamini, P., Grillo, C., Rosati, P., et al. 2023, A&A, 674,
+   A79, doi: 10.1051/0004-6361/202244834                       Kneib, J.-P., Bonnet, H., Golse, G., et al. 2011,
+                                                                  LENSTOOL: A Gravitational Lensing Software for
+Bezanson, R., Labbe, I., Whitaker, K. E., et al. 2024, ApJ,       Modeling Mass Distribution of Galaxies and Clusters
+   974, 92, doi: 10.3847/1538-4357/ad66cf                         (strong and weak regime), Astrophysics Source Code
+                                                                  Library, record ascl:1102.004. http://ascl.net/1102.004
+Boylan-Kolchin, M. 2023, Nature Astronomy, 7, 731,
+   doi: 10.1038/s41550-023-01937-7                             Komatsu, E., Dunkley, J., Nolta, M. R., et al. 2009, ApJS,
+                                                                  180, 330, doi: 10.1088/0067-0049/180/2/330
+Bull, P., Akrami, Y., Adamek, J., et al. 2016, Physics of the
+   Dark Universe, 12, 56, doi: 10.1016/j.dark.2016.02.001      Li, G. L., Mao, S., Jing, Y. P., et al. 2006, MNRAS, 372,
+                                                                  L73, doi: 10.1111/j.1745-3933.2006.00230.x
+Bullock, J. S., & Boylan-Kolchin, M. 2017, ARA&A, 55,
+   343, doi: 10.1146/annurev-astro-091916-055313               Lotz, J. M., Koekemoer, A., Coe, D., et al. 2017, ApJ, 837,
+                                                                  97, doi: 10.3847/1538-4357/837/1/97
+Cerny, C., Jauzac, M., Lagattuta, D., et al. 2025, MNRAS,
+   541, 2341, doi: 10.1093/mnras/staf1076                      Mahler, G., Richard, J., Cl´ement, B., et al. 2018, MNRAS,
+                                                                  473, 663, doi: 10.1093/mnras/stx1971
+Cerny, C., Mahler, G., Sharon, K., et al. 2026, ApJ, 1001,
+   60, doi: 10.3847/1538-4357/ae41b0                           Mahler, G., Jauzac, M., Edge, A. C., et al. 2024, JWST
+                                                                  Cluster SLICE - Strong LensIng and Cluster Evolution,
+Coe, D., Salmon, B., Bradac, M., et al. 2019, ApJ, 884, 85,       JWST Proposal. Cycle 3, ID. #5594
+   doi: 10.3847/1538-4357/ab412b
+                                                               Marinacci, F., Vogelsberger, M., Pakmor, R., et al. 2018,
+de Blok, W. J. G. 2010, Advances in Astronomy, 2010,              Monthly Notices of the Royal Astronomical Society, 480,
+   789293, doi: 10.1155/2010/789293                               5113, doi: 10.1093/mnras/sty2206
+
+Dutra, I., Natarajan, P., & Gilman, D. 2025, ApJ, 978, 38,     Meneghetti, M. 2022, Introduction to Gravitational
+   doi: 10.3847/1538-4357/ad9b09                                  Lensing: With Python Examples (Springer),
+                                                                  doi: 10.1007/978-3-030-73582-1
+Ephremidze, N., Chandrashekar, C., S¸engu¨l, A. C¸ ., &
+   Dvorkin, C. 2025, MNRAS, 542, 2610,                         Meneghetti, M., Davoli, G., Bergamini, P., et al. 2020,
+   doi: 10.1093/mnras/staf1366                                    Science, 369, 1347, doi: 10.1126/science.aax5164
+
+Fujimoto, S., Coe, D., Abdurro'uf, A., et al. 2025, Vast       Meneghetti, M., Ragagnin, A., Borgani, S., et al. 2022,
+   Exploration for Nascent, Unexplored Sources (VENUS),           A&A, 668, A188, doi: 10.1051/0004-6361/202243779
+   JWST Proposal. Cycle 4, ID. #6882
+                                                               Meneghetti, M., Cui, W., Rasia, E., et al. 2023, A&A, 678,
+Gannon, C., Nierenberg, A., Benson, A., et al. 2025,              L2, doi: 10.1051/0004-6361/202346975
+   PhRvD, 112, 023532, doi: 10.1103/kk2n-q4ps
+                                                               Naiman, J. P., Pillepich, A., Springel, V., et al. 2018,
+Gilman, D., Nierenberg, A. M., Treu, T., et al. 2026, arXiv       Monthly Notices of the Royal Astronomical Society, 477,
+   e-prints, arXiv:2606.05277,                                    1206, doi: 10.1093/mnras/sty618
+   doi: 10.48550/arXiv.2606.05277
+                                                               Natarajan, P., Chiang, B. T., & Dutra, I. 2026, ApJL,
+Gladders, M. 2017, Building the SPT-HST Legacy: Imaging           1001, L12, doi: 10.3847/2041-8213/ae53ea
+   Massive Clusters to z=1.5, HST Proposal id.15307. Cycle
+   25                                                          Natarajan, P., Williams, L. L. R., Bradac, M., et al. 2024,
+                                                                  SSRv, 220, 19, doi: 10.1007/s11214-024-01051-8
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.
+   2020, Nature, 585, 357, doi: 10.1038/s41586-020-2649-2      Natarajan, P., Chadayammuri, U., Jauzac, M., et al. 2017,
+                                                                  MNRAS, 468, 1962, doi: 10.1093/mnras/stw3385
+Jauzac, M., Eckert, D., Schwinn, J., et al. 2016, MNRAS,
+   463, 3876, doi: 10.1093/mnras/stw2251                       Navarro, J. F., Frenk, C. S., & White, S. D. M. 1996, ApJ,
+                                                                  462, 563, doi: 10.1086/177173
+Jee, M. J., Hughes, J. P., Menanteau, F., et al. 2014, The
+   Astrophysical Journal, 785, 20,
+   doi: 10.1088/0004-637X/785/1/20
+16  Roche et al.
+
+Nelson, D., Pillepich, A., Ayromlou, M., et al. 2024,         Roche, C., McDonald, M., Borrow, J., et al. 2024, The
+   Astronomy & Astrophysics, 686, A157,                          Open Journal of Astrophysics, 7,
+   doi: 10.1051/0004-6361/202348608                              doi: 10.33232/001c.122309
+
+Nelson, D., Springel, V., Pillepich, A., et al. 2021, The     Roche, C., Vogelsberger, M., McDonald, M., et al. 2026,
+   IllustrisTNG Simulations: Public Data Release.                arXiv e-prints, arXiv:2605.30433,
+   https://arxiv.org/abs/1812.05609                              doi: 10.48550/arXiv.2605.30433
+
+Nierenberg, A. M., Keeley, R. E., Sluse, D., et al. 2024,     Schmidt, K. B., Treu, T., Brammer, G. B., et al. 2014,
+   MNRAS, 530, 2960, doi: 10.1093/mnras/stae499                  ApJL, 782, L36, doi: 10.1088/2041-8205/782/2/L36
+
+Oguri, M., & Blandford, R. D. 2009, MNRAS, 392, 930,          Schneider, P., Ehlers, J., & Falco, E. E. 1992, Gravitational
+   doi: 10.1111/j.1365-2966.2008.14154.x                         Lenses, doi: 10.1007/978-3-662-03758-4
+
+Perera, D., Gilman, D., Williams, L. L. R., et al. 2026,      Shajib, A. J., Vernardos, G., Collett, T. E., et al. 2024,
+   MNRAS, 547, stag486, doi: 10.1093/mnras/stag486               SSRv, 220, 87, doi: 10.1007/s11214-024-01105-x
+
+Petkova, M., Metcalf, R. B., & Giocoli, C. 2014, MNRAS,       Spergel, D. N., Verde, L., Peiris, H. V., et al. 2003, ApJS,
+   445, 1954, doi: 10.1093/mnras/stu1860                         148, 175, doi: 10.1086/377226
+
+Pignataro, G. V., Bergamini, P., Meneghetti, M., et al.       Spergel, D. N., Bean, R., Dor´e, O., et al. 2007, ApJS, 170,
+   2021, A&A, 655, A81, doi: 10.1051/0004-6361/202141586         377, doi: 10.1086/513700
+
+Pillepich, A., Springel, V., Nelson, D., et al. 2017a,        Springel, V., Pakmor, R., Pillepich, A., et al. 2017, Monthly
+   Monthly Notices of the Royal Astronomical Society, 473,       Notices of the Royal Astronomical Society, 475, 676,
+   4077, doi: 10.1093/mnras/stx2656                              doi: 10.1093/mnras/stx3304
+
+Pillepich, A., Nelson, D., Hernquist, L., et al. 2017b,       Tokayer, Y. M., Dutra, I., Natarajan, P., et al. 2024, ApJ,
+   Monthly Notices of the Royal Astronomical Society, 475,       970, 143, doi: 10.3847/1538-4357/ad51fd
+   648, doi: 10.1093/mnras/stx3112
+                                                              Treu, T. 2010, ARA&A, 48, 87,
+Planck Collaboration, Ade, P. A. R., Aghanim, N., et al.         doi: 10.1146/annurev-astro-081309-130924
+   2016, A&A, 594, A13, doi: 10.1051/0004-6361/201525830
+                                                              Treu, T., Schmidt, K. B., Brammer, G. B., et al. 2015,
+Planelles, S., Borgani, S., Fabjan, D., et al. 2014, MNRAS,      ApJ, 812, 114, doi: 10.1088/0004-637X/812/2/114
+   438, 195, doi: 10.1093/mnras/stt2141
+                                                              Umetsu, K., Zitrin, A., Gruen, D., et al. 2016, ApJ, 821,
+Postman, M., Coe, D., Ben´itez, N., et al. 2012, ApJS, 199,      116, doi: 10.3847/0004-637X/821/2/116
+   25, doi: 10.1088/0067-0049/199/2/25
+                                                              van den Bosch, F. C., & Ogiya, G. 2018, MNRAS, 475,
+Power, C., Navarro, J. F., Jenkins, A., et al. 2003, Monthly     4066, doi: 10.1093/mnras/sty084
+   Notices of the Royal Astronomical Society, 338, 14,
+   doi: 10.1046/j.1365-8711.2003.05925.x                      Van Rossum, G., & Drake, F. L. 2009, Python 3 Reference
+                                                                 Manual (Scotts Valley, CA: CreateSpace)
+Ragagnin, A., Meneghetti, M., Bassini, L., et al. 2022,
+   A&A, 665, A16, doi: 10.1051/0004-6361/202243651            Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020,
+                                                                 Nature Methods, 17, 261, doi: 10.1038/s41592-019-0686-2
+Randall, S. W., Markevitch, M., Clowe, D., Gonzalez,
+   A. H., & Bradac, M. 2008, The Astrophysical Journal,       Wang, Y., Vogelsberger, M., Xu, D., et al. 2020, MNRAS,
+   679, 1173, doi: 10.1086/587859                                491, 5188, doi: 10.1093/mnras/stz3348
+
+Remolina Gonzalez, J. 2021, PhD thesis, University of         Welch, B., Coe, D., Zackrisson, E., et al. 2022, ApJL, 940,
+   Michigan, Ann Arbor, Michigan, doi: 10.7302/2889              L1, doi: 10.3847/2041-8213/ac9d39
+
+Rihtarsic, G., Bradac, M., Desprez, G., et al. 2025, A&A,     Yan, H., Ma, Z., Sun, B., et al. 2023, ApJS, 269, 43,
+   696, A15, doi: 10.1051/0004-6361/202451117                    doi: 10.3847/1538-4365/ad0298
+
+Robertson, A. 2021, MNRAS, 504, L7,                           Zitrin, A. 2026, arXiv e-prints, arXiv:2605.15189,
+   doi: 10.1093/mnrasl/slab028                                   doi: 10.48550/arXiv.2605.15189
+
+Robertson, A., Massey, R., & Eke, V. 2017, MNRAS, 465,        Zitrin, A., Seitz, S., Monna, A., et al. 2017, ApJL, 839,
+   569, doi: 10.1093/mnras/stw2670                               L11, doi: 10.3847/2041-8213/aa69be
+
+                                                              Zwicky, F. 1933, Helvetica Physica Acta, 6, 110
+                                                              --. 2009, General Relativity and Gravitation, 41, 207,
+
+                                                                 doi: 10.1007/s10714-008-0707-4
+

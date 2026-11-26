@@ -170,6 +170,7 @@ Balberg, Shapiro & Inagaki 2002 (astro-ph/0110561, named 11×) and [19] Fischer 
 - [[2611.27249 Yang 2026 Baryon-Enhanced SIDM Lensing]] — baryonic extension of [[2305.16176 Yang Parametric 2024]] (slot [43]); GGSL 1.4–2.7x CDM at sigma0/m = 20–70 cm^2/g — direction transferable, magnitude NOT
 - [[2611.15883 Euclid ECLIPSE A 2026]] — 15,072 candidates (6073 A + 8999 B), 84 double-source-plane lenses — TO VERIFY (abstract-level)
 - [[2611.15888 Euclid ECLIPSE C 2026]] — automated models of the same 15,072; 4098 grade A successfully modelled — TO VERIFY (abstract-level)
+- [[2608.30079 Roche 2026 GGSL host dependence]] — 2611.27249's ref [24]; P_GGSL ~ theta_E,host^2; DMO-vs-hydro GGSL rate gap up to ~10x; residual excess selection-dependent (2-3x member-bounded vs ~1x square fields) — TO VERIFY (abstract-level)
 
 ## Cross-references
 - See also: `docs/V19_2_F_REFERENCE_DATA_REGISTRY.md` (the canonical registry)
