@@ -160,7 +160,17 @@ def main():
         sigma_HL_fit = (sigma_eff_pub - F_H_CC**2 * sigma_m) / (2 * F_H_CC * (1 - F_H_CC))
 
         # t_core via Balberg+ (uses sigma/m)
+        # LEVEL NOTE (added 2026-11-27, t41_v10 scan / registry 7.18): the sigma_m fed
+        # here is the PARTICLE-level amplitude (paper-convention Gaussian, archived
+        # pairing). Standard gravothermal convention (Silverman+, Balberg+, T212) uses
+        # particle-level sigma/m, so these t_core values remain the cited record.
+        # The halo-level equivalent -- feeding the framework's own sigma_eff
+        # (= f_H^2 x sigma/m, factor 1/f_H_CC^2 = 11.11 at the sweep's f_H = 0.30; the
+        # paper's finding F27 quotes 11.336 using the archived f_H = 0.297) -- multiplies
+        # every t_core by that factor and is emitted alongside as *_halo_level keys.
         t_core = gravothermal_t_core_Gyr(sigma_m, rho_s, r_s, V_max_nfw)
+        sigma_eff_framework = F_H_CC ** 2 * sigma_m          # halo level, sweep's f_H=0.30
+        t_core_halo_level = t_core * (sigma_m / sigma_eff_framework)
 
         # t_cross via canonical T212 function -- Bug 2 fix
         t_cross = t_cross_Gyr_from_r_vir_vmax(r_vir, V_max_nfw, c=c)
@@ -186,6 +196,9 @@ def main():
             "causality_ok_t_core_gt_3t_cross": causality_ok,
             "passes_observational_constraint_sigma_eff_lt_1": passes_observation,
             "gravothermal_runs_within_Hubble": gravothermal_runs,
+            "sigma_eff_framework_halo_level_cm2_per_g": sigma_eff_framework,
+            "t_core_halo_level_Gyr": t_core_halo_level,
+            "gravothermal_runs_within_Hubble_halo_level": t_core_halo_level < 13.8,
             "consistency": "BOTH PASS" if (passes_observation and not gravothermal_runs and causality_ok) else "MIXED",
         }
 
@@ -209,6 +222,8 @@ def main():
     print(f"  Observational constraint (sigma_eff_published < 1 cm^2/g): {'ALL PASS' if all_obs_pass else 'AT LEAST ONE FAILS'}")
     print(f"  Gravothermal collapse within Hubble (uses sigma/m paper convention): {'none collapse' if all_grav_no else 'ALL collapse (MIXED for all)'}")
     print(f"  Causality cap (t_core > 3 t_cross via canonical T212): {'ALL OK' if all_caus_ok else 'AT LEAST ONE FAILS'}")
+    n_halo_level = sum(1 for r in results.values() if r["gravothermal_runs_within_Hubble_halo_level"])
+    print(f"  Addendum 2026-11-27: HALO-level sigma_eff input instead of particle-level sigma/m: {n_halo_level}/8 halos collapse within Hubble (t41_v10 scan, registry 7.18)")
     print()
 
     # --- computed summary ranges (single source of truth for every narrative string) ---
@@ -283,6 +298,7 @@ def main():
             "Paper convention uses Gaussian; phase44 uses Breit-Wigner -- two different parameterizations.",
             "Removed UMa-II (UDG) from dSph list per p1.docx Smaller item 3.",
             "NEW DISCOVERY from v19.2-D.2 is now RESOLVED as bugs (per r20.docx review).",
+            "t_core_Gyr is fed PARTICLE-level sigma/m (standard gravothermal convention). The halo-level restatement (sigma_eff = f_H^2 x sigma/m input) multiplies t_core by 1/f_H_CC^2 = 11.11 and drops collapse within Hubble from 8/8 to 6/8; see *_halo_level keys per halo and scripts/t41_v10_dwarf_core_scan.py (registry 7.18, 2026-11-27).",
         ],
     }
     out.write_text(json.dumps(output, indent=2), encoding='utf-8')

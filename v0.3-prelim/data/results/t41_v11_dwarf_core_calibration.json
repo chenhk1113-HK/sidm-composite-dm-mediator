@@ -1,0 +1,89 @@
+{
+  "seed_note": "deterministic inversion; inputs pinned by v192 sweep JSON + t41_v10 JSON",
+  "rows": {
+    "Carina": {
+      "r_s_kpc": 0.6000801233260823,
+      "r_core_max_at_tau1_kpc": 0.09601281973217317,
+      "r_core_model_live_kpc": 0.0632453879058198,
+      "sigma_eff_live_cm2g": 0.27437568363032905,
+      "anchor": "no published DM-core measurement (UFD/dwarf) - diagnostic N/A"
+    },
+    "Draco": {
+      "r_s_kpc": 0.6000801233260823,
+      "r_core_max_at_tau1_kpc": 0.09601281973217317,
+      "r_core_model_live_kpc": 0.0632453879058198,
+      "sigma_eff_live_cm2g": 0.27437568363032905,
+      "anchor": "no published DM-core measurement (UFD/dwarf) - diagnostic N/A"
+    },
+    "Fornax": {
+      "r_s_kpc": 1.4658893956662666,
+      "r_core_max_at_tau1_kpc": 0.23454230330660267,
+      "r_core_model_live_kpc": 0.17462917866686284,
+      "sigma_eff_live_cm2g": 1.0074547647044791,
+      "anchor": "r_obs = 1.0 kpc (declared anchor, see header)",
+      "tau_required": 330.4572289906749,
+      "tau_required_note": "tau_req > 1: OUTSIDE validity (full core-collapse onset exceeded); deficit route reported alongside",
+      "deficit_factor_r_obs_over_r_core_at_tau1": 4.263623175443799,
+      "sigma_req_balberg_cm2g_particle_level": 228.58813623941515,
+      "sigma_req_cb_cm2g_halo_level": 45530.69941657874,
+      "vs_live_canonical_sigma_eff_x": 45193.79034346465,
+      "vs_horigome_halo_equivalent_0p0176_x": 2580842.057872708,
+      "vs_ngc5963_boost_cap_k50_x": 903.875806869293
+    },
+    "Leo I": {
+      "r_s_kpc": 0.4329853722877409,
+      "r_core_max_at_tau1_kpc": 0.06927765956603855,
+      "r_core_model_live_kpc": 0.042579959627703695,
+      "sigma_eff_live_cm2g": 0.39674639852897015,
+      "anchor": "no published DM-core measurement (UFD/dwarf) - diagnostic N/A"
+    },
+    "Sculptor": {
+      "r_s_kpc": 1.0180425363279761,
+      "r_core_max_at_tau1_kpc": 0.1628868058124762,
+      "r_core_model_live_kpc": 0.08693403634852544,
+      "sigma_eff_live_cm2g": 0.274053262314931,
+      "anchor": "r_obs = 0.4 kpc (declared anchor, see header)",
+      "tau_required": 36.36606725640476,
+      "tau_required_note": "tau_req > 1: OUTSIDE validity (full core-collapse onset exceeded); deficit route reported alongside",
+      "deficit_factor_r_obs_over_r_core_at_tau1": 2.4556930685994356,
+      "sigma_req_balberg_cm2g_particle_level": 15.183496178464456,
+      "sigma_req_cb_cm2g_halo_level": 4354.694555746304,
+      "vs_live_canonical_sigma_eff_x": 15889.957006759016,
+      "vs_horigome_halo_equivalent_0p0176_x": 246839.5830213643,
+      "vs_ngc5963_boost_cap_k50_x": 317.7991401351803
+    },
+    "Segue 1": {
+      "r_s_kpc": 0.25507211409944774,
+      "r_core_max_at_tau1_kpc": 0.04081153825591164,
+      "r_core_model_live_kpc": 0.044952499728897435,
+      "sigma_eff_live_cm2g": 0.7987825734093216,
+      "anchor": "no published DM-core measurement (UFD/dwarf) - diagnostic N/A"
+    },
+    "Sextans": {
+      "r_s_kpc": 0.4329853722877409,
+      "r_core_max_at_tau1_kpc": 0.06927765956603855,
+      "r_core_model_live_kpc": 0.042579959627703695,
+      "sigma_eff_live_cm2g": 0.39674639852897015,
+      "anchor": "no published DM-core measurement (UFD/dwarf) - diagnostic N/A"
+    },
+    "Ursa Minor": {
+      "r_s_kpc": 0.7632447376050293,
+      "r_core_max_at_tau1_kpc": 0.12211915801680469,
+      "r_core_model_live_kpc": 0.0752971575325732,
+      "sigma_eff_live_cm2g": 0.24081292606112648,
+      "anchor": "no published DM-core measurement (UFD/dwarf) - diagnostic N/A"
+    }
+  },
+  "verdict": {
+    "deficit_at_full_collapse_onset": "At tau=1 (gravothermal core-collapse ONSET, the largest core this mechanism can build), the parametric core is Fornax deficit x4.3, Sculptor deficit x2.5 short of the observed anchors.",
+    "sigma_required": "To match the anchors within 10 Gyr the mechanism needs sigma of order 4e+03-5e+04 cm2/g (CB clock, halo level) - 3-5 orders above the live canonical sigma_eff (0.24-1.01 cm2/g), ~4 orders above the NGC 5963 boost cap route (k~20-50 x canonical), and >10^5 x the Horigome+ 2025 halo-level equivalent of its 0.2 cm2/g particle ceiling.",
+    "headline": "The vendored parametric core machinery is NOT dwarf-calibrated: even at full collapse onset it under-produces observed dSph cores by factors of several, and closing the gap requires cross sections excluded by every channel in this project. Dwarf cores therefore cannot be attributed to this SIDM channel at canonical amplitude; baryonic-feedback cores remain the mainstream interpretation for Fornax/Sculptor. Record-only; ladder and frozen numbers untouched."
+  },
+  "cross_checks": {
+    "model_vs_sim_conservatism": "Independent agreement with t41_v09 (model 1.2 kpc vs Colin sims 2.5-5 kpc at sigma~0.7) and t41_v10 (r_core 0.04-0.17 kpc at tau<=0.009).",
+    "read2019_band_kpc": [
+      0.4,
+      1.5
+    ]
+  }
+}

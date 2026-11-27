@@ -104,11 +104,22 @@ def main():
         # convention A: project/Balberg t_core (from the pinned sweep)
         t_core_A = float(h["t_core_balberg_Gyr"]) if "t_core_balberg_Gyr" in h else float(h["t_core_Gyr"])
         tau_A = AGE_GYR / t_core_A
-        # The sweep fed particle-level sigma/m into t_core (sweep line 163) using the
-        # ARCHIVED pair (sigma_m_paper_convention_cm2_per_g); since t_core ~ 1/sigma
-        # exactly, A2 = A1 x (sigma_archived / sigma_eff) = A1 x 1/f_H_archived^2 = A1 x 11.336.
-        sigma_m_arch = float(h.get("sigma_m_paper_convention_cm2_per_g", sigma_m))
-        t_core_A2 = t_core_A * (sigma_m_arch / sigma_eff)
+        # Convention A2: same Balberg normalization evaluated at HALO level, with the
+        # velocity-matched replacement: A1 fed the ARCHIVED particle-level sigma/m
+        # (sigma_m_paper_convention_cm2_per_g, evaluated at V_max_obs by the sweep);
+        # A2 feeds instead the framework's live halo-level sigma_eff_canonical AT THE
+        # SAME V_max_obs, so the multiplier sigma_m_arch(Vobs)/sigma_eff(Vobs) is a
+        # pure level conversion (t_core ~ 1/sigma strictly). NOTE: the multiplier is
+        # halo-dependent in principle; measured constant 11.34 (= 1/f_H_live^2) because
+        # the archived and live particle curves coincide at dwarf velocities (they differ
+        # only at high v where the Gaussian falls and the power law does not). Verified
+        # per halo in the mult column. Earlier drafts divided instead of multiplying
+        # (t_core ~ 1/sigma means smaller sigma_eff -> LONGER t_core) and evaluated
+        # sigma_eff at V_max_nfw; both corrected 2026-11-27.
+        sigma_eff_obs = cn.F_H_CANONICAL ** 2 * cn.sigma_m_canonical_gaussian(halo["V_max_obs"])
+        sigma_m_arch = float(h["sigma_m_paper_convention_cm2_per_g"])
+        a2_multiplier = sigma_m_arch / sigma_eff_obs
+        t_core_A2 = t_core_A * a2_multiplier   # t_core ~ 1/sigma: smaller sigma_eff -> LONGER t_core
         tau_A2 = AGE_GYR / t_core_A2
 
         # convention B: CB t_cb (DM-only: baryons ~0 at dSph scale; declared)
@@ -137,6 +148,7 @@ def main():
             "t_core_balberg_Gyr": t_core_A, "tau_balberg": tau_A,
             "collapse_A_within_age": bool(tau_A >= 1.0),
             "t_core_balberg_sigmaeff_Gyr": t_core_A2, "tau_balberg_sigmaeff": tau_A2,
+            "sigma_eff_at_Vmax_obs_cm2g": sigma_eff_obs, "a2_multiplier": a2_multiplier,
             "collapse_A2_within_age": bool(tau_A2 >= 1.0),
             "t_cb_CB_Gyr": t_cb_B, "tau_CB": tau_B,
             "collapse_B_within_age": bool(tau_B >= 1.0),
@@ -167,7 +179,7 @@ def main():
         "convention_A1_balberg_particle_sigma": f"{collapseA}/{n} halos collapse within {AGE_GYR} Gyr "
                                                 "(reproduces the pinned sweep verdict)",
         "convention_A2_balberg_halo_sigmaeff": f"{collapseA2}/{n} halos collapse within {AGE_GYR} Gyr "
-                                               "(same normalization, sigma_eff input: A1 x 11.336)",
+                                               "(same normalization, velocity-matched sigma_eff input; per-halo multipliers in rows)",
         "convention_B_CB_halo_sigmaeff": f"{collapseB}/{n} halos collapse within {AGE_GYR} Gyr",
         "t_cb_over_t_core_range": [min(ratio), max(ratio)] if ratio else None,
         "model_saturated_count": sat,
@@ -198,13 +210,14 @@ def main():
         ],
     }
     OUT.write_text(json.dumps(out, indent=2), encoding="utf-8")
-    print(f"{'halo':<14}{'v':>6}{'sig_eff':>9}{'tA1':>7}{'tA2':>8}{'tB_Gyr':>9}"
+    print(f"{'halo':<14}{'v':>6}{'sig_eff':>9}{'mult':>7}{'tA1':>7}{'tA2':>8}{'tB_Gyr':>9}"
           f"{'tauB':>8}{'r_core_kpc':>11}  collapse A1/A2/B")
     for name, r in sorted(rows.items()):
         if "error" in r:
             print(f"{name:<14} ERROR {r['error']}")
             continue
         print(f"{name:<14}{r['V_max_nfw_kms']:>6.1f}{r['sigma_eff_cm2g']:>9.3f}"
+              f"{r['a2_multiplier']:>7.1f}"
               f"{r['t_core_balberg_Gyr']:>7.2f}{r['t_core_balberg_sigmaeff_Gyr']:>8.1f}"
               f"{r['t_cb_CB_Gyr']:>9.1f}{r['tau_CB']:>8.2f}"
               f"{r['r_core_predicted_kpc']:>11.2f}  "

@@ -34,6 +34,9 @@
       "causality_ok_t_core_gt_3t_cross": true,
       "passes_observational_constraint_sigma_eff_lt_1": true,
       "gravothermal_runs_within_Hubble": true,
+      "sigma_eff_framework_halo_level_cm2_per_g": 0.30814793220936154,
+      "t_core_halo_level_Gyr": 8.64819667645709,
+      "gravothermal_runs_within_Hubble_halo_level": true,
       "consistency": "MIXED"
     },
     "Draco": {
@@ -58,6 +61,9 @@
       "causality_ok_t_core_gt_3t_cross": true,
       "passes_observational_constraint_sigma_eff_lt_1": true,
       "gravothermal_runs_within_Hubble": true,
+      "sigma_eff_framework_halo_level_cm2_per_g": 0.36407796497073686,
+      "t_core_halo_level_Gyr": 4.885153068562348,
+      "gravothermal_runs_within_Hubble_halo_level": true,
       "consistency": "MIXED"
     },
     "Sculptor": {
@@ -82,6 +88,9 @@
       "causality_ok_t_core_gt_3t_cross": true,
       "passes_observational_constraint_sigma_eff_lt_1": true,
       "gravothermal_runs_within_Hubble": true,
+      "sigma_eff_framework_halo_level_cm2_per_g": 0.2864671856324345,
+      "t_core_halo_level_Gyr": 14.574731590268678,
+      "gravothermal_runs_within_Hubble_halo_level": false,
       "consistency": "MIXED"
     },
     "Fornax": {
@@ -106,6 +115,9 @@
       "causality_ok_t_core_gt_3t_cross": true,
       "passes_observational_constraint_sigma_eff_lt_1": true,
       "gravothermal_runs_within_Hubble": true,
+      "sigma_eff_framework_halo_level_cm2_per_g": 0.25609113604720696,
+      "t_core_halo_level_Gyr": 27.011200284380756,
+      "gravothermal_runs_within_Hubble_halo_level": false,
       "consistency": "MIXED"
     },
     "Carina": {
@@ -130,6 +142,9 @@
       "causality_ok_t_core_gt_3t_cross": true,
       "passes_observational_constraint_sigma_eff_lt_1": true,
       "gravothermal_runs_within_Hubble": true,
+      "sigma_eff_framework_halo_level_cm2_per_g": 0.48849160596246477,
+      "t_core_halo_level_Gyr": 3.6409562949775527,
+      "gravothermal_runs_within_Hubble_halo_level": true,
       "consistency": "MIXED"
     },
     "Leo I": {
@@ -154,6 +169,9 @@
       "causality_ok_t_core_gt_3t_cross": true,
       "passes_observational_constraint_sigma_eff_lt_1": true,
       "gravothermal_runs_within_Hubble": true,
+      "sigma_eff_framework_halo_level_cm2_per_g": 0.5452863123926709,
+      "t_core_halo_level_Gyr": 2.2577296252846057,
+      "gravothermal_runs_within_Hubble_halo_level": true,
       "consistency": "MIXED"
     },
     "Sextans": {
@@ -178,6 +196,9 @@
       "causality_ok_t_core_gt_3t_cross": true,
       "passes_observational_constraint_sigma_eff_lt_1": true,
       "gravothermal_runs_within_Hubble": true,
+      "sigma_eff_framework_halo_level_cm2_per_g": 0.7929153797289967,
+      "t_core_halo_level_Gyr": 1.55263612388487,
+      "gravothermal_runs_within_Hubble_halo_level": true,
       "consistency": "MIXED"
     },
     "Segue 1": {
@@ -202,6 +223,9 @@
       "causality_ok_t_core_gt_3t_cross": false,
       "passes_observational_constraint_sigma_eff_lt_1": true,
       "gravothermal_runs_within_Hubble": true,
+      "sigma_eff_framework_halo_level_cm2_per_g": 1.5178703786493934,
+      "t_core_halo_level_Gyr": 0.49371053998108566,
+      "gravothermal_runs_within_Hubble_halo_level": true,
       "consistency": "MIXED"
     }
   },
@@ -236,6 +260,7 @@
     "The halo-mass (M_halo) assumption is fixed per halo from Read+ 2019 / Walker+ 2009 / Wolf+ 2010; the paper's quoted 0.5-2.5 cm^2/g dSph band predated the a_slope 1.0->1.93 propagation and is superseded by sigma_m_paper_convention_cm2_per_g above.",
     "Paper convention uses Gaussian; phase44 uses Breit-Wigner -- two different parameterizations.",
     "Removed UMa-II (UDG) from dSph list per p1.docx Smaller item 3.",
-    "NEW DISCOVERY from v19.2-D.2 is now RESOLVED as bugs (per r20.docx review)."
+    "NEW DISCOVERY from v19.2-D.2 is now RESOLVED as bugs (per r20.docx review).",
+    "t_core_Gyr is fed PARTICLE-level sigma/m (standard gravothermal convention). The halo-level restatement (sigma_eff = f_H^2 x sigma/m input) multiplies t_core by 1/f_H_CC^2 = 11.11 and drops collapse within Hubble from 8/8 to 6/8; see *_halo_level keys per halo and scripts/t41_v10_dwarf_core_scan.py (registry 7.18, 2026-11-27)."
   ]
 }
