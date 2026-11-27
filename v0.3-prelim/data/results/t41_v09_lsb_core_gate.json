@@ -1,0 +1,385 @@
+{
+  "halo": {
+    "V200_kms": 109.0,
+    "c200": 15.6,
+    "r200_kpc": 155.7,
+    "M200_msun": 430181411497.4845,
+    "rs_kpc": 9.98,
+    "rho_s_msun_kpc3": 18406989.412301026,
+    "note": "standard r200/M200 from V200'+c' (Table 1); baryons mapped to Hernquist with declared arms"
+  },
+  "canonical_sigma_at_150kms_cm2g": 0.0020972978531416542,
+  "gate_diagnostics_arms": {
+    "M4.0e+09_rH3.0": {
+      "M_b_msun": 4000000000.0,
+      "rH_kpc": 3.0,
+      "rhoH": 47157020.1753764,
+      "eta_phi": 0.231387,
+      "q": 0.30053,
+      "ft": 0.413243,
+      "gamma_sigma": 0.229151,
+      "core_gate": 1.0,
+      "uphi_early_suppression": 0.208633,
+      "core_radius_scale_multiplier": 0.295404
+    },
+    "M4.0e+09_rH4.5": {
+      "M_b_msun": 4000000000.0,
+      "rH_kpc": 4.5,
+      "rhoH": 13972450.422333749,
+      "eta_phi": 0.154258,
+      "q": 0.450795,
+      "ft": 0.515637,
+      "gamma_sigma": 0.252118,
+      "core_gate": 1.0,
+      "uphi_early_suppression": 0.149485,
+      "core_radius_scale_multiplier": 0.37622
+    },
+    "M4.0e+09_rH7.0": {
+      "M_b_msun": 4000000000.0,
+      "rH_kpc": 7.0,
+      "rhoH": 3712068.643542748,
+      "eta_phi": 0.099166,
+      "q": 0.701237,
+      "ft": 0.63047,
+      "gamma_sigma": 0.263617,
+      "core_gate": 1.0,
+      "uphi_early_suppression": 0.101517,
+      "core_radius_scale_multiplier": 0.48805
+    },
+    "M7.0e+09_rH3.0": {
+      "M_b_msun": 7000000000.0,
+      "rH_kpc": 3.0,
+      "rhoH": 82524785.3069087,
+      "eta_phi": 0.404928,
+      "q": 0.30053,
+      "ft": 0.2477,
+      "gamma_sigma": 0.211777,
+      "core_gate": 1.0,
+      "uphi_early_suppression": 0.315708,
+      "core_radius_scale_multiplier": 0.202435
+    },
+    "M7.0e+09_rH4.5": {
+      "M_b_msun": 7000000000.0,
+      "rH_kpc": 4.5,
+      "rhoH": 24451788.23908406,
+      "eta_phi": 0.269952,
+      "q": 0.450795,
+      "ft": 0.351391,
+      "gamma_sigma": 0.243162,
+      "core_gate": 1.0,
+      "uphi_early_suppression": 0.235226,
+      "core_radius_scale_multiplier": 0.255218
+    },
+    "M7.0e+09_rH7.0": {
+      "M_b_msun": 7000000000.0,
+      "rH_kpc": 7.0,
+      "rhoH": 6496120.126199809,
+      "eta_phi": 0.17354,
+      "q": 0.701237,
+      "ft": 0.480761,
+      "gamma_sigma": 0.260411,
+      "core_gate": 1.0,
+      "uphi_early_suppression": 0.165086,
+      "core_radius_scale_multiplier": 0.346693
+    },
+    "M1.2e+10_rH3.0": {
+      "M_b_msun": 12000000000.0,
+      "rH_kpc": 3.0,
+      "rhoH": 141471060.5261292,
+      "eta_phi": 0.694162,
+      "q": 0.30053,
+      "ft": 0.125887,
+      "gamma_sigma": 0.193407,
+      "core_gate": 1.0,
+      "uphi_early_suppression": 0.441625,
+      "core_radius_scale_multiplier": 0.163767
+    },
+    "M1.2e+10_rH4.5": {
+      "M_b_msun": 12000000000.0,
+      "rH_kpc": 4.5,
+      "rhoH": 41917351.26700124,
+      "eta_phi": 0.462774,
+      "q": 0.450795,
+      "ft": 0.210283,
+      "gamma_sigma": 0.232226,
+      "core_gate": 1.0,
+      "uphi_early_suppression": 0.345239,
+      "core_radius_scale_multiplier": 0.187874
+    },
+    "M1.2e+10_rH7.0": {
+      "M_b_msun": 12000000000.0,
+      "rH_kpc": 7.0,
+      "rhoH": 11136205.930628244,
+      "eta_phi": 0.297498,
+      "q": 0.701237,
+      "ft": 0.332977,
+      "gamma_sigma": 0.25596,
+      "core_gate": 1.0,
+      "uphi_early_suppression": 0.253153,
+      "core_radius_scale_multiplier": 0.24451
+    }
+  },
+  "gate_reference_config": {
+    "M_b_msun": 7000000000.0,
+    "rH_kpc": 4.5,
+    "eta_phi": 0.269952,
+    "q": 0.450795,
+    "ft": 0.351391,
+    "gamma_sigma": 0.243162,
+    "core_gate": 1.0,
+    "uphi_early_suppression": 0.235226,
+    "core_radius_scale_multiplier": 0.255218,
+    "read": "eta_phi << 1 -> LSB gate essentially OPEN (uphi small -> little early-suppression), contrast cluster host t41_v08 (eta_phi ~ 1.3 scale -> strongly gated)."
+  },
+  "core_growth_response": {
+    "age10.0": {
+      "curve_summary": [
+        {
+          "k": 0.1,
+          "sigma150": 0.00021,
+          "tau": 0.0,
+          "r_core_kpc": 0.114
+        },
+        {
+          "k": 1.0,
+          "sigma150": 0.002097,
+          "tau": 0.0004,
+          "r_core_kpc": 0.284
+        },
+        {
+          "k": 10.0,
+          "sigma150": 0.020973,
+          "tau": 0.0043,
+          "r_core_kpc": 0.629
+        },
+        {
+          "k": 100.0,
+          "sigma150": 0.20973,
+          "tau": 0.0434,
+          "r_core_kpc": 1.091
+        },
+        {
+          "k": 1000.0,
+          "sigma150": 2.097298,
+          "tau": 0.4,
+          "r_core_kpc": 1.091
+        },
+        {
+          "k": 10000.0,
+          "sigma150": 20.972979,
+          "tau": 0.4,
+          "r_core_kpc": 1.091
+        }
+      ],
+      "k_max_core_095kpc": 48.758055101555904,
+      "k_max_core_042kpc": 2.8917464381180777,
+      "sigma150_at_kmax_loose": 0.10226016428785568,
+      "sigma150_at_kmax_tight": 0.00606485359649507
+    },
+    "age12.0": {
+      "curve_summary": [
+        {
+          "k": 0.1,
+          "sigma150": 0.00021,
+          "tau": 0.0001,
+          "r_core_kpc": 0.123
+        },
+        {
+          "k": 1.0,
+          "sigma150": 0.002097,
+          "tau": 0.0005,
+          "r_core_kpc": 0.304
+        },
+        {
+          "k": 10.0,
+          "sigma150": 0.020973,
+          "tau": 0.0052,
+          "r_core_kpc": 0.664
+        },
+        {
+          "k": 100.0,
+          "sigma150": 0.20973,
+          "tau": 0.0521,
+          "r_core_kpc": 1.121
+        },
+        {
+          "k": 1000.0,
+          "sigma150": 2.097298,
+          "tau": 0.4,
+          "r_core_kpc": 1.091
+        },
+        {
+          "k": 10000.0,
+          "sigma150": 20.972979,
+          "tau": 0.4,
+          "r_core_kpc": 1.091
+        }
+      ],
+      "k_max_core_095kpc": 40.51123780892534,
+      "k_max_core_042kpc": 2.360651896892431,
+      "sigma150_at_kmax_loose": 0.08496413208477012,
+      "sigma150_at_kmax_tight": 0.004950990155367269
+    },
+    "age13.0": {
+      "curve_summary": [
+        {
+          "k": 0.1,
+          "sigma150": 0.00021,
+          "tau": 0.0001,
+          "r_core_kpc": 0.127
+        },
+        {
+          "k": 1.0,
+          "sigma150": 0.002097,
+          "tau": 0.0006,
+          "r_core_kpc": 0.314
+        },
+        {
+          "k": 10.0,
+          "sigma150": 0.020973,
+          "tau": 0.0056,
+          "r_core_kpc": 0.68
+        },
+        {
+          "k": 100.0,
+          "sigma150": 0.20973,
+          "tau": 0.0564,
+          "r_core_kpc": 1.133
+        },
+        {
+          "k": 1000.0,
+          "sigma150": 2.097298,
+          "tau": 0.4,
+          "r_core_kpc": 1.091
+        },
+        {
+          "k": 10000.0,
+          "sigma150": 20.972979,
+          "tau": 0.4,
+          "r_core_kpc": 1.091
+        }
+      ],
+      "k_max_core_095kpc": 37.20874763542012,
+      "k_max_core_042kpc": 2.1669343370647796,
+      "sigma150_at_kmax_loose": 0.07803782653385621,
+      "sigma150_at_kmax_tight": 0.004544706733024896
+    }
+  },
+  "literature_ceilings_converted": {
+    "95pct_core_size": {
+      "sigma0_at_100kms": 0.2,
+      "sigma_at_150kms_arms_a": {
+        "a=1.0": 0.13333333333333333,
+        "a=1.48": 0.10975262904803458
+      },
+      "k_max_lit_on_our_curve_arms_a": {
+        "a=1.0": 63.573866312601346,
+        "a=1.48": 52.33049224917208
+      }
+    },
+    "tightest_fit": {
+      "sigma0_at_100kms": 0.1,
+      "sigma_at_150kms_arms_a": {
+        "a=1.0": 0.06666666666666667,
+        "a=1.48": 0.05487631452401729
+      },
+      "k_max_lit_on_our_curve_arms_a": {
+        "a=1.0": 31.786933156300673,
+        "a=1.48": 26.16524612458604
+      }
+    },
+    "halo_survives_1_H": {
+      "sigma0_at_100kms": 0.08,
+      "sigma_at_150kms_arms_a": {
+        "a=1.0": 0.05333333333333333,
+        "a=1.48": 0.04390105161921383
+      },
+      "k_max_lit_on_our_curve_arms_a": {
+        "a=1.0": 25.429546525040536,
+        "a=1.48": 20.93219689966883
+      }
+    },
+    "worked_example_rc1_rho04": {
+      "sigma0_at_100kms": 0.035,
+      "sigma_at_150kms_arms_a": {
+        "a=1.0": 0.023333333333333334,
+        "a=1.48": 0.01920671008340605
+      },
+      "k_max_lit_on_our_curve_arms_a": {
+        "a=1.0": 11.125426604705236,
+        "a=1.48": 9.157836143605113
+      }
+    }
+  },
+  "sanity_checks": {
+    "t_cb_at_1cm2g_gyr_vs_paper_t_rc_0p8Gyr": 48.351,
+    "ratio_to_paper_eq7": 60.44,
+    "note_timescale": "parametric t_cb (their Eq 17, validated B0) vs paper eq (7) 1/(3 rho sigma v) family -- conventions differ; ORDER and 1/sigma scaling are the checks, not the number",
+    "canonical_k1_r_core_kpc": 0.31363527880800246,
+    "canonical_passes_trivially": true,
+    "model_vs_sim_cores_check": "paper quotes simulated cores 2.5-5 kpc at sigma(v100)~0.3-1; our model at sigma150~0.66 predicts r_core=1.21 kpc (metric: density peak radius)"
+  },
+  "kitazawa_diagnostic": {
+    "status": "DIAGNOSTIC ONLY -- paper's time column refuted 2026-11-13 (1e3 low)",
+    "rows": [
+      {
+        "name": "F561-1",
+        "r_s_kpc": 6.2,
+        "rho_s": 1800000.0,
+        "nu_s_kms": 61.2,
+        "sigma_ours_cm2g": 0.011850591564831453,
+        "tau_ours": 2.1264608305659e-05,
+        "sigma_for_tau1_cm2g": 557.2917871088996
+      },
+      {
+        "name": "F563-V1",
+        "r_s_kpc": 3.9,
+        "rho_s": 1800000.0,
+        "nu_s_kms": 38.5,
+        "sigma_ours_cm2g": 1.8656056082842751,
+        "tau_ours": 0.0021057660198526592,
+        "sigma_for_tau1_cm2g": 885.9510461731222
+      },
+      {
+        "name": "F571-V1",
+        "r_s_kpc": 11.0,
+        "rho_s": 1800000.0,
+        "nu_s_kms": 108.5,
+        "sigma_ours_cm2g": 0.003918935411455,
+        "tau_ours": 1.2476318661754341e-05,
+        "sigma_for_tau1_cm2g": 314.1099163704708
+      },
+      {
+        "name": "F574-1",
+        "r_s_kpc": 13.0,
+        "rho_s": 1800000.0,
+        "nu_s_kms": 128.2,
+        "sigma_ours_cm2g": 0.002838868776835704,
+        "tau_ours": 1.068105959540404e-05,
+        "sigma_for_tau1_cm2g": 265.7853138519368
+      },
+      {
+        "name": "F574-2",
+        "r_s_kpc": 4.9,
+        "rho_s": 1800000.0,
+        "nu_s_kms": 48.3,
+        "sigma_ours_cm2g": 0.020130938911418882,
+        "tau_ours": 2.854866330225269e-05,
+        "sigma_for_tau1_cm2g": 705.1447102194242
+      }
+    ]
+  },
+  "verdict": {
+    "channel_id": "26 (candidate, record-only)",
+    "statement": "At canonical amplitude the LSB core channel is trivially satisfied: sigma_eff(150 km/s) << the 0.035-0.2 cm2/g ceilings, cores stay cuspy. The core-size ceiling converts to an upper bound on any background boost k; compare k_max_core vs k_max_lit and take the stricter.",
+    "adoption_gate": "record-only; enters any ladder only with its own independent channel review (n_params-vs-n_channels rule)"
+  },
+  "limits_declared": [
+    "Hernquist mapping of an exponential disk + gas (arms given); Hernquist-only model",
+    "core metric = radius of 3D DM density maximum (not isothermal fit rc)",
+    "halo params from V200'+c' standard definitions, single galaxy, single Upsilon*",
+    "age arms 10/12/13 Gyr; tau capped at 0.4 (parametric model validity)",
+    "gamma_sigma = order1 (log first derivative) convention pinned by t41_v08 Validation E"
+  ],
+  "wall_time_s": 2.6
+}

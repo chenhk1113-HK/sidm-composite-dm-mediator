@@ -110,10 +110,11 @@
     "BM10_c": {
       "tcb_gyr": 1.439,
       "tau_final": 0.3127,
-      "mean_rel_err": 0.217,
-      "final_rel_err": 0.4621,
-      "max_rel_err": 0.4621,
-      "n_snaps": 10
+      "mean_rel_err": 0.2411,
+      "final_rel_err": 0.4748,
+      "max_rel_err": 0.4748,
+      "n_snaps": 10,
+      "hernquist_snaps": 10
     },
     "BM11_c": {
       "tcb_gyr": 0.56,
@@ -121,23 +122,26 @@
       "mean_rel_err": 0.8125,
       "final_rel_err": 0.9303,
       "max_rel_err": 0.9303,
-      "n_snaps": 2
+      "n_snaps": 2,
+      "hernquist_snaps": 0
     },
     "BM12_c": {
       "tcb_gyr": 47.412,
       "tau_final": 0.02,
-      "mean_rel_err": 0.8475,
-      "final_rel_err": 0.9419,
-      "max_rel_err": 0.9419,
-      "n_snaps": 20
+      "mean_rel_err": 0.5725,
+      "final_rel_err": 0.8125,
+      "max_rel_err": 0.8125,
+      "n_snaps": 20,
+      "hernquist_snaps": 20
     },
     "BM11": {
       "tcb_gyr": 9.906,
       "tau_final": 0.2928,
-      "mean_rel_err": 0.662,
-      "final_rel_err": 0.7796,
-      "max_rel_err": 0.7796,
-      "n_snaps": 30
+      "mean_rel_err": 0.3265,
+      "final_rel_err": 0.1974,
+      "max_rel_err": 0.6057,
+      "n_snaps": 30,
+      "hernquist_snaps": 30
     },
     "BM12": {
       "tcb_gyr": 6.786,
@@ -145,25 +149,28 @@
       "mean_rel_err": 0.6411,
       "final_rel_err": 0.5412,
       "max_rel_err": 0.7032,
-      "n_snaps": 22
+      "n_snaps": 22,
+      "hernquist_snaps": 0
     },
     "BM13": {
       "tcb_gyr": 11.359,
       "tau_final": 0.1937,
-      "mean_rel_err": 0.7119,
+      "mean_rel_err": 0.6055,
       "final_rel_err": 0.8201,
       "max_rel_err": 0.8201,
-      "n_snaps": 23
+      "n_snaps": 23,
+      "hernquist_snaps": 20
     }
   },
   "validation_D_model_vs_sim_order1": {
     "BM10_c": {
       "tcb_gyr": 1.439,
       "tau_final": 0.3127,
-      "mean_rel_err": 0.217,
-      "final_rel_err": 0.4621,
-      "max_rel_err": 0.4621,
-      "n_snaps": 10
+      "mean_rel_err": 0.2411,
+      "final_rel_err": 0.4748,
+      "max_rel_err": 0.4748,
+      "n_snaps": 10,
+      "hernquist_snaps": 10
     },
     "BM11_c": {
       "tcb_gyr": 0.56,
@@ -171,23 +178,26 @@
       "mean_rel_err": 0.8125,
       "final_rel_err": 0.9303,
       "max_rel_err": 0.9303,
-      "n_snaps": 2
+      "n_snaps": 2,
+      "hernquist_snaps": 0
     },
     "BM12_c": {
       "tcb_gyr": 47.412,
       "tau_final": 0.02,
-      "mean_rel_err": 0.8475,
-      "final_rel_err": 0.9419,
-      "max_rel_err": 0.9419,
-      "n_snaps": 20
+      "mean_rel_err": 0.2424,
+      "final_rel_err": 0.5019,
+      "max_rel_err": 0.5019,
+      "n_snaps": 20,
+      "hernquist_snaps": 20
     },
     "BM11": {
       "tcb_gyr": 9.906,
       "tau_final": 0.2928,
-      "mean_rel_err": 0.426,
-      "final_rel_err": 0.5406,
-      "max_rel_err": 0.5437,
-      "n_snaps": 30
+      "mean_rel_err": 0.1313,
+      "final_rel_err": 0.1974,
+      "max_rel_err": 0.3096,
+      "n_snaps": 30,
+      "hernquist_snaps": 30
     },
     "BM12": {
       "tcb_gyr": 6.786,
@@ -195,25 +205,28 @@
       "mean_rel_err": 0.3604,
       "final_rel_err": 0.2042,
       "max_rel_err": 0.4069,
-      "n_snaps": 22
+      "n_snaps": 22,
+      "hernquist_snaps": 0
     },
     "BM13": {
       "tcb_gyr": 11.359,
       "tau_final": 0.1937,
-      "mean_rel_err": 0.4977,
+      "mean_rel_err": 0.191,
       "final_rel_err": 0.6122,
       "max_rel_err": 0.6122,
-      "n_snaps": 23
+      "n_snaps": 23,
+      "hernquist_snaps": 20
     }
   },
   "validation_D_model_vs_sim_0.1rs": {
     "BM10_c": {
       "tcb_gyr": 1.439,
       "tau_final": 0.3127,
-      "mean_rel_err": 0.217,
-      "final_rel_err": 0.4621,
-      "max_rel_err": 0.4621,
-      "n_snaps": 10
+      "mean_rel_err": 0.2411,
+      "final_rel_err": 0.4748,
+      "max_rel_err": 0.4748,
+      "n_snaps": 10,
+      "hernquist_snaps": 10
     },
     "BM11_c": {
       "tcb_gyr": 0.56,
@@ -221,23 +234,26 @@
       "mean_rel_err": 0.8125,
       "final_rel_err": 0.9303,
       "max_rel_err": 0.9303,
-      "n_snaps": 2
+      "n_snaps": 2,
+      "hernquist_snaps": 0
     },
     "BM12_c": {
       "tcb_gyr": 47.412,
       "tau_final": 0.02,
-      "mean_rel_err": 0.8475,
-      "final_rel_err": 0.9419,
-      "max_rel_err": 0.9419,
-      "n_snaps": 20
+      "mean_rel_err": 0.2424,
+      "final_rel_err": 0.5019,
+      "max_rel_err": 0.5019,
+      "n_snaps": 20,
+      "hernquist_snaps": 20
     },
     "BM11": {
       "tcb_gyr": 9.906,
       "tau_final": 0.2928,
-      "mean_rel_err": 0.426,
-      "final_rel_err": 0.5406,
-      "max_rel_err": 0.5437,
-      "n_snaps": 30
+      "mean_rel_err": 0.1313,
+      "final_rel_err": 0.1974,
+      "max_rel_err": 0.3096,
+      "n_snaps": 30,
+      "hernquist_snaps": 30
     },
     "BM12": {
       "tcb_gyr": 6.786,
@@ -245,15 +261,17 @@
       "mean_rel_err": 0.3604,
       "final_rel_err": 0.2042,
       "max_rel_err": 0.4069,
-      "n_snaps": 22
+      "n_snaps": 22,
+      "hernquist_snaps": 0
     },
     "BM13": {
       "tcb_gyr": 11.359,
       "tau_final": 0.1937,
-      "mean_rel_err": 0.4977,
+      "mean_rel_err": 0.191,
       "final_rel_err": 0.6122,
       "max_rel_err": 0.6122,
-      "n_snaps": 23
+      "n_snaps": 23,
+      "hernquist_snaps": 20
     }
   },
   "gamma_convention_choice": {
@@ -272,23 +290,35 @@
     "note": "t_i = tau_pub * t_cb; plausibility check, formation-time scale"
   },
   "validation_C_ggsl_proxy": {
-    "proxy_model_B": 0.9536084218033295,
+    "isolated_model_B": 1.005958704200373,
+    "isolated_model_A": 0.6787439300361507,
+    "with_host_model_B": 1.0270934053951524,
+    "with_host_model_A": 0.7454815776187073,
     "n_selected_SIDM_B": 11,
-    "proxy_model_A": 0.6434219667544512,
     "n_selected_SIDM_A": 5,
     "n_selected_CDM": 13,
     "published_halo1_B": 1.45,
     "published_halo1_A": 1.51,
-    "note": "isolated-lens proxy, host convergence/shear and the 11-view average omitted; sigma_T proxied by theta_E^2 (calibrated 1.01-1.13 against their Table 1)"
+    "host": {
+      "host_nu_kms": 1067.7,
+      "host_sigma_B_cm2g": 0.0029,
+      "host_tau": 0.0,
+      "median_kappa_CDM": 0.049,
+      "median_kappa_SIDM_B": 0.05,
+      "n_views": 11,
+      "R_floor_kpc": 3.0,
+      "G_MIN": 0.05
+    },
+    "note": "11-view host convergence via mean line-of-sight column density of the host (Hernquist baryons + DM profile, CDM vs SIDM host); sigma_T proxied by view-mean R_E^2; subhalo-host arc selection still proxied"
   },
   "our_model_scenarios": {
     "canonical_live": {
-      "R_GGSL": 0.9085751204538441,
+      "R_GGSL": 0.8378642275123079,
       "R_boot_16_84": [
-        0.7813,
-        1.0871
+        0.7974,
+        0.8989
       ],
-      "n_selected_SIDM": 13,
+      "n_selected_SIDM": 12,
       "sigma_eff_lens_band_cm2g_p16_p50_p84": [
         0.000283,
         0.000987,
@@ -297,12 +327,12 @@
       "tau_ours_median": 3.6e-05
     },
     "t88ce_MAP_bg": {
-      "R_GGSL": 0.9084534680432957,
+      "R_GGSL": 0.8374987654637637,
       "R_boot_16_84": [
-        0.7791,
-        1.0686
+        0.7947,
+        0.9017
       ],
-      "n_selected_SIDM": 13,
+      "n_selected_SIDM": 12,
       "sigma_eff_lens_band_cm2g_p16_p50_p84": [
         0.000298,
         0.001038,
@@ -311,12 +341,12 @@
       "tau_ours_median": 3.8e-05
     },
     "t88ce_p16_bg": {
-      "R_GGSL": 0.90823444162957,
+      "R_GGSL": 0.836698461494528,
       "R_boot_16_84": [
-        0.7736,
-        1.0728
+        0.7924,
+        0.8927
       ],
-      "n_selected_SIDM": 13,
+      "n_selected_SIDM": 12,
       "sigma_eff_lens_band_cm2g_p16_p50_p84": [
         0.000336,
         0.001167,
@@ -325,12 +355,12 @@
       "tau_ours_median": 4.3e-05
     },
     "t88ce_median_bg": {
-      "R_GGSL": 0.9669276181411584,
+      "R_GGSL": 0.8316009377091397,
       "R_boot_16_84": [
-        0.8154,
-        1.1397
+        0.7858,
+        0.8904
       ],
-      "n_selected_SIDM": 15,
+      "n_selected_SIDM": 12,
       "sigma_eff_lens_band_cm2g_p16_p50_p84": [
         0.001232,
         0.004231,
@@ -339,12 +369,12 @@
       "tau_ours_median": 0.000153
     },
     "t88ce_p84_bg": {
-      "R_GGSL": 0.9770141480737606,
+      "R_GGSL": 0.8313187159775884,
       "R_boot_16_84": [
-        0.8556,
-        1.1969
+        0.7889,
+        0.8916
       ],
-      "n_selected_SIDM": 15,
+      "n_selected_SIDM": 12,
       "sigma_eff_lens_band_cm2g_p16_p50_p84": [
         0.00153,
         0.005248,
@@ -353,12 +383,12 @@
       "tau_ours_median": 0.000189
     },
     "no_peak_nuisance": {
-      "R_GGSL": 0.9085751318785916,
+      "R_GGSL": 0.8378642350486731,
       "R_boot_16_84": [
-        0.777,
-        1.0811
+        0.7955,
+        0.8941
       ],
-      "n_selected_SIDM": 13,
+      "n_selected_SIDM": 12,
       "sigma_eff_lens_band_cm2g_p16_p50_p84": [
         0.000283,
         0.000967,
@@ -367,12 +397,12 @@
       "tau_ours_median": 3.5e-05
     },
     "flat_peak_047_floor": {
-      "R_GGSL": 1.0142433744749524,
+      "R_GGSL": 0.8476404926303871,
       "R_boot_16_84": [
-        0.8505,
-        1.25
+        0.7979,
+        0.93
       ],
-      "n_selected_SIDM": 15,
+      "n_selected_SIDM": 13,
       "sigma_eff_lens_band_cm2g_p16_p50_p84": [
         0.002556,
         0.008757,
@@ -383,9 +413,10 @@
   },
   "required_boost_scan": {
     "k_vs_R": {
-      "10": 0.9304668902900933,
-      "100": 0.9444552577138269,
-      "1000": 0.9744536195886059
+      "10": 0.8475660848223247,
+      "100": 0.854865138250871,
+      "1000": 0.8729338681339532,
+      "10000": 0.8181340940961523
     },
     "k_star_for_R_ge_1.43": null,
     "note": "k multiplies the whole canonical sigma_eff curve"
@@ -396,15 +427,15 @@
       2.65
     ],
     "observed_excess_status": "'a reduced, methodology-dependent excess of up to a factor of about 2-3, with its magnitude remaining under debate' (2611.27249 Sec I, verbatim)",
-    "candidate_excess_source_unverified_identity": "arXiv:2608.30079 Roche, McDonald, Natarajan, Sharon, Dutra, Meneghetti & Vogelsberger 2026 (resolved 2026-11-26 from 2611.27249 ref list; KB to_verify/2608.30079_roche_2026_ggsl_host_dependence.md). Earlier guess arXiv:2309.05799 = Meneghetti+2023 = their ref [21], not [24].",
+    "candidate_excess_source_resolved": "arXiv:2608.30079 Roche et al. 2026 = their ref [24] (resolved 2026-11-26 from 2611.27249 reference list; KB to_verify/2608.30079_roche_2026_ggsl_host_dependence.md); earlier guess arXiv:2309.05799 = Meneghetti+2023 = their ref [21]",
     "adoption_gate": "record-only; not a likelihood until the excess magnitude settles"
   },
   "limits_declared": [
-    "isolated-lens proxy: host convergence/shear and 11-view average omitted",
-    "sigma_T proxied by theta_E^2 (calibrated to their own Table 1 ratios, residual 1-13%)",
+    "host convergence/shear via mean line-of-sight column density, 11 random views, g clamped at G_MIN=0.05; subhalo-host arc selection (their 0.18-0.58 arcsec^2 cuts) still proxied",
+    "sigma_T proxied by view-mean R_E^2 (calibrated to their own Table 1 ratios, residual 1-13%)",
     "single cluster (TNG300-1 main0 published subhalo CSV), not three clusters",
     "our sigma(v) treated as angle-integrated transport cross section in the v^5-f average",
     "posterior scenarios vary background amplitude only; peak amplitude held canonical"
   ],
-  "wall_time_s": 221.0
+  "wall_time_s": 232.1
 }

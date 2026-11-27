@@ -246,8 +246,8 @@ MASS_UNIT = 1.0e10  # CSV Mh/Mb units: 1e10 Msun
 def profile_rho_dm(row, tau):
     r = row["r_grid"]
     return rhoDZcore_cal(row["Mh"], row["Ms"], r, row["rhosx"], row["c200"],
-                         row["rsx"], min(tau, TAU_CAP), row["rhoH"], row["rH"],
-                         row["rhoss"], row["rss"])
+                         row["rsx"], min(max(tau, TAU_ZERO_PLUS), TAU_CAP),
+                         row["rhoH"], row["rH"], row["rhoss"], row["rss"])
 
 
 def profile_rho_stars(row, r):
@@ -279,6 +279,39 @@ def einstein_radius(row, rho_dm):
     t = f[i] / (f[i] - f[i + 1])
     R_E = R_grid[i] + t * (R_grid[i + 1] - R_grid[i])
     return R_E / (D_L_KPC * ARCSEC_RAD)  # arcsec
+
+
+G_MIN = 0.05  # clamp on the effective critical-density factor near host critical curves
+TAU_ZERO_PLUS = 1e-12  # same-branch tau->0+ limit (see profile_cdm_ac docstring)
+
+
+def solve_theta_g(m2d, R_grid, g):
+    """Tangential critical crossing M2D(<R>) = pi*Sigma_cr*g*R^2 -> arcsec.
+    g = 1 - kappa - gamma (local isothermal patch: 1 - Sigma_host(<R>)/Sigma_cr).
+    m2d precomputed: no profile re-integration per view."""
+    rhs = math.pi * SIGMA_CR * max(g, G_MIN) * R_grid**2
+    f = m2d - rhs
+    idx = np.where((f[:-1] >= 0.0) & (f[1:] < 0.0))[0]
+    if idx.size == 0:
+        return None
+    i = idx[0]
+    t = f[i] / (f[i] - f[i + 1])
+    R_E = R_grid[i] + t * (R_grid[i + 1] - R_grid[i])
+    return R_E / (D_L_KPC * ARCSEC_RAD)
+
+
+def subhalo_lens_quantities(row, rho_dm, g_views):
+    """(theta_iso, sigma_iso, sigma_host) with sigma_host = mean over views of
+    R_E(view)^2 (arcsec^2 proxy for the sigma_T area integral)."""
+    r = row["r_grid"]
+    rho_tot = rho_dm + profile_rho_stars(row, r)
+    m2d = m2d_enclosed(rho_tot, r, row["R_grid"])
+    theta_iso = solve_theta_g(m2d, row["R_grid"], 1.0)
+    sigma_iso = theta_iso * theta_iso if theta_iso is not None else None
+    vals = [solve_theta_g(m2d, row["R_grid"], g) for g in g_views]
+    vals = [v for v in vals if v is not None]
+    sigma_host = float(np.mean([v * v for v in vals])) if vals else None
+    return theta_iso, sigma_iso, sigma_host
 
 
 # ---------------------------------------------------------------------------
@@ -360,6 +393,13 @@ def main():
                 arr = np.genfromtxt(vt, delimiter=",", names=True)
                 times = np.atleast_1d(arr["Time"])
             steps, residuals = [], []
+            # per-snapshot Hernquist baryon fits (their own fits), not the fixed constants
+            hf = sim_dir / name / "hernquist_fit_results.csv"
+            hfit = None
+            if hf.exists():
+                harr = np.genfromtxt(hf, delimiter=",", names=True)
+                hfit = (np.atleast_1d(harr["rhoH_fit"]), np.atleast_1d(harr["rH_fit"]))
+            used_hfit = 0
             for snap in range(0, b["nsnap"], max(1, b["nsnap"] // 20)):
                 p = sim_dir / name / f"prof_bound_halo_snapshot_snap{snap:03d}.txt"
                 if not p.exists():
@@ -368,8 +408,13 @@ def main():
                 if sim_md is None or sim_md <= 0:
                     continue
                 t = float(times[snap]) if times is not None and snap < len(times) else b["dt"] * snap
+                if hfit is not None and snap < len(hfit[0]) and hfit[0][snap] > 0:
+                    rhoH_s, rH_s = float(hfit[0][snap]), float(hfit[1][snap])
+                    used_hfit += 1
+                else:
+                    rhoH_s, rH_s = b["rhoH"], b["rH"]
                 model_md = rhocbDZ(heps, b["Mh"], b["Ms"], b["rhos"], b["c200"], b["rs"],
-                                   t / tcb, b["rhoH"], b["rH"])
+                                   t / tcb, rhoH_s, rH_s)
                 if not np.isfinite(model_md) or model_md <= 0:
                     continue  # legacy rhoDZcore out-of-range fractional powers at tiny r
                 steps.append((snap, round(t / tcb, 4)))
@@ -382,6 +427,7 @@ def main():
                     "final_rel_err": round(float(residuals[-1]), 4),
                     "max_rel_err": round(float(np.max(residuals)), 4),
                     "n_snaps": len(residuals),
+                    "hernquist_snaps": used_hfit,
                 }
         return valD
 
@@ -452,10 +498,12 @@ def main():
 
     def profile_cdm_ac(row):
         """CDM baseline = INITIAL (rhoss,rss) state + model's internal adiabatic
-        contraction at tau=0 -- the CSV rhosx/rsx fits carry published-SIDM history
-        and must NOT be used for the CDM side."""
+        contraction in the tau->0+ limit -- the same branch of rhoDZcore_cal the SIDM
+        side uses. (tau == 0 exactly selects a different internal construction: the bare
+        AC profile without any core, which is 25% 'lensingier' and contaminates ratios.)
+        The CSV rhosx/rsx fits carry published-SIDM history and must NOT be used here."""
         return rhoDZcore_cal(row["Mh"], row["Ms"], row["r_grid"], row["rhoss"],
-                             row["c200"], row["rss"], 0.0, row["rhoH"], row["rH"],
+                             row["c200"], row["rss"], TAU_ZERO_PLUS, row["rhoH"], row["rH"],
                              row["rhoss"], row["rss"])
 
     out["validation_B_ages_gyr"] = {
@@ -467,31 +515,159 @@ def main():
         "note": "t_i = tau_pub * t_cb; plausibility check, formation-time scale",
     }
 
-    # ---------------- CDM and published-model lens baselines ---------------------------
-    theta_cdm, theta_B = [], []
-    for r, tp in zip(rows, tau_pub):
-        theta_cdm.append(einstein_radius(r, profile_cdm_ac(r)))
-        theta_B.append(einstein_radius(r, profile_rho_dm(r, tp)))
+    # ---------------- Host halo, 11-view convergence, lens baselines (c2) ---------------
+    host = next(({k: rec[k] for k in data.dtype.names} for rec in data if int(rec["i"]) == 0), None)
+    host_done = False
+    host_info = {}
+    views = rng.normal(size=(11, 3))
+    views /= np.linalg.norm(views, axis=1)[:, None]
+    iso_g = [1.0]
 
-    def ggsl_ratio(theta_s, theta_c):
-        sel_s = [t for t in theta_s if t is not None and 0.5 < t <= 3.0]
-        sel_c = [t for t in theta_c if t is not None and 0.5 < t <= 3.0]
-        num = sum(t * t for t in sel_s)
-        den = sum(t * t for t in sel_c)
+    if host is not None and all(np.isfinite(host[k]) for k in
+                                ("Mh", "Mb", "rhoss", "rss", "rhoH", "rH", "c200", "rhosx", "rsx")):
+        host["Mh"] = host["Mh"] * MASS_UNIT
+        host["Ms"] = host["Mb"] * MASS_UNIT
+        r_h = np.logspace(math.log10(0.05), math.log10(4000.0), 1200)
+        log_r_h = np.log(r_h)
+        host_nu = nu_eff_kms(host["vmax"], host["rhoss"], host["rss"], host["rhoH"], host["rH"])
+        host_sB = sigma_eff_rutherford(*MODEL_B, host_nu)
+        host_tau = float(host["tr"]) if np.isfinite(host["tr"]) else 0.0
+
+        def host_stars(rr):
+            x = rr / host["rH"]
+            return host["rhoH"] / (x * (1.0 + x) ** 3)
+
+        def host_profile(rhosx, rsx, tau_h):
+            rho = rhoDZcore_cal(host["Mh"], host["Ms"], r_h, rhosx, host["c200"], rsx,
+                                min(max(tau_h, TAU_ZERO_PLUS), TAU_CAP), host["rhoH"],
+                                host["rH"], host["rhoss"], host["rss"])
+            return np.maximum(rho, 0.0) + host_stars(r_h)
+
+        def column_sigma(rho_tot, Rq):
+            z = np.concatenate([[0.0], np.logspace(math.log10(0.05), math.log10(3900.0), 260)])
+            rq = np.sqrt(Rq * Rq + z * z)
+            m = rq <= r_h[-1]
+            if m.sum() < 3:
+                return 0.0
+            rho_q = np.exp(np.interp(np.log(rq[m]), log_r_h,
+                                     np.log(np.maximum(rho_tot, 1e-40))))
+            return 2.0 * np.trapezoid(rho_q, z[m])
+
+        host_pos = np.array([host["X"], host["Y"], host["Z"]], dtype=float)
+
+        def rel_pos(row):
+            """CSV X/Y/Z are box coordinates; the host center is row 0's position."""
+            P = np.array([row["X"], row["Y"], row["Z"]], dtype=float)
+            return P - host_pos
+
+        def g_views_for(rho_tot):
+            outs = []
+            for row in rows:
+                P = rel_pos(row)
+                if not np.all(np.isfinite(P)):
+                    outs.append(list(iso_g))  # declared fallback: isolated
+                    continue
+                gs = []
+                for v in views:
+                    Rp = P - np.dot(P, v) * v
+                    Rp = max(float(np.linalg.norm(Rp)), 3.0)  # kpc floor: baryon-core interior
+                    kap = column_sigma(rho_tot, Rp) / SIGMA_CR
+                    gs.append(max(1.0 - kap, G_MIN))
+                outs.append(gs)
+            return outs
+
+        def median_kappa(rho_tot):
+            ks = []
+            for row in rows:
+                P = rel_pos(row)
+                if np.all(np.isfinite(P)):
+                    for v in views:
+                        Rp = max(float(np.linalg.norm(P - np.dot(P, v) * v)), 3.0)
+                        ks.append(column_sigma(rho_tot, Rp) / SIGMA_CR)
+            return round(float(np.median(ks)), 3) if ks else None
+
+        rho_h_cdm = host_profile(host["rhoss"], host["rss"], TAU_ZERO_PLUS)
+        rho_h_sidmB = host_profile(host["rhosx"], host["rsx"], host_tau)
+        host_tau_A = host_tau * sigma_eff_rutherford(*MODEL_A, host_nu) / max(host_sB, 1e-12)
+        rho_h_sidmA = host_profile(host["rhosx"], host["rsx"], host_tau_A)
+        gC = g_views_for(rho_h_cdm)
+        gB = g_views_for(rho_h_sidmB)
+        gA = g_views_for(rho_h_sidmA)
+        host_info = {
+            "host_nu_kms": round(float(host_nu), 1),
+            "host_sigma_B_cm2g": round(float(host_sB), 4),
+            "host_tau": round(host_tau, 3),
+            "median_kappa_CDM": median_kappa(rho_h_cdm),
+            "median_kappa_SIDM_B": median_kappa(rho_h_sidmB),
+            "n_views": 11, "R_floor_kpc": 3.0, "G_MIN": G_MIN,
+        }
+        host_done = True
+        clear_model_caches()
+
+    def profile_ours(row, tau):
+        """Our-model SIDM profile: INITIAL (rhoss,rss) state + model-internal adiabatic
+        contraction + our tau. The CSV rhosx/rsx fits must NOT be used here -- they carry
+        the published run's own SIDM history, which our model did not produce (double-count)."""
+        return rhoDZcore_cal(row["Mh"], row["Ms"], row["r_grid"], row["rhoss"],
+                             row["c200"], row["rss"], min(max(tau, TAU_ZERO_PLUS), TAU_CAP),
+                             row["rhoH"], row["rH"], row["rhoss"], row["rss"])
+
+    theta_cdm, theta_B, theta_A = [], [], []
+    sigC_iso, sigC_h, sigB_iso, sigB_h, sigA_iso, sigA_h = [], [], [], [], [], []
+    tau_A = tau_pub * sA / np.maximum(sB, 1e-12)
+    for i, (r, tp) in enumerate(zip(rows, tau_pub)):
+        t1, s1i, s1h = subhalo_lens_quantities(r, profile_cdm_ac(r), gC[i] if host_done else iso_g)
+        t2, s2i, s2h = subhalo_lens_quantities(r, profile_rho_dm(r, tp), gB[i] if host_done else iso_g)
+        t3, s3i, s3h = subhalo_lens_quantities(r, profile_rho_dm(r, tau_A[i]),
+                                               gA[i] if host_done else iso_g)
+        theta_cdm.append(t1); sigC_iso.append(s1i); sigC_h.append(s1h)
+        theta_B.append(t2); sigB_iso.append(s2i); sigB_h.append(s2h)
+        theta_A.append(t3); sigA_iso.append(s3i); sigA_h.append(s3h)
+
+    def ggsl_ratio(sigma_s, sigma_c, theta_s, theta_c):
+        sel_s = [s for s, t in zip(sigma_s, theta_s)
+                 if s is not None and t is not None and 0.5 < t <= 3.0]
+        sel_c = [s for s, t in zip(sigma_c, theta_c)
+                 if s is not None and t is not None and 0.5 < t <= 3.0]
+        num = sum(sel_s)
+        den = sum(sel_c)
         return (num / den if den > 0 else None), len(sel_s), len(sel_c)
 
-    rB, nB, nC = ggsl_ratio(theta_B, theta_cdm)
-    tau_A = tau_pub * sA / np.maximum(sB, 1e-12)
-    theta_A = [einstein_radius(r, profile_rho_dm(r, ta)) for r, ta in zip(rows, tau_A)]
-    rA, nA, _ = ggsl_ratio(theta_A, theta_cdm)
+    sig_cdm_used = sigC_h if host_done else sigC_iso
+
+    def scenario_lens(fn):
+        """Our-model response for a sigma curve fn(v): subhalos AND host evolved under it."""
+        s_ours = np.array([sigma_eff_from_curve(fn, r["nu"]) for r in rows])
+        tau_ours = tau_pub * s_ours / np.maximum(sB, 1e-12)
+        g_ours = None
+        if host_done:
+            s_h = sigma_eff_from_curve(fn, host_nu)
+            g_ours = g_views_for(host_profile(host["rhoss"], host["rss"],
+                                              host_tau * s_h / max(host_sB, 1e-12)))
+        theta_ours, sig_ours = [], []
+        for i, (r, t) in enumerate(zip(rows, tau_ours)):
+            t2, s2i, s2h = subhalo_lens_quantities(r, profile_ours(r, t),
+                                                   g_ours[i] if g_ours else iso_g)
+            theta_ours.append(t2); sig_ours.append(s2h if g_ours else s2i)
+        ratio, n_sel, _ = ggsl_ratio(sig_ours, sig_cdm_used, theta_ours, theta_cdm)
+        clear_model_caches()
+        return s_ours, tau_ours, theta_ours, sig_ours, ratio, n_sel
+
+    rB_iso, _, _ = ggsl_ratio(sigB_iso, sigC_iso, theta_B, theta_cdm)
+    rA_iso, _, _ = ggsl_ratio(sigA_iso, sigC_iso, theta_A, theta_cdm)
+    rB_h, nB, nC = ggsl_ratio(sigB_h if host_done else sigB_iso, sig_cdm_used, theta_B, theta_cdm)
+    rA_h, nA, _ = ggsl_ratio(sigA_h if host_done else sigA_iso, sig_cdm_used, theta_A, theta_cdm)
     out["validation_C_ggsl_proxy"] = {
-        "proxy_model_B": rB, "n_selected_SIDM_B": nB,
-        "proxy_model_A": rA, "n_selected_SIDM_A": nA,
-        "n_selected_CDM": nC,
+        "isolated_model_B": rB_iso, "isolated_model_A": rA_iso,
+        "with_host_model_B": rB_h if host_done else None,
+        "with_host_model_A": rA_h if host_done else None,
+        "n_selected_SIDM_B": nB, "n_selected_SIDM_A": nA, "n_selected_CDM": nC,
         "published_halo1_B": PUBLISHED_HALO1_RATIOS["B_w120_sigma70"],
         "published_halo1_A": PUBLISHED_HALO1_RATIOS["A_w500_sigma20"],
-        "note": ("isolated-lens proxy, host convergence/shear and the 11-view average omitted; "
-                 "sigma_T proxied by theta_E^2 (calibrated 1.01-1.13 against their Table 1)"),
+        "host": host_info,
+        "note": ("11-view host convergence via mean line-of-sight column density of the "
+                 "host (Hernquist baryons + DM profile, CDM vs SIDM host); sigma_T proxied "
+                 "by view-mean R_E^2; subhalo-host arc selection still proxied"),
     }
 
     # ---------------- Our model: scenarios ---------------------------------------------
@@ -506,23 +682,21 @@ def main():
         "flat_peak_047_floor": (0.47 * K, SIGMA_PEAK_CM2_PER_G),
     }
     results = {}
-    per_scenario_theta = {}
     for name, (s0, spk) in scenarios.items():
         fn = lambda v, s0=s0, spk=spk: sigma_eff_ours(v, s0, spk)
-        s_ours = np.array([sigma_eff_from_curve(fn, r["nu"]) for r in rows])
-        tau_ours = tau_pub * s_ours / np.maximum(sB, 1e-12)
-        theta_ours = [einstein_radius(r, profile_rho_dm(r, t)) for r, t in zip(rows, tau_ours)]
-        ratio, n_sel, _ = ggsl_ratio(theta_ours, theta_cdm)
-        per_scenario_theta[name] = (theta_ours, ratio)
-        # bootstrap over subhalos
+        s_ours, tau_ours, theta_ours, sig_ours, ratio, n_sel = scenario_lens(fn)
+        # bootstrap over subhalos (sigma sums, selection frozen on theta_iso)
+        maskS = np.array([t is not None and 0.5 < t <= 3.0 for t in theta_ours])
+        maskC = np.array([t is not None and 0.5 < t <= 3.0 for t in theta_cdm])
+        s_arr = np.array([s if s is not None else 0.0 for s in sig_ours])
+        c_arr = np.array([s if s is not None else 0.0 for s in sig_cdm_used])
         idx_all = np.arange(len(rows))
         boots = []
         for _ in range(1000):
             pick = rng.choice(idx_all, size=len(rows), replace=True)
-            num = sum(t * t for j in pick for t in [theta_ours[j]] if t is not None and 0.5 < t <= 3.0)
-            den = sum(t * t for j in pick for t in [theta_cdm[j]] if t is not None and 0.5 < t <= 3.0)
+            den = c_arr[pick][maskC[pick]].sum()
             if den > 0:
-                boots.append(num / den)
+                boots.append(s_arr[pick][maskS[pick]].sum() / den)
         boots = np.array(boots)
         results[name] = {
             "R_GGSL": ratio,
@@ -538,17 +712,23 @@ def main():
     # required-boost scan: multiply canonical sigma_eff curve by k until R >= 1.43
     def ratio_at_k(k):
         fn = lambda v: k * sigma_eff_ours(v, SIGMA_0_CM2_PER_G, SIGMA_PEAK_CM2_PER_G)
-        s_ours = np.array([sigma_eff_from_curve(fn, r["nu"]) for r in rows])
-        tau_ours = tau_pub * s_ours / np.maximum(sB, 1e-12)
-        th = [einstein_radius(r, profile_rho_dm(r, t)) for r, t in zip(rows, tau_ours)]
-        val = ggsl_ratio(th, theta_cdm)[0]
-        clear_model_caches()
-        return val
-    lo, hi = 0.1, 4.0  # log10 k
-    ks = {round(10 ** k, 3): ratio_at_k(10 ** k) for k in [1, 2, 3]}
+        return scenario_lens(fn)[4]
+    lo, hi = None, None  # log10 k bracket
+    ks = {round(10 ** k, 3): ratio_at_k(10 ** k) for k in [1, 2, 3, 4]}
     kstar = None
-    if ks.get(100.0) is not None and ks.get(10.0) is not None and ks[100.0] >= 1.43 >= ks[10.0]:
-        lo, hi = 1.0, 2.0
+    prev_k, prev_v = None, None
+    for kx in sorted(ks):
+        vx = ks[kx]
+        if vx is None:
+            continue
+        if prev_v is not None and prev_v < 1.43 <= vx:
+            lo, hi = math.log10(prev_k), math.log10(kx)
+            break
+        prev_k, prev_v = kx, vx
+    if lo is None and prev_v is not None and prev_v < 1.43:
+        # monotone R(k): if even 1e4 does not reach 1.43, kstar stays None (reported)
+        pass
+    if lo is not None:
         for _ in range(12):
             mid = 0.5 * (lo + hi)
             if ratio_at_k(10 ** mid) >= 1.43:
@@ -570,8 +750,10 @@ def main():
         "adoption_gate": "record-only; not a likelihood until the excess magnitude settles",
     }
     out["limits_declared"] = [
-        "isolated-lens proxy: host convergence/shear and 11-view average omitted",
-        "sigma_T proxied by theta_E^2 (calibrated to their own Table 1 ratios, residual 1-13%)",
+        "host convergence/shear via mean line-of-sight column density, 11 random views, "
+        "g clamped at G_MIN=0.05; subhalo-host arc selection (their 0.18-0.58 arcsec^2 cuts) "
+        "still proxied",
+        "sigma_T proxied by view-mean R_E^2 (calibrated to their own Table 1 ratios, residual 1-13%)",
         "single cluster (TNG300-1 main0 published subhalo CSV), not three clusters",
         "our sigma(v) treated as angle-integrated transport cross section in the v^5-f average",
         "posterior scenarios vary background amplitude only; peak amplitude held canonical",
