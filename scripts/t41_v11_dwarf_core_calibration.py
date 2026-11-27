@@ -1,6 +1,12 @@
 #!/usr/bin/env python
 """t41_v11: dwarf-calibrated core inversion (record-only; ladder untouched).
 
+# PAIRING: ARCHIVED PAIR. This module binds the archived pairing of the v19.2-E fit
+# (f_H = 0.297: sigma_0 = 0.0265, sigma_peak = 2025.57 cm^2/g) as its
+# k = ARCHIVED_PAIR_F_H_OVER_CANONICAL anchor, and touches the live canonical curve only
+# through sigma_eff_canonical(v) at k = 1. Registry: scripts/fH_pairing_registry.py;
+# docs/V19_2_F_REFERENCE_DATA_REGISTRY.md section 7.20.
+
 Owner decision 2026-11-27 item 3: "dwarf-calibrated core machinery".
 
 Question answered: what cross section would the VENDORED parametric mechanism
@@ -46,7 +52,7 @@ ANCHORS = {                # observed-core anchors; None = no published core mea
     "Sculptor": 0.4,       # kpc, Read+ 2019 lower band (declared band anchor)
 }
 READ2019_BAND = [0.4, 1.5]  # kpc, Read+ 2019 dSph core radii band
-F_H_ARCH = 0.297            # archived f_H (finding F27)
+F_H_ARCHIVED_PAIR = 0.297            # archived f_H (finding F27)
 
 
 def main():
@@ -93,7 +99,7 @@ def main():
             "sigma_req_balberg_cm2g_particle_level": sigma_req_balberg,
             "sigma_req_cb_cm2g_halo_level": sigma_req_cb,
             "vs_live_canonical_sigma_eff_x": sigma_req_cb / sigma_eff_live,
-            "vs_horigome_halo_equivalent_0p0176_x": sigma_req_cb / (0.2 * F_H_ARCH ** 2),
+            "vs_horigome_halo_equivalent_0p0176_x": sigma_req_cb / (0.2 * F_H_ARCHIVED_PAIR ** 2),
             "vs_ngc5963_boost_cap_k50_x": sigma_req_cb / (50.0 * sigma_eff_live),
         })
         deficits.append(deficit_at_tau1)

@@ -22,33 +22,47 @@ M_CHI_GEV = 1.0
 # Mediator mass: 200 eV = 2e-7 GeV (Yukawa with sub-eV mediator)
 M_PHI_GEV = 200e-9
 
-# Target velocity at Cloud-9 resonance: 29.4 km/s
-# Per Phase 44 free fit (phase44_joint_fit.json best_params[3] = 29.36)
-# Constants.py uses 29.4 (rounded); paper §2.6 line 152 used 28 (baseline, FIXED R74)
-V_TARGET_KMS = 29.4
+# ============================================================================
+# CANONICAL MIGRATION 2026-11-27 (owner decision "migrate to 1.2"):
+# The canonical sigma/m(v) parameters are the v19.2-E A.2 5-parameter DE
+# best fit (sigma_1 = 1.2 km/s), which the likelihood scores 5/8 channels
+# (PASS 5 / MARGINAL 2 / FAIL 1). The Phase-44 (v19.2-D) values sigma_1 = 4.4,
+# v_target = 29.4, a_slope = 1.93, sigma_peak(live) = 27.2725, sigma_0(live)
+# = 0.0081504 are SUPERSEDED and preserved below under LEGACY_V19_2_D_* names.
+# Paper body text and the derived headline hierarchy table still carry D-era
+# numbers; the full paper migration belongs to the versioned round (owner
+# decision 2026-11-27: code migrated locally, paper mass-rewrite deferred).
+# Registry record: docs/V19_2_F_REFERENCE_DATA_REGISTRY.md §7.20.
+# ============================================================================
 
-# R76: RESOLVED σ vs FWHM. The Gaussian σ width used in all formulas is 4.4 km/s.
-# (Previously labelled FWHM_KMS = 4.4 but used as Gaussian σ in exp(-Δ²/(2*4.4²))).
-# The numerical value is unchanged; only the variable name is corrected.
-# Equivalent FWHM = 4.4 × 2.355 = 10.36 km/s.
-SIGMA_KMS = 4.4  # Gaussian σ (NOT FWHM) — historical rename in R76 from FWHM_KMS; see C.2 in R88(45) audit  # Gaussian σ width (R76 renamed from FWHM_KMS)
+# Target velocity at Cloud-9 resonance: 28.47 km/s (v19.2-E A.2 DE fit)
+V_TARGET_KMS = 28.47
+
+# Gaussian resonance width: 1.2 km/s (v19.2-E A.2 DE fit; FWHM = 2.83 km/s).
+# The v19.2-D value 4.4 km/s is archived as LEGACY_V19_2_D_SIGMA_KMS below.
+SIGMA_KMS = 1.2
+
+# Archived Phase-44 (v19.2-D) canonical fit — preserved verbatim for
+# reproducibility of every pre-2026-11-27 artifact and for pairing self-checks.
+LEGACY_V19_2_D_V_TARGET_KMS = 29.4
+LEGACY_V19_2_D_SIGMA_KMS = 4.4  # Gaussian σ (NOT FWHM); R76 rename, C.2 in R88(45) audit
+LEGACY_V19_2_D_A_SLOPE = 1.93
+LEGACY_V19_2_D_SIGMA_0_LIVE = 0.008150396851725193  # D live-pair background amplitude
+LEGACY_V19_2_D_SIGMA_PEAK_LIVE = 27.272481773080454  # D live-pair peak amplitude (f_H = 0.7501856)
 
 # Resonance amplitude A_res ~ 100 (Breit-Wigner peak height enhancement)
 A_RES = 100.0
 
-# Target sigma_peak at Cloud-9 resonance.
-# R76 RESOLUTION: 174 is the CAUSALITY CAP (paper §9.12), NOT a rounded fit value.
-# Phase 44 free fit gave σ_peak_R0 = 178.5 unconstrained (best_params[4]).
-# Causality cap truncates to 174. See §2.6 sensitivity sweep.
-#
-# 2026-11-06 pairing note (owner decision, finding F25): 174.0 is the amplitude in the ARCHIVED
-# f_H = 0.297 pair. The live canonical amplitude is 174.0 * PAIRING_K_LEGACY_TO_CANONICAL =
-# 27.272481773080454, which reproduces the same sigma_eff to 1.9e-16. Note the consequence for
-# the cap story: under the canonical pair the particle amplitude is 27.27, so the 174 causality
-# cap no longer binds. "The cap truncated the free fit" is a property of the legacy pair, not of
-# the live model, and must not be quoted as if it still constrains the model.
-SIGMA_PEAK_LEGACY_PAIR_174 = 174.0  # archived pair amplitude
-SIGMA_PEAK_CM2_PER_G = 27.272481773080454  # LIVE canonical pair amplitude (f_H = 0.7501856343179664)
+# Resonance amplitude at Cloud-9 (canonical = v19.2-E A.2 DE fit).
+# Migration 2026-11-27: the live canonical peak is 317.4846029028654 cm^2/g
+# (f_H = 0.7501856 pair); its archived-pair counterpart is 2025.57 cm^2/g
+# (f_H = 0.297 pair). Both reproduce sigma_eff(28 km/s) = 165.5 cm^2/g.
+# The D-era amplitudes 174.0 (archived pair) and 27.2725 (live pair) are
+# preserved as SIGMA_PEAK_LEGACY_PAIR_174 / LEGACY_V19_2_D_SIGMA_PEAK_LIVE;
+# the 174 causality-cap story belongs to the D pair and is archived with it.
+SIGMA_PEAK_LEGACY_PAIR_174 = 174.0  # archived D-pair amplitude (v40.0-v40.45 era)
+SIGMA_PEAK_E_ARCHIVED_PAIR_2025 = 2025.57  # E fit in the archived f_H = 0.297 pairing
+SIGMA_PEAK_CM2_PER_G = 317.4846029028654  # LIVE canonical pair amplitude (v19.2-E, f_H = 0.7501856343179664)
 
 # v40.46 DOWNGRADE: per Nemotron 120B 6th review (v40.45), the Gaussian
 # peak is more likely a phenomenological placeholder than a real resonance.
@@ -71,11 +85,16 @@ M_NUCLEON_GEV = 0.939
 # canonical amplitude is 0.052 * PAIRING_K_LEGACY_TO_CANONICAL = 0.008150396851725193, which
 # reproduces the same sigma_eff. Historical artifacts quoting 0.052 must read
 # SIGMA_0_LEGACY_PAIR_052, never the live name.
-SIGMA_0_LEGACY_PAIR_052 = 0.052  # archived pair amplitude
-SIGMA_0_CM2_PER_G = 0.008150396851725193  # LIVE canonical pair amplitude (Phase 44 free-fit background)
+SIGMA_0_LEGACY_PAIR_052 = 0.052  # archived D-pair amplitude (v19.2-D, f_H = 0.297 pairing)
+SIGMA_0_E_ARCHIVED_PAIR_00265 = 0.0265  # E fit in the archived f_H = 0.297 pairing
+# LIVE canonical background amplitude (v19.2-E A.2 DE fit, f_H = 0.7501856 pairing;
+# equals 0.0265 * PAIRING_K_LEGACY_TO_CANONICAL). Migration 2026-11-27; the D-era
+# live value 0.008150396851725193 is preserved as LEGACY_V19_2_D_SIGMA_0_LIVE.
+SIGMA_0_CM2_PER_G = 0.004153567626359954
 
-# Background velocity exponent (Phase 44 free fit, NOT v1.13 Option A flattening)
-A_SLOPE = 1.93
+# Background velocity exponent (v19.2-E A.2 DE fit; D-era value 1.93 archived as
+# LEGACY_V19_2_D_A_SLOPE)
+A_SLOPE = 1.198
 
 # Reference velocity for background normalization
 V_REF_KMS = 100.0
@@ -130,6 +149,15 @@ PAIRING_CONVENTIONS = {
                     "scripts/v19_2_f_cloud9_cM_tension.py"],
         "status": "LIVE",
     },
+    "archived_pair_v19_2_E_fH_0p297": {
+        "f_H": F_H_LEGACY_PLACEHOLDER_0297,
+        "f_H_squared": F_H_LEGACY_PLACEHOLDER_0297 ** 2,
+        "sigma_0": SIGMA_0_E_ARCHIVED_PAIR_00265,
+        "sigma_peak": SIGMA_PEAK_E_ARCHIVED_PAIR_2025,
+        "used_by": ["scripts/canonical_numbers.py (canonical_fit.archived_pair)",
+                    "archived v19.2-E artifacts (per_channel_at_v19_2_E_archived)"],
+        "status": "ARCHIVED_PAIR",
+    },
     "legacy_pair_fH_0p297": {
         "f_H": F_H_LEGACY_PLACEHOLDER_0297,
         "f_H_squared": F_H_LEGACY_PLACEHOLDER_0297 ** 2,
@@ -137,8 +165,9 @@ PAIRING_CONVENTIONS = {
         "sigma_peak": SIGMA_PEAK_LEGACY_PAIR_174,
         "used_by": ["archived artifacts written before 2026-11-06",
                     "scripts/t233_consistent_dd.py", "scripts/t235_d5_width_test.py",
-                    "scripts/t236_d5_fit.py"],
-        "status": "ARCHIVED_PAIR",
+                    "scripts/t236_d5_fit.py",
+                    "the v19.2-D sweep and its per-channel tables (LEGACY_V19_2_D_*)"],
+        "status": "SUPERSEDED_V19_2_D_PAIR (canonical until 2026-11-27, registry section 7.20)",
     },
     "raw_sigma_no_fH": {
         "f_H": 1.0,
@@ -153,22 +182,36 @@ PAIRING_CONVENTIONS = {
     },
 }
 
-# Pairing self-check. The two pairs must reproduce the same sigma_eff; a half-paired edit (live
-# f_H with archived amplitudes, or the reverse) shifts every sigma_eff in the repository by 6.38,
-# so it must fail at import rather than drift silently into an artifact.
+# Pairing self-check. Each fit's live and archived amplitudes must reproduce the same
+# sigma_eff; a half-paired edit (live f_H with archived amplitudes, or the reverse) shifts
+# every sigma_eff in the repository by 6.38, so it must fail at import rather than drift
+# silently into an artifact. Migration 2026-11-27: the LIVE pair is the v19.2-E fit; the
+# v19.2-D pair is checked as a self-consistent archived unit.
 _pairing_peak_legacy = SIGMA_PEAK_LEGACY_PAIR_174 * F_H_LEGACY_PLACEHOLDER_0297 ** 2
 _pairing_peak_live = SIGMA_PEAK_CM2_PER_G * F_H_CANONICAL ** 2
 _pairing_bg_legacy = SIGMA_0_LEGACY_PAIR_052 * F_H_LEGACY_PLACEHOLDER_0297 ** 2
 _pairing_bg_live = SIGMA_0_CM2_PER_G * F_H_CANONICAL ** 2
-assert abs(_pairing_peak_live - _pairing_peak_legacy) < 1e-9, (
-    f"f_H pairing broken at the resonance peak: archived pair gives sigma_eff "
-    f"{_pairing_peak_legacy!r}, live pair gives {_pairing_peak_live!r}"
+_pairing_peak_e_archived = SIGMA_PEAK_E_ARCHIVED_PAIR_2025 * F_H_LEGACY_PLACEHOLDER_0297 ** 2
+_pairing_bg_e_archived = SIGMA_0_E_ARCHIVED_PAIR_00265 * F_H_LEGACY_PLACEHOLDER_0297 ** 2
+_pairing_d_peak_live = LEGACY_V19_2_D_SIGMA_PEAK_LIVE * F_H_CANONICAL ** 2
+_pairing_d_bg_live = LEGACY_V19_2_D_SIGMA_0_LIVE * F_H_CANONICAL ** 2
+assert abs(_pairing_peak_live - _pairing_peak_e_archived) < 1e-6, (
+    f"f_H pairing broken at the resonance peak: E archived pair gives sigma_eff "
+    f"{_pairing_peak_e_archived!r}, E live pair gives {_pairing_peak_live!r}"
 )
-assert abs(_pairing_bg_live - _pairing_bg_legacy) < 1e-12, (
-    f"f_H pairing broken in the power-law background: archived pair gives sigma_eff "
-    f"{_pairing_bg_legacy!r}, live pair gives {_pairing_bg_live!r}"
+assert abs(_pairing_bg_live - _pairing_bg_e_archived) < 1e-12, (
+    f"f_H pairing broken in the power-law background: E archived pair gives sigma_eff "
+    f"{_pairing_bg_e_archived!r}, E live pair gives {_pairing_bg_live!r}"
 )
-PAIRING_SIGMA_EFF_PEAK_CM2_PER_G = _pairing_peak_live
+assert abs(_pairing_d_peak_live - _pairing_peak_legacy) < 1e-9, (
+    f"archived v19.2-D pair self-consistency broken: D archived gives {_pairing_peak_legacy!r}, "
+    f"D live gives {_pairing_d_peak_live!r}"
+)
+assert abs(_pairing_d_bg_live - _pairing_bg_legacy) < 1e-12, (
+    f"archived v19.2-D background self-consistency broken: D archived gives {_pairing_bg_legacy!r}, "
+    f"D live gives {_pairing_d_bg_live!r}"
+)
+PAIRING_SIGMA_EFF_PEAK_CM2_PER_G = _pairing_peak_live  # canonical (E) value 178.68; was 15.35 in the D era
 
 # f_H(Cloud-9 core) -- Phase G7 phenomenological placeholder (R88(88) caveat)
 # ============================================================================

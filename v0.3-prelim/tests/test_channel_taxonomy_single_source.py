@@ -89,7 +89,8 @@ def test_legacy_pass_fail_summaries_match_the_computed_evaluations(block):
     data = json.loads(CANON_JSON.read_text(encoding="utf-8"))
     computed = {(e["parameter_set"], e["convention"]): e["tally"] for e in block["evaluations"]}
     pairs = {
-        "pass_fail_summary_v19_2_D_canonical": ("v19_2_D_canonical_phase_44", "published_sigma_unc"),
+        # Migration 2026-11-27 (registry §7.20): the D-era summaries are renamed to 'legacy'.
+        "pass_fail_summary_v19_2_D_legacy": ("v19_2_D_legacy_phase_44", "published_sigma_unc"),
         "pass_fail_summary_v19_2_E_A2_best_fit": ("v19_2_E_A2_5param_DE_best_fit", "published_sigma_unc"),
     }
     for key, ck in pairs.items():

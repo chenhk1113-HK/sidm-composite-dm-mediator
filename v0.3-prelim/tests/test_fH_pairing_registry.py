@@ -70,8 +70,11 @@ def test_registry_values_match_the_live_constants(stored):
     assert (stored["canonical_pair_values"]["sigma_peak_cm2_per_g"]
             == framework_constants.SIGMA_PEAK_CM2_PER_G)
     assert stored["archived_pair_values"]["f_H"] == framework_constants.F_H_LEGACY_PLACEHOLDER_0297
-    assert stored["archived_pair_values"]["sigma_0_cm2_per_g"] == framework_constants.SIGMA_0_LEGACY_PAIR_052
-    assert stored["archived_pair_values"]["sigma_peak_cm2_per_g"] == framework_constants.SIGMA_PEAK_LEGACY_PAIR_174
+    # Migration 2026-11-27 (registry §7.20): the archived pair is the v19.2-E fit's own
+    # archived pairing (0.0265 / 2025.57); the superseded v19.2-D pair is recorded separately
+    # in the artifact as SUPERSEDED_V19_2_D_PAIR_VALUES.
+    assert stored["archived_pair_values"]["sigma_0_cm2_per_g"] == framework_constants.SIGMA_0_E_ARCHIVED_PAIR_00265
+    assert stored["archived_pair_values"]["sigma_peak_cm2_per_g"] == framework_constants.SIGMA_PEAK_E_ARCHIVED_PAIR_2025
 
 
 def test_pairing_factor_is_the_squared_f_H_ratio(stored):

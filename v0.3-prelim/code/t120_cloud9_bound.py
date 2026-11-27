@@ -164,10 +164,19 @@ def f_H_conventions(q_total_default: float) -> dict:
     live_f_h = f_H_at_r(R_OVER_RVIR, HALO_TYPE)          # used by every T120 entry point
     scripts_layer = _load_scripts_constants()
     pairing = scripts_layer.PAIRING_CONVENTIONS
-    live_pair, archived_pair = pairing["canonical_pair_fH_0p750"], pairing["legacy_pair_fH_0p297"]
-    # The invariant the whole repair rests on: same sigma_eff under both pairings.
+    # Migration 2026-11-27 (registry §7.20): the canonical live pair is the v19.2-E fit; its
+    # own archived pairing (0.0265 / 2025.57 at f_H = 0.297) is the pairing-invariance partner.
+    # The superseded v19.2-D pair (0.052 / 174) is reported separately, self-consistently.
+    live_pair = pairing["canonical_pair_fH_0p750"]
+    archived_pair = pairing["archived_pair_v19_2_E_fH_0p297"]
+    superseded_pair = pairing["legacy_pair_fH_0p297"]
+    # The invariant the whole repair rests on: same sigma_eff under both pairings OF THE SAME FIT.
     peak_live = live_pair["sigma_peak"] * live_pair["f_H_squared"]
     peak_archived = archived_pair["sigma_peak"] * archived_pair["f_H_squared"]
+    # The superseded v19.2-D pair is checked as its own self-consistent unit:
+    # 27.2725 x 0.7501856^2 == 174 x 0.297^2.
+    d_live_peak = scripts_layer.LEGACY_V19_2_D_SIGMA_PEAK_LIVE
+    d_arch_peak = superseded_pair["sigma_peak"]
     return {
         "quantity": "f_H (heavy fraction entering sigma_eff = f_H^2 * sigma/m)",
         "status": "RESOLVED_SINGLE_PAIRING_2026-11-06",
@@ -189,23 +198,37 @@ def f_H_conventions(q_total_default: float) -> dict:
             "f_H_squared": archived_pair["f_H_squared"],
             "sigma_0_cm2_per_g": archived_pair["sigma_0"],
             "sigma_peak_cm2_per_g": archived_pair["sigma_peak"],
-            "defined_in": "scripts/constants.py (F_H_LEGACY_PLACEHOLDER_0297, SIGMA_0_LEGACY_PAIR_052, "
-                          "SIGMA_PEAK_LEGACY_PAIR_174)",
-            "provenance_claimed_in_code": "v1.13 / Phase G7 placeholder, retracted at v18.29; kept so "
-                                          "the historical artifacts and the paper's §3/§2.6 tables stay "
-                                          "reproducible",
+            "defined_in": "scripts/constants.py (F_H_LEGACY_PLACEHOLDER_0297, "
+                          "SIGMA_0_E_ARCHIVED_PAIR_00265, SIGMA_PEAK_E_ARCHIVED_PAIR_2025)",
+            "provenance_claimed_in_code": "v19.2-E fit's own archived pairing (f_H = 0.297 side of "
+                                          "the E fit); the older v19.13 / Phase G7 placeholder pair "
+                                          "(0.052 / 174) is reported under superseded_v19_2_d_pairing",
             "half_paired_counterfactual_Q_effective_cm2_per_g": archived_pair["f_H_squared"] * q_total_default,
             "counterfactual_note": "archived f_H applied to the LIVE model total - i.e. what a "
                                    "half-paired edit produces. It is not the archived pair's own "
                                    "prediction; it is the failure mode the pairing rule forbids, and "
                                    "it is the number F23 recorded on 2026-11-06.",
         },
+        "superseded_v19_2_d_pairing": {
+            "f_H_live": live_pair["f_H"],
+            "sigma_peak_live_cm2_per_g": d_live_peak,
+            "sigma_0_live_cm2_per_g": scripts_layer.LEGACY_V19_2_D_SIGMA_0_LIVE,
+            "f_H_archived": superseded_pair["f_H"],
+            "sigma_peak_archived_cm2_per_g": d_arch_peak,
+            "sigma_0_archived_cm2_per_g": superseded_pair["sigma_0"],
+            "status": "SUPERSEDED_V19_2_D_PAIR — canonical 2026-11-06 to 2026-11-27; kept so the "
+                      "v19.2-D sweep, per-channel tables and the paper's §3/§2.6 tables stay "
+                      "reproducible (registry §7.20)",
+            "self_consistency_sigma_eff_peak": d_live_peak * live_pair["f_H"] ** 2,
+            "self_consistency_sigma_eff_peak_archived": d_arch_peak * superseded_pair["f_H_squared"],
+        },
         "pairing_k_archived_to_live": archived_pair["f_H_squared"] / live_pair["f_H_squared"],
         "pairing_invariance_check": {
             "sigma_eff_peak_live": peak_live,
             "sigma_eff_peak_archived": peak_archived,
             "abs difference": abs(peak_live - peak_archived),
-            "rule": "amplitudes and f_H move together; sigma_eff is the published quantity",
+            "rule": "amplitudes and f_H move together within one fit; sigma_eff is the published "
+                    "quantity; the superseded D fit is checked as its own unit",
         },
         "ratio_between_live_conventions": (live_f_h * live_f_h) / (live_pair["f_H"] ** 2),
         "finding": "F26: the F23 split is repaired by re-pairing the fitted amplitude with f_H, not "

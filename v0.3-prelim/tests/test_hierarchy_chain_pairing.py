@@ -123,8 +123,15 @@ def test_auditor_uses_the_archived_pair_for_the_historical_links(fresh_json):
     const = fresh_json["constants"]
     assert const["SIGMA_PEAK_CM2_PER_G"] == framework_constants.SIGMA_PEAK_LEGACY_PAIR_174
     assert const["SIGMA_0_CM2_PER_G"] == framework_constants.SIGMA_0_LEGACY_PAIR_052
-    assert const["LIVE_SIGMA_PEAK_CM2_PER_G"] == framework_constants.SIGMA_PEAK_CM2_PER_G
-    assert const["LIVE_SIGMA_0_CM2_PER_G"] == framework_constants.SIGMA_0_CM2_PER_G
+    # Migration 2026-11-27 (registry §7.20): this layer audits the v19.2-D chain, so its
+    # "live" keys are the D fit's live pair (LEGACY_V19_2_D_*), NOT the repo's current live
+    # canonical (the v19.2-E fit). Following the live canonical here would be a cross-fit mix.
+    assert const["LIVE_SIGMA_PEAK_CM2_PER_G"] == framework_constants.LEGACY_V19_2_D_SIGMA_PEAK_LIVE
+    assert const["LIVE_SIGMA_0_CM2_PER_G"] == framework_constants.LEGACY_V19_2_D_SIGMA_0_LIVE
+    assert const["LIVE_SIGMA_PEAK_CM2_PER_G"] != framework_constants.SIGMA_PEAK_CM2_PER_G
+    assert const["A_SLOPE"] == framework_constants.LEGACY_V19_2_D_A_SLOPE
+    assert const["V_TARGET_KMS"] == framework_constants.LEGACY_V19_2_D_V_TARGET_KMS
+    assert const["SIGMA_KMS"] == framework_constants.LEGACY_V19_2_D_SIGMA_KMS
 
 
 def _mutate_line(src, prefix, replacement):
@@ -140,8 +147,10 @@ def test_half_paired_constants_file_is_refused(tmp_path):
     """Guard 2: if the two live amplitudes are not scaled by the same factor,
     the layer must refuse to run rather than audit a broken pairing."""
     src = (REPO / "scripts" / "constants.py").read_text(encoding="utf-8")
-    mutated = _mutate_line(src, "SIGMA_PEAK_CM2_PER_G =",
-                           "SIGMA_PEAK_CM2_PER_G = 100.0  # MUTATED (half-paired probe)")
+    # Mutate the D fit's live peak only: sigma_0 then scales by 6.38 while sigma_peak scales by
+    # 1.74, i.e. a half-paired edit inside the fit this layer audits (migration 2026-11-27).
+    mutated = _mutate_line(src, "LEGACY_V19_2_D_SIGMA_PEAK_LIVE =",
+                           "LEGACY_V19_2_D_SIGMA_PEAK_LIVE = 100.0  # MUTATED (half-paired probe)")
     assert mutated != src
     broken = tmp_path / "constants.py"
     broken.write_text(mutated, encoding="utf-8")

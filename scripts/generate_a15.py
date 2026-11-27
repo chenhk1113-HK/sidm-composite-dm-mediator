@@ -97,20 +97,21 @@ def render_a15(canonical):
     out.append("")
 
     # ----------------------------------------------------------------------
-    # Block 2: Per-channel pass/fail at canonical Phase 44
+    # Block 2: Per-channel pass/fail at archived Phase 44 (superseded 2026-11-27)
     # ----------------------------------------------------------------------
-    out.append("**Per-channel pass/fail at canonical Phase 44 (σ₀=0.052, a=1.93, "
-               "σ_peak=174, v_target=29.4, σ₁=4.4):**")
+    out.append("**Per-channel pass/fail at archived Phase 44 (σ₀=0.052, a=1.93, "
+               "σ_peak=174, v_target=29.4, σ₁=4.4; superseded 2026-11-27 by the canonical "
+               "v19.2-E fit):**")
     out.append("")
     out.append("| v [km/s] | Channel | σ_obs | σ_unc | kind | σ_HH | σ_eff | verdict |")
     out.append("|---|---|---|---|---|---|---|---|")
-    for ch in canonical["per_channel_at_v19_2_D_canonical"]:
+    for ch in canonical["per_channel_at_v19_2_D_legacy"]:
         out.append(
             f"| {ch['v_kms']:.0f} | {ch['label']} | {ch['sigma_obs']:.4g} | "
             f"{ch['sigma_unc']:.4g} | {ch['kind']} | {ch['sigma_HH_at_v']:.3g} | "
             f"{ch['sigma_eff']:.4g} | **{ch['verdict']}** |"
         )
-    s = canonical["pass_fail_summary_v19_2_D_canonical"]
+    s = canonical["pass_fail_summary_v19_2_D_legacy"]
     out.append(f"| | **TOTAL ({s['parameter_set']}, {s['convention']})** | | | | | | "
                f"**{s['PASS']} PASS / {s['MARGINAL']} MARGINAL / {s['FAIL']} FAIL** |")
     out.append("")

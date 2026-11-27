@@ -12,7 +12,7 @@
     "constants_source": "scripts/constants.py (F_H_CANONICAL live = 0.7501856343179664; 0.297 was the v18.29-retracted placeholder and is archived as F_H_LEGACY_PLACEHOLDER_0297 -- finding F25)",
     "channels_source": "T205_full_likelihood_published.OBS_PUBLISHED (8 channels with published sigma_unc)"
   },
-  "v19_2_D_canonical_phase_44_free_fit": {
+  "v19_2_D_legacy_phase_44_free_fit": {
     "sigma_0": 0.008150396851725193,
     "a_slope": 1.93,
     "v_ref": 100.0,
@@ -20,7 +20,8 @@
     "v_target": 29.4,
     "sigma_1": 4.4,
     "F_H": 0.7501856343179664,
-    "interpretation": "Paper canonical Gaussian sigma/m(v) per section 2.6. The 174 cm^2/g causality cap (not the Phase 44 free-fit value 178.5; per R88(76)) is the ARCHIVED pair's sigma_peak, i.e. 174.0 with f_H = 0.297; it does not cap the live particle-level amplitude 27.272481773080454 cm^2/g. Both pairs give the same sigma_eff (finding F26)."
+    "status": "ARCHIVED (superseded 2026-11-27 by owner decision; canonical fit is v19_2_E_A2_5param_DE_best_fit)",
+    "interpretation": "Former paper canonical Gaussian sigma/m(v) per section 2.6 (Phase-44 fit), preserved verbatim for reproducibility of pre-2026-11-27 artifacts. The 174 cm^2/g causality cap (not the Phase 44 free-fit value 178.5; per R88(76)) is the ARCHIVED pair's sigma_peak, i.e. 174.0 with f_H = 0.297; it does not cap the D live-pair amplitude 27.272481773080454 cm^2/g. Both pairs give the same sigma_eff (finding F26). The likelihood scores this set 1 of 8 channels; the canonical v19.2-E fit scores 5 of 8."
   },
   "v19_2_E_A2_5param_DE_best_fit": {
     "sigma_0": 0.0265,
@@ -38,9 +39,31 @@
     },
     "F_H_canonical": 0.7501856343179664,
     "logL": -7.29,
-    "interpretation": "5-param DE best-fit to 8-channel T205 published-sigma_unc likelihood. Wider prior (sigma_peak up to 5000). Found 5 of 8 channels PASS (2 MARGINAL, 1 FAIL). sigma_peak=2026 is 12x the v19.2-D canonical 174, at the upper edge of the prior."
+    "status": "CANONICAL (owner decision 2026-11-27: migrate to sigma_1 = 1.2; registry \u00a77.20)",
+    "interpretation": "5-param DE best-fit to 8-channel T205 published-sigma_unc likelihood. Wider prior (sigma_peak up to 5000). Found 5 of 8 channels PASS (2 MARGINAL, 1 FAIL). sigma_peak=2026 is 12x the v19.2-D archived 174, at the upper edge of the prior."
   },
-  "per_channel_at_v19_2_D_canonical": [
+  "canonical_fit": {
+    "parameter_set": "v19_2_E_A2_5param_DE_best_fit",
+    "migrated_on": "2026-11-27",
+    "owner_decision": "migrate to 1.2 (canonical resonance width 1.2 km/s; Phase-44 4.4 km/s archived)",
+    "live_pair": {
+      "sigma_0": 0.004153567626359954,
+      "a_slope": 1.198,
+      "v_ref": 100.0,
+      "sigma_peak": 317.4846029028654,
+      "v_target": 28.47,
+      "sigma_1": 1.2,
+      "F_H": 0.7501856343179664
+    },
+    "archived_pair": {
+      "sigma_0": 0.0265,
+      "sigma_peak": 2025.57,
+      "F_H": 0.297
+    },
+    "superseded_fit": "v19_2_D_legacy_phase_44_free_fit",
+    "note": "Paper body text and the derived hierarchy table still carry v19.2-D-era numbers; the paper mass-rewrite is deferred to the versioned round (owner decision 2026-11-27). scripts/constants.py canonical constants are the E live pair."
+  },
+  "per_channel_at_v19_2_D_legacy": [
     {
       "v_kms": 3.0,
       "label": "UFD v=3",
@@ -220,14 +243,14 @@
       "citation": "Randall+ 2008"
     }
   ],
-  "pass_fail_summary_v19_2_D_canonical": {
+  "pass_fail_summary_v19_2_D_legacy": {
     "PASS": 1,
     "MARGINAL": 0,
     "FAIL": 7,
-    "parameter_set": "v19_2_D_canonical_phase_44",
+    "parameter_set": "v19_2_D_legacy_phase_44",
     "convention": "published_sigma_unc",
     "channel_list": "OBS_PUBLISHED",
-    "canonical_count_string": "1 of 8 channels pass (v19_2_D_canonical_phase_44, published_sigma_unc)"
+    "canonical_count_string": "1 of 8 channels pass (v19_2_D_legacy_phase_44, published_sigma_unc)"
   },
   "pass_fail_summary_v19_2_E_A2_best_fit": {
     "PASS": 5,
@@ -238,7 +261,7 @@
     "channel_list": "OBS_PUBLISHED",
     "canonical_count_string": "5 of 8 channels pass (v19_2_E_A2_5param_DE_best_fit, published_sigma_unc)"
   },
-  "tradeoff_factors_v19_2_D_canonical": {
+  "tradeoff_factors_v19_2_D_legacy": {
     "cloud9_factor_below_50": 3.4143003113017314,
     "sparc_factor_below_0p19": 42.07664140324073,
     "dsph_v15_factor_above_ceiling": 7.8435913262458605,
@@ -419,7 +442,7 @@
       "pairing_k_legacy_to_canonical": 0.15673840099471525,
       "pairing_k_inverse": 6.380057431067687,
       "archived_pair_amplitudes": {
-        "v19_2_D_canonical_phase_44": {
+        "v19_2_D_legacy_phase_44": {
           "sigma_0": 0.052,
           "sigma_peak": 174.0
         },
@@ -435,7 +458,7 @@
     "n_PASS": 5,
     "n_MARGINAL": 2,
     "n_FAIL": 1,
-    "canonical_count_string": "8 constrained channel slots, published-sigma_unc likelihood: 1 PASS / 0 MARGINAL / 7 FAIL at the canonical Phase-44 parameters, 5 PASS / 2 MARGINAL / 1 FAIL at the v19.2-E A.2 5-parameter DE best fit",
+    "canonical_count_string": "8 constrained channel slots, published-sigma_unc likelihood: 5 PASS / 2 MARGINAL / 1 FAIL at the canonical v19.2-E A.2 5-parameter DE best fit (migrated 2026-11-27), 1 PASS / 0 MARGINAL / 7 FAIL at the archived Phase-44 parameters",
     "PASS_channels": [
       "UFD v=5 (Horigome+ 2025 Table II)",
       "UFD v=7 (Horigome+ 2025 Table II)",
@@ -465,7 +488,7 @@
     ],
     "evaluations": [
       {
-        "parameter_set": "v19_2_D_canonical_phase_44",
+        "parameter_set": "v19_2_D_legacy_phase_44",
         "convention": "published_sigma_unc",
         "params": {
           "sigma_0": 0.008150396851725193,
@@ -572,7 +595,7 @@
         ]
       },
       {
-        "parameter_set": "v19_2_D_canonical_phase_44",
+        "parameter_set": "v19_2_D_legacy_phase_44",
         "convention": "self_normalized_sigma_unc",
         "params": {
           "sigma_0": 0.008150396851725193,
@@ -998,7 +1021,7 @@
       "reported_sigma": 0.6,
       "note": "Found 2026-11-04: README.md / CURRENT.md / docs/LAYMAN_SUMMARY.md quoted  THESE v0.7 values in rows labelled v0.8."
     },
-    "doc_rule": "Current-standing rows must quote the v0.8 MAP above (383 GeV / 513 MeV / g_chi 0.886 / tension 0.74; regenerated 2026-11-12, seed 20261112, nlive=2000). Pre-regeneration v0.8 values (478 GeV / 488 MeV / 0.964 / 0.81) and v0.7 values may appear only in rows or table blocks explicitly labelled v0.7 / historical / superseded.",
+    "doc_rule": "Current-standing rows must quote the v0.8 MAP above (478 GeV / 488 MeV / g_chi 0.964 / tension 0.81). v0.7 values may appear only in rows or table blocks explicitly labelled v0.7 / historical / superseded.",
     "added": "2026-11-04 LocalIntegrity-Sweep; drift found by reading the artifact against the front pages"
   },
   "t82_audit_check_count": 120,

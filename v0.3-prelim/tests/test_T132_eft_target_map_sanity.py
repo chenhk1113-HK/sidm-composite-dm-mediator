@@ -398,13 +398,16 @@ class TestFullChainVerification:
             os.path.join(REPO, "scripts", "constants.py"),
         )
         gauss = channels_v03.sigma_m_at_v(
-            constants_mod.SIGMA_0_LEGACY_PAIR_052, constants_mod.A_SLOPE, 15.0
+            constants_mod.SIGMA_0_LEGACY_PAIR_052, constants_mod.LEGACY_V19_2_D_A_SLOPE, 15.0
         ) + constants_mod.SIGMA_PEAK_LEGACY_PAIR_174 * math.exp(-(15 - 29.4) ** 2 / (2 * 4.4 ** 2))
         assert abs(gauss - 2.85) / 2.85 <= 0.01, f"archived-pair Gaussian sigma/m(15) = {gauss!r}"
-        # The live canonical pair must give exactly the pairing factor less, not a different shape.
+        # The v19.2-D LIVE pair (same fit, f_H = 0.7501856 side) must give exactly the pairing
+        # factor less, not a different shape. Migration 2026-11-27: the repo's live canonical is
+        # now the v19.2-E fit; this historical chain compares against the D fit's live pair
+        # (LEGACY_V19_2_D_*), because pairing ratios are only defined within one fit.
         gauss_live = channels_v03.sigma_m_at_v(
-            constants_mod.SIGMA_0_CM2_PER_G, constants_mod.A_SLOPE, 15.0
-        ) + constants_mod.SIGMA_PEAK_CM2_PER_G * math.exp(-(15 - 29.4) ** 2 / (2 * 4.4 ** 2))
+            constants_mod.LEGACY_V19_2_D_SIGMA_0_LIVE, constants_mod.LEGACY_V19_2_D_A_SLOPE, 15.0
+        ) + constants_mod.LEGACY_V19_2_D_SIGMA_PEAK_LIVE * math.exp(-(15 - 29.4) ** 2 / (2 * 4.4 ** 2))
         expected_ratio = 1.0 / constants_mod.PAIRING_K_LEGACY_TO_CANONICAL
         assert abs(gauss / gauss_live - expected_ratio) <= 1e-9 * expected_ratio, (
             f"archived/live amplitude ratio is {gauss / gauss_live!r}, expected {expected_ratio!r}; "

@@ -692,9 +692,10 @@ def check_pairing_declaration(doc_text, doc_name, canonical):
     """If a document declares a default pairing, the declaration's own numbers must
     equal the canonical artifact's. A drifted declaration would legitimise every
     unlabelled amplitude in that document, so it is checked rather than trusted (F33)."""
-    live = canonical.get("v19_2_D_canonical_phase_44_free_fit", {})
+    live = canonical.get("canonical_fit", {}).get("live_pair", {})
+    archived = canonical.get("canonical_fit", {}).get("archived_pair", {})
     want = {"live sigma_peak": str(live.get("sigma_peak")),
-            "archived sigma_peak": "174.0",
+            "archived sigma_peak": str(archived.get("sigma_peak")),
             "live f_H": str(live.get("F_H")),
             "archived f_H": "0.297"}
     drifts = []
@@ -720,7 +721,7 @@ def check_registry_pairing_values(doc_text, doc_name, canonical):
     0.052 and sigma_peak = 174.0 as live constants after the canonical pairing (finding F26) moved
     them to the archived pair. This check pins the registry's three pairing rows to the canonical
     artifact, and applies the shared archived-pair labelling rule below."""
-    live = canonical.get("v19_2_D_canonical_phase_44_free_fit", {})
+    live = canonical.get("canonical_fit", {}).get("live_pair", {})
     want = {"F_H_CANONICAL": live.get("F_H"),
             "SIGMA_0_CM2_PER_G": live.get("sigma_0"),
             "SIGMA_PEAK_CM2_PER_G": live.get("sigma_peak")}

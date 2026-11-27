@@ -135,6 +135,10 @@
       "scripts/t237_pdf_build.py",
       "scripts/t238_figure_sigma_m_horigome.py",
       "scripts/t239_figure_hierarchy.py",
+      "scripts/t41_v08_lensggsl_baryonic_psidm_channel.py",
+      "scripts/t41_v09_lsb_core_baryonic_gate.py",
+      "scripts/t41_v10_dwarf_core_scan.py",
+      "scripts/t41_v11_dwarf_core_calibration.py",
       "scripts/t73_build_telegram_bundle.py",
       "scripts/t73_smoke.py",
       "scripts/t74_smoke.py",
@@ -2503,7 +2507,7 @@
     "other": []
   },
   "counts": {
-    "live_clean": 448,
+    "live_clean": 452,
     "live_prose_only": 4,
     "pinned_source": 3,
     "pinned_exception": 3,

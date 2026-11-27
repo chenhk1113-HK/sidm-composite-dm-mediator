@@ -141,6 +141,12 @@ def read_constants():
     Parsed rather than imported so the layer has no import-time side effects
     and no dependency on the module's __main__ behaviour.
 
+    Migration 2026-11-27 (registry §7.20): the repo's live canonical moved to the v19.2-E fit.
+    This layer audits the historical v19.2-D chain (links 1-6 and the published numbers), so it
+    pins the ENTIRE D-era generation to its explicit legacy names: amplitudes, shape parameters
+    and the D fit's own live pair. A cross-fit mix (D amplitudes with E shape or E amplitudes)
+    is a half-pair and Guard 2 fires.
+
     The keys SIGMA_0_CM2_PER_G / SIGMA_PEAK_CM2_PER_G deliberately hold the
     ARCHIVED pair (f_H = 0.297), because links 1-5 audit the chain the published
     numbers were produced under. The live pair is read separately under the
@@ -158,17 +164,20 @@ def read_constants():
             raise SystemExit(f"ERROR: {name} not found in {CONSTANTS}")
         return float(m.group(1))
 
-    for name in ["A_SLOPE", "V_TARGET_KMS", "SIGMA_KMS"]:
-        out[name] = grab(name)
+    # D-era shape parameters: this layer audits the D chain, so the shape must come
+    # from the D fit too (LEGACY_V19_2_D_*), not from the live canonical constants.
+    out["A_SLOPE"] = grab("LEGACY_V19_2_D_A_SLOPE")
+    out["V_TARGET_KMS"] = grab("LEGACY_V19_2_D_V_TARGET_KMS")
+    out["SIGMA_KMS"] = grab("LEGACY_V19_2_D_SIGMA_KMS")
 
     # ARCHIVED pair -> the keys links 1-5 use.
     out["SIGMA_0_CM2_PER_G"] = grab("SIGMA_0_LEGACY_PAIR_052")
     out["SIGMA_PEAK_CM2_PER_G"] = grab("SIGMA_PEAK_LEGACY_PAIR_174")
     out["F_H_ARCHIVED"] = grab("F_H_LEGACY_PLACEHOLDER_0297")
 
-    # LIVE pair -> link 6.
-    out["LIVE_SIGMA_0_CM2_PER_G"] = grab("SIGMA_0_CM2_PER_G")
-    out["LIVE_SIGMA_PEAK_CM2_PER_G"] = grab("SIGMA_PEAK_CM2_PER_G")
+    # LIVE pair OF THE D FIT -> link 6.
+    out["LIVE_SIGMA_0_CM2_PER_G"] = grab("LEGACY_V19_2_D_SIGMA_0_LIVE")
+    out["LIVE_SIGMA_PEAK_CM2_PER_G"] = grab("LEGACY_V19_2_D_SIGMA_PEAK_LIVE")
     out["F_H_CANONICAL"] = grab("F_H_CANONICAL")
 
     # Guard 1: the archived pair must still be the published one, or this

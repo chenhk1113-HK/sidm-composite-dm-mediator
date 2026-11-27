@@ -73,14 +73,17 @@ OUT_DIR = REPO / 'v0.3-prelim' / 'data' / 'results'
 # canonical amplitude here while keeping V1_SIGMA_PEAK = 174.0 below is the half-paired state
 # the pairing rule forbids; that is what finding F26 exposed in this file on 2026-11-06.
 from constants import (
-    SIGMA_0_LEGACY_PAIR_052 as PHASE44_SIGMA_0,  # 0.052 cm^2/g at v=100 km/s (archived pair)
-    A_SLOPE as PHASE44_A_SLOPE,             # 1.93 Phase 44 free fit (was 1.0; R86 audit caught mismatch)
+    SIGMA_0_LEGACY_PAIR_052 as PHASE44_SIGMA_0,  # 0.052 cm^2/g at v=100 km/s (archived D pair)
+    LEGACY_V19_2_D_A_SLOPE as PHASE44_A_SLOPE,   # 1.93 (v19.2-D Phase 44 fit; pinned legacy after the
+                                                  # 2026-11-27 canonical migration to a=1.198)
+    LEGACY_V19_2_D_V_TARGET_KMS as PHASE44_V_TARGET,  # 29.4 km/s (v19.2-D)
+    LEGACY_V19_2_D_SIGMA_KMS as PHASE44_SIGMA_1,      # 4.4 km/s (v19.2-D)
     V_REF_KMS as PHASE44_V_REF,            # 100 km/s reference velocity
     F_H_LEGACY_PLACEHOLDER_0297 as F_H_ARCHIVED,  # 0.297 (archived pair)
 )
-V1_SIGMA_PEAK = 174.0  # cm^2/g  # PAIRING: ARCHIVED PAIR amplitude (canonical pair: 27.272481773080454)
-V1_V_TARGET = 29.4  # km/s (R74 fix: Phase 44 free fit = 29.36; constants.py = 29.4)
-V1_WIDTH = 4.4  # km/s Gaussian width
+V1_SIGMA_PEAK = 174.0  # cm^2/g  # PAIRING: ARCHIVED D PAIR amplitude (D live pair: 27.272481773080454)
+V1_V_TARGET = PHASE44_V_TARGET  # km/s (R74 fix: Phase 44 free fit = 29.36; constants.py = 29.4)
+V1_WIDTH = PHASE44_SIGMA_1  # km/s Gaussian width
 
 # Two-component mixture
 F_H_CC = 0.30  # T207 fit

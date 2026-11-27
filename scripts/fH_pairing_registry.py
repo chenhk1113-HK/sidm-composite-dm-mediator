@@ -39,10 +39,17 @@ SOURCE_MODULE_FILES = {"constants.py", "canonical_numbers.py"}  # the modules th
 ARCHIVED_LITERALS = {"0.297", "174.0", "0.052", "0.088209"}
 
 CANONICAL_PAIR_VALUES = {
-    "f_H": 0.7501856343179664, "sigma_0_cm2_per_g": 0.008150396851725193,
-    "sigma_peak_cm2_per_g": 27.272481773080454,
+    # v19.2-E canonical live pair (migration 2026-11-27, registry §7.20).
+    "f_H": 0.7501856343179664, "sigma_0_cm2_per_g": 0.004153567626359954,
+    "sigma_peak_cm2_per_g": 317.4846029028654,
 }
-ARCHIVED_PAIR_VALUES = {"f_H": 0.297, "sigma_0_cm2_per_g": 0.052, "sigma_peak_cm2_per_g": 174.0}
+ARCHIVED_PAIR_VALUES = {"f_H": 0.297, "sigma_0_cm2_per_g": 0.0265, "sigma_peak_cm2_per_g": 2025.57}
+SUPERSEDED_V19_2_D_PAIR_VALUES = {
+    "live_pair": {"f_H": 0.7501856343179664, "sigma_0_cm2_per_g": 0.008150396851725193,
+                  "sigma_peak_cm2_per_g": 27.272481773080454},
+    "archived_pair": {"f_H": 0.297, "sigma_0_cm2_per_g": 0.052, "sigma_peak_cm2_per_g": 174.0},
+    "note": "Phase-44 (v19.2-D) pair, canonical until 2026-11-27; archived as superseded.",
+}
 PAIRING_RULE = (
     "Every module publishes exactly one pairing through what it imports. An archived-pair module "
     "binds archived-looking names and carries the '# PAIRING: ARCHIVED PAIR' declaration; a "

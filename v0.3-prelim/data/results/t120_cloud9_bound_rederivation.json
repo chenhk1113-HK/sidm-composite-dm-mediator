@@ -141,8 +141,8 @@
     "live_pairing": {
       "f_H": 0.7501856343179664,
       "f_H_squared": 0.5627784859370496,
-      "sigma_0_cm2_per_g": 0.008150396851725193,
-      "sigma_peak_cm2_per_g": 27.272481773080454,
+      "sigma_0_cm2_per_g": 0.004153567626359954,
+      "sigma_peak_cm2_per_g": 317.4846029028654,
       "defined_in": "scripts/constants.py PAIRING_CONVENTIONS['canonical_pair_fH_0p750']; the same f_H is computed independently in v0.3-prelim/code/phase44_two_component.py::f_H_at_r",
       "provenance_claimed_in_code": "Yang+ 2025 PRD 112, 083011 (arXiv:2504.02303) Fig. 2 profile",
       "consumers": [
@@ -156,22 +156,33 @@
     "archived_pairing": {
       "f_H": 0.297,
       "f_H_squared": 0.088209,
-      "sigma_0_cm2_per_g": 0.052,
-      "sigma_peak_cm2_per_g": 174.0,
-      "defined_in": "scripts/constants.py (F_H_LEGACY_PLACEHOLDER_0297, SIGMA_0_LEGACY_PAIR_052, SIGMA_PEAK_LEGACY_PAIR_174)",
-      "provenance_claimed_in_code": "v1.13 / Phase G7 placeholder, retracted at v18.29; kept so the historical artifacts and the paper's \u00a73/\u00a72.6 tables stay reproducible",
+      "sigma_0_cm2_per_g": 0.0265,
+      "sigma_peak_cm2_per_g": 2025.57,
+      "defined_in": "scripts/constants.py (F_H_LEGACY_PLACEHOLDER_0297, SIGMA_0_E_ARCHIVED_PAIR_00265, SIGMA_PEAK_E_ARCHIVED_PAIR_2025)",
+      "provenance_claimed_in_code": "v19.2-E fit's own archived pairing (f_H = 0.297 side of the E fit); the older v19.13 / Phase G7 placeholder pair (0.052 / 174) is reported under superseded_v19_2_d_pairing",
       "half_paired_counterfactual_Q_effective_cm2_per_g": 15.679492744216347,
       "counterfactual_note": "archived f_H applied to the LIVE model total - i.e. what a half-paired edit produces. It is not the archived pair's own prediction; it is the failure mode the pairing rule forbids, and it is the number F23 recorded on 2026-11-06."
     },
+    "superseded_v19_2_d_pairing": {
+      "f_H_live": 0.7501856343179664,
+      "sigma_peak_live_cm2_per_g": 27.272481773080454,
+      "sigma_0_live_cm2_per_g": 0.008150396851725193,
+      "f_H_archived": 0.297,
+      "sigma_peak_archived_cm2_per_g": 174.0,
+      "sigma_0_archived_cm2_per_g": 0.052,
+      "status": "SUPERSEDED_V19_2_D_PAIR \u2014 canonical 2026-11-06 to 2026-11-27; kept so the v19.2-D sweep, per-channel tables and the paper's \u00a73/\u00a72.6 tables stay reproducible (registry \u00a77.20)",
+      "self_consistency_sigma_eff_peak": 15.348366,
+      "self_consistency_sigma_eff_peak_archived": 15.348365999999999
+    },
     "pairing_k_archived_to_live": 0.15673840099471525,
     "pairing_invariance_check": {
-      "sigma_eff_peak_live": 15.348366,
-      "sigma_eff_peak_archived": 15.348365999999999,
-      "abs difference": 1.7763568394002505e-15,
-      "rule": "amplitudes and f_H move together; sigma_eff is the published quantity"
+      "sigma_eff_peak_live": 178.67350413,
+      "sigma_eff_peak_archived": 178.67350413,
+      "abs difference": 0.0,
+      "rule": "amplitudes and f_H move together within one fit; sigma_eff is the published quantity; the superseded D fit is checked as its own unit"
     },
     "ratio_between_live_conventions": 1.0,
-    "finding": "F26: the F23 split is repaired by re-pairing the fitted amplitude with f_H, not by changing f_H alone. The Cloud-9 effective value is unchanged (np.float64(100.03606419810939)); the particle-level amplitude moved from 174.0 to 27.272481773080454 cm^2/g. Modules that still publish archived-pair numbers pin the archived pair explicitly (see v0.3-prelim/data/results/fH_pairing_registry.json)."
+    "finding": "F26: the F23 split is repaired by re-pairing the fitted amplitude with f_H, not by changing f_H alone. The Cloud-9 effective value is unchanged (np.float64(100.03606419810939)); the particle-level amplitude moved from 2025.57 to 317.4846029028654 cm^2/g. Modules that still publish archived-pair numbers pin the archived pair explicitly (see v0.3-prelim/data/results/fH_pairing_registry.json)."
   },
   "conventions": {
     "quantity_graded_against_100_in_t120_4": "Q_effective_fH_squared",

@@ -48,6 +48,9 @@ from constants import (
     SIGMA_PEAK_CM2_PER_G, V_TARGET_KMS, SIGMA_KMS,
     F_H_CANONICAL, PAIRING_K_LEGACY_TO_CANONICAL,
     SIGMA_0_LEGACY_PAIR_052, SIGMA_PEAK_LEGACY_PAIR_174, F_H_LEGACY_PLACEHOLDER_0297,
+    SIGMA_0_E_ARCHIVED_PAIR_00265, SIGMA_PEAK_E_ARCHIVED_PAIR_2025,
+    LEGACY_V19_2_D_SIGMA_0_LIVE, LEGACY_V19_2_D_SIGMA_PEAK_LIVE,
+    LEGACY_V19_2_D_A_SLOPE, LEGACY_V19_2_D_V_TARGET_KMS, LEGACY_V19_2_D_SIGMA_KMS,
     PAIRING_CONVENTIONS,
 )
 
@@ -56,11 +59,14 @@ from constants import (
 # artifacts were written with (finding F25).
 PAIRING_K = PAIRING_K_LEGACY_TO_CANONICAL
 
-# The archived pair, named. sigma_eff = f_H^2 * sigma/m is identical under both pairings
-# (0.297^2 * 174.0 == 0.7501856343179664^2 * 27.272481773080454 == 15.3997...), so every
-# published halo-level prediction is pairing-invariant; only the particle-level amplitude moves.
-ARCHIVED_PAIR = (SIGMA_0_LEGACY_PAIR_052, A_SLOPE, V_REF_KMS,
-                 SIGMA_PEAK_LEGACY_PAIR_174, V_TARGET_KMS, SIGMA_KMS)
+# The archived v19.2-D pair, named. sigma_eff = f_H^2 * sigma/m is identical under both
+# v19.2-D pairings (0.297^2 * 174.0 == 0.7501856343179664^2 * 27.272481773080454 == 15.3997...),
+# and likewise for the canonical v19.2-E pair (0.297^2 * 2025.57 == 0.7501856343179664^2 *
+# 317.4846). Migration 2026-11-27: CANONICAL_PAIR is the v19.2-E live pair; ARCHIVED_PAIR now
+# names the superseded v19.2-D (Phase-44) live-pair values.
+ARCHIVED_PAIR = (SIGMA_0_LEGACY_PAIR_052, LEGACY_V19_2_D_A_SLOPE, V_REF_KMS,
+                 SIGMA_PEAK_LEGACY_PAIR_174, LEGACY_V19_2_D_V_TARGET_KMS,
+                 LEGACY_V19_2_D_SIGMA_KMS)
 CANONICAL_PAIR = (SIGMA_0_CM2_PER_G, A_SLOPE, V_REF_KMS,
                   SIGMA_PEAK_CM2_PER_G, V_TARGET_KMS, SIGMA_KMS)
 
@@ -90,11 +96,12 @@ def sigma_m_canonical_gaussian(v_kms, sigma_0=SIGMA_0_CM2_PER_G,
 
 
 def sigma_m_canonical_gaussian_archived(v_kms, sigma_0=SIGMA_0_LEGACY_PAIR_052,
-                                        a_slope=A_SLOPE, v_ref=V_REF_KMS,
+                                        a_slope=LEGACY_V19_2_D_A_SLOPE, v_ref=V_REF_KMS,
                                         sigma_peak=SIGMA_PEAK_LEGACY_PAIR_174,
-                                        v_target=V_TARGET_KMS, sigma_1=SIGMA_KMS):
-    """The same Gaussian form evaluated with the ARCHIVED pair (f_H = 0.297 with
-    sigma_0 = 0.052, sigma_peak = 174.0).
+                                        v_target=LEGACY_V19_2_D_V_TARGET_KMS,
+                                        sigma_1=LEGACY_V19_2_D_SIGMA_KMS):
+    """The same Gaussian form evaluated with the ARCHIVED v19.2-D pair (f_H = 0.297 with
+    sigma_0 = 0.052, sigma_peak = 174.0, sigma_1 = 4.4, v_target = 29.4, a_slope = 1.93).
 
     This is the curve the paper's §3 table and the §2.6 sweep rows were written with, and it is
     the curve the historical artifacts reproduce. It is NOT the live model amplitude: the live
@@ -110,13 +117,25 @@ def sigma_m_canonical_gaussian_archived(v_kms, sigma_0=SIGMA_0_LEGACY_PAIR_052,
 
 
 def sigma_eff_canonical(v_kms):
-    """Halo-level effective cross section, sigma_eff = f_H^2 * sigma/m, pairing-invariant.
+    """Halo-level effective cross section, sigma_eff = f_H^2 * sigma/m, pairing-invariant
+    WITHIN the canonical fit (v19.2-E from 2026-11-27; registry section 7.20).
 
     This is the quantity published observational limits constrain. Comparing the raw
     particle-level sigma/m against a published limit overstates the tension by 1/f_H^2
     (11.336x for the archived pair, 1.777x for the canonical pair) - see finding F27.
     """
     return F_H_CANONICAL ** 2 * sigma_m_canonical_gaussian(v_kms)
+
+
+def sigma_eff_canonical_v19_2_D_legacy(v_kms):
+    """Halo-level sigma_eff of the superseded v19.2-D (Phase-44) fit.
+
+    The published dsph threshold tables and the hierarchy chain were produced under this
+    generation; comparing their archived-pair sigma/m rows against effective quantities must
+    use THIS curve, not the v19.2-E one (migration 2026-11-27, registry section 7.20).
+    Equal, by pairing invariance within the D fit, to F_H_CANONICAL^2 times the D live curve.
+    """
+    return F_H_LEGACY_PLACEHOLDER_0297 ** 2 * sigma_m_canonical_gaussian_archived(v_kms)
 
 
 # ============================================================================
@@ -163,9 +182,13 @@ SIGMA_UNC_CONVENTIONS = {
 }
 
 PARAMETER_SETS = {
-    "v19_2_D_canonical_phase_44": (
-        SIGMA_0_CM2_PER_G, A_SLOPE, V_REF_KMS,
-        SIGMA_PEAK_CM2_PER_G, V_TARGET_KMS, SIGMA_KMS,
+    # Archived 2026-11-27: superseded by the canonical v19.2-E fit below. Values are the
+    # v19.2-D (Phase-44) LIVE pair, pinned explicitly so this set never follows the live
+    # constants after a canonical migration.
+    "v19_2_D_legacy_phase_44": (
+        LEGACY_V19_2_D_SIGMA_0_LIVE, LEGACY_V19_2_D_A_SLOPE, V_REF_KMS,
+        LEGACY_V19_2_D_SIGMA_PEAK_LIVE, LEGACY_V19_2_D_V_TARGET_KMS,
+        LEGACY_V19_2_D_SIGMA_KMS,
     ),
     # A2 amplitudes re-paired to the live f_H on 2026-11-06 (finding F25). Archived pair was
     # sigma_0 = 0.0265, sigma_peak = 2025.57 at f_H = 0.297; multiplying both by PAIRING_K
@@ -179,8 +202,8 @@ PARAMETER_SETS = {
 # dividing the live amplitudes by PAIRING_K recovers the numbers every pre-2026-11-06 artifact
 # was written with (0.052 / 174.0 and 0.0265 / 2025.57). Finding F25/F26.
 LEGACY_PAIR_SIGMA_0_D, LEGACY_PAIR_SIGMA_PEAK_D = (
-    PARAMETER_SETS["v19_2_D_canonical_phase_44"][0] / PAIRING_K,
-    PARAMETER_SETS["v19_2_D_canonical_phase_44"][3] / PAIRING_K,
+    PARAMETER_SETS["v19_2_D_legacy_phase_44"][0] / PAIRING_K,
+    PARAMETER_SETS["v19_2_D_legacy_phase_44"][3] / PAIRING_K,
 )
 LEGACY_PAIR_SIGMA_0_A2, LEGACY_PAIR_SIGMA_PEAK_A2 = (
     PARAMETER_SETS["v19_2_E_A2_5param_DE_best_fit"][0] / PAIRING_K,
@@ -243,7 +266,7 @@ def build_abstract_channel_count():
         raise KeyError(f"missing evaluation {set_name}/{convention}")
 
     head = pick("v19_2_E_A2_5param_DE_best_fit")
-    canon = pick("v19_2_D_canonical_phase_44")
+    canon = pick("v19_2_D_legacy_phase_44")
 
     def names(ev, status):
         return [f"{r['label']} ({r['citation']})" for r in ev["channels"] if r["verdict"] == status]
@@ -261,7 +284,7 @@ def build_abstract_channel_count():
             "pairing_k_legacy_to_canonical": PAIRING_K,
             "pairing_k_inverse": 1.0 / PAIRING_K,
             "archived_pair_amplitudes": {
-                "v19_2_D_canonical_phase_44": {
+                "v19_2_D_legacy_phase_44": {
                     "sigma_0": LEGACY_PAIR_SIGMA_0_D,
                     "sigma_peak": LEGACY_PAIR_SIGMA_PEAK_D,
                 },
@@ -284,8 +307,8 @@ def build_abstract_channel_count():
         "n_FAIL": head["tally"]["FAIL"],
         "canonical_count_string": (
             f"{len(OBS_PUBLISHED)} constrained channel slots, published-sigma_unc likelihood: "
-            f"{canon['count_string']} at the canonical Phase-44 parameters, "
-            f"{head['count_string']} at the v19.2-E A.2 5-parameter DE best fit"
+            f"{head['count_string']} at the canonical v19.2-E A.2 5-parameter DE best fit "
+            f"(migrated 2026-11-27), {canon['count_string']} at the archived Phase-44 parameters"
         ),
         "PASS_channels": names(head, "PASS"),
         "MARGINAL_channels": names(head, "MARGINAL"),
@@ -754,19 +777,22 @@ def compute_canonical_numbers():
                  "F_H_LEGACY_PLACEHOLDER_0297 -- finding F25)",
             "channels_source": "T205_full_likelihood_published.OBS_PUBLISHED (8 channels with published sigma_unc)",
         },
-        "v19_2_D_canonical_phase_44_free_fit": {
-            "sigma_0": SIGMA_0_CM2_PER_G,
-            "a_slope": A_SLOPE,
+        "v19_2_D_legacy_phase_44_free_fit": {
+            "sigma_0": LEGACY_V19_2_D_SIGMA_0_LIVE,
+            "a_slope": LEGACY_V19_2_D_A_SLOPE,
             "v_ref": V_REF_KMS,
-            "sigma_peak": SIGMA_PEAK_CM2_PER_G,
-            "v_target": V_TARGET_KMS,
-            "sigma_1": SIGMA_KMS,
+            "sigma_peak": LEGACY_V19_2_D_SIGMA_PEAK_LIVE,
+            "v_target": LEGACY_V19_2_D_V_TARGET_KMS,
+            "sigma_1": LEGACY_V19_2_D_SIGMA_KMS,
             "F_H": F_H_CANONICAL,
+            "status": "ARCHIVED (superseded 2026-11-27 by owner decision; canonical fit is v19_2_E_A2_5param_DE_best_fit)",
             "interpretation": (
-                "Paper canonical Gaussian sigma/m(v) per section 2.6. The 174 cm^2/g causality cap "
-                "(not the Phase 44 free-fit value 178.5; per R88(76)) is the ARCHIVED pair's "
-                "sigma_peak, i.e. 174.0 with f_H = 0.297; it does not cap the live particle-level "
-                "amplitude 27.272481773080454 cm^2/g. Both pairs give the same sigma_eff (finding F26)."
+                "Former paper canonical Gaussian sigma/m(v) per section 2.6 (Phase-44 fit), "
+                "preserved verbatim for reproducibility of pre-2026-11-27 artifacts. The 174 cm^2/g "
+                "causality cap (not the Phase 44 free-fit value 178.5; per R88(76)) is the ARCHIVED "
+                "pair's sigma_peak, i.e. 174.0 with f_H = 0.297; it does not cap the D live-pair "
+                "amplitude 27.272481773080454 cm^2/g. Both pairs give the same sigma_eff (finding F26). "
+                "The likelihood scores this set 1 of 8 channels; the canonical v19.2-E fit scores 5 of 8."
             ),
         },
         "v19_2_E_A2_5param_DE_best_fit": {
@@ -789,17 +815,41 @@ def compute_canonical_numbers():
             },
             "F_H_canonical": F_H_CANONICAL,
             "logL": -7.29,
+            "status": "CANONICAL (owner decision 2026-11-27: migrate to sigma_1 = 1.2; registry §7.20)",
             "interpretation": (
                 "5-param DE best-fit to 8-channel T205 published-sigma_unc likelihood. "
                 "Wider prior (sigma_peak up to 5000). Found 5 of 8 channels PASS (2 MARGINAL, 1 FAIL). "
-                "sigma_peak=2026 is 12x the v19.2-D canonical 174, at the upper edge of the prior."
+                "sigma_peak=2026 is 12x the v19.2-D archived 174, at the upper edge of the prior."
             ),
         },
-        "per_channel_at_v19_2_D_canonical": {},
+        "canonical_fit": {
+            "parameter_set": "v19_2_E_A2_5param_DE_best_fit",
+            "migrated_on": "2026-11-27",
+            "owner_decision": "migrate to 1.2 (canonical resonance width 1.2 km/s; Phase-44 4.4 km/s archived)",
+            "live_pair": {
+                "sigma_0": SIGMA_0_CM2_PER_G,
+                "a_slope": A_SLOPE,
+                "v_ref": V_REF_KMS,
+                "sigma_peak": SIGMA_PEAK_CM2_PER_G,
+                "v_target": V_TARGET_KMS,
+                "sigma_1": SIGMA_KMS,
+                "F_H": F_H_CANONICAL,
+            },
+            "archived_pair": {
+                "sigma_0": SIGMA_0_E_ARCHIVED_PAIR_00265,
+                "sigma_peak": SIGMA_PEAK_E_ARCHIVED_PAIR_2025,
+                "F_H": F_H_LEGACY_PLACEHOLDER_0297,
+            },
+            "superseded_fit": "v19_2_D_legacy_phase_44_free_fit",
+            "note": "Paper body text and the derived hierarchy table still carry v19.2-D-era "
+                    "numbers; the paper mass-rewrite is deferred to the versioned round (owner "
+                    "decision 2026-11-27). scripts/constants.py canonical constants are the E live pair.",
+        },
+        "per_channel_at_v19_2_D_legacy": {},
         "per_channel_at_v19_2_E_A2_best_fit": {},
-        "pass_fail_summary_v19_2_D_canonical": {},
+        "pass_fail_summary_v19_2_D_legacy": {},
         "pass_fail_summary_v19_2_E_A2_best_fit": {},
-        "tradeoff_factors_v19_2_D_canonical": {},
+        "tradeoff_factors_v19_2_D_legacy": {},
         "tradeoff_factors_v19_2_E_A2_best_fit": {},
         "halo_specific_gravothermal_prefactors": HALO_PREFACTORS,
         "structural_findings_v19_2_D_freeze": {
@@ -839,11 +889,11 @@ def compute_canonical_numbers():
 
     # F16 single source: these legacy labels name the same parameter sets the headline evaluates.
     LEGACY_LABEL_TO_PARAMETER_SET = {
-        "v19_2_D_canonical": "v19_2_D_canonical_phase_44",
+        "v19_2_D_legacy": "v19_2_D_legacy_phase_44",
         "v19_2_E_A2_best_fit": "v19_2_E_A2_5param_DE_best_fit",
     }
     for label, params in [
-        ("v19_2_D_canonical", PARAMETER_SETS["v19_2_D_canonical_phase_44"]),
+        ("v19_2_D_legacy", PARAMETER_SETS["v19_2_D_legacy_phase_44"]),
         ("v19_2_E_A2_best_fit", PARAMETER_SETS["v19_2_E_A2_5param_DE_best_fit"]),
     ]:
         per_channel = []
@@ -896,7 +946,7 @@ def compute_canonical_numbers():
 
     # Trade-off factors (same parameter sets as the channel accounting above)
     for label, params in [
-        ("v19_2_D_canonical", PARAMETER_SETS["v19_2_D_canonical_phase_44"]),
+        ("v19_2_D_legacy", PARAMETER_SETS["v19_2_D_legacy_phase_44"]),
         ("v19_2_E_A2_best_fit", PARAMETER_SETS["v19_2_E_A2_5param_DE_best_fit"]),
     ]:
         sigma_eff_cloud9 = float(sigma_m_canonical_gaussian(28.0, *params)) * F_H_CANONICAL ** 2
@@ -920,8 +970,12 @@ def main():
     print("=" * 70)
     print()
     print(f"F_H canonical (live pairing) = {F_H_CANONICAL}")
-    print(f"Phase 44 free fit: sigma_0={SIGMA_0_CM2_PER_G}, a_slope={A_SLOPE}, "
-          f"sigma_peak={SIGMA_PEAK_CM2_PER_G}, v_target={V_TARGET_KMS}, sigma_1={SIGMA_KMS}")
+    print(f"Canonical fit (v19.2-E A.2 DE, migrated 2026-11-27): sigma_0={SIGMA_0_CM2_PER_G}, "
+          f"a_slope={A_SLOPE}, sigma_peak={SIGMA_PEAK_CM2_PER_G}, v_target={V_TARGET_KMS}, "
+          f"sigma_1={SIGMA_KMS}")
+    print(f"Archived fit (v19.2-D Phase-44): sigma_0={LEGACY_V19_2_D_SIGMA_0_LIVE}, "
+          f"a_slope={LEGACY_V19_2_D_A_SLOPE}, sigma_peak={LEGACY_V19_2_D_SIGMA_PEAK_LIVE}, "
+          f"v_target={LEGACY_V19_2_D_V_TARGET_KMS}, sigma_1={LEGACY_V19_2_D_SIGMA_KMS}")
     print()
 
     canonical = compute_canonical_numbers()
@@ -934,7 +988,7 @@ def main():
     print()
 
     # Print summary
-    for label in ["v19_2_D_canonical", "v19_2_E_A2_best_fit"]:
+    for label in ["v19_2_D_legacy", "v19_2_E_A2_best_fit"]:
         print(f"\n{label}:")
         s = canonical[f"pass_fail_summary_{label}"]
         print(f"  PASS: {s['PASS']}, MARGINAL: {s['MARGINAL']}, FAIL: {s['FAIL']}")

@@ -46,9 +46,12 @@ SCANNED_DOCS = dict(DECLARED_DOCS)
 SCANNED_DOCS["CITATION_AUDIT.md"] = REPO / "docs" / "CITATION_AUDIT_V19_2_D.md"
 SCANNED_DOCS["TRANSITION.md"] = REPO / "docs" / "TRANSITION_V19_2_D_TO_V19_2_E.md"
 
-LIVE_PEAK = "27.272481773080454"
+# Migration 2026-11-27 (registry §7.20): the live pair is the v19.2-E fit; its archived
+# partner is 0.0265 / 2025.57. The superseded v19.2-D pair (27.27.../174.0) stays in docs
+# only under explicit 'superseded/ARCHIVED' labels.
+LIVE_PEAK = "317.4846029028654"
 LIVE_FH = "0.7501856343179664"
-ARCH_PEAK = "174.0"
+ARCH_PEAK = "2025.57"
 ARCH_FH = "0.297"
 
 
@@ -85,7 +88,8 @@ def test_declared_documents_are_the_ones_the_drift_layer_scans(dg, canonical):
 
 
 def test_every_live_document_declares_its_pairing_with_verified_numbers(dg, canonical):
-    live = canonical["v19_2_D_canonical_phase_44_free_fit"]
+    # Migration 2026-11-27 (registry §7.20): the verified live pair is the v19.2-E fit's.
+    live = canonical["v19_2_E_A2_5param_DE_best_fit"]["live_pair_equivalent"]
     assert f"{live['sigma_peak']}" == LIVE_PEAK
     assert f"{live['F_H']}" == LIVE_FH
     for name, path in DECLARED_DOCS.items():
@@ -156,7 +160,11 @@ def test_fenced_canonical_formula_body_is_untouched_and_its_lead_is_labelled():
     lead = re.search(r"\*\*v19\.2-F canonical \u03c3/m\(v\) form[^\n]*", paper)
     assert lead is not None, "the introducing sentence for the canonical form is missing"
     assert "ARCHIVED pair" in lead.group(0), "the fenced formula's introducing sentence is unlabelled"
-    assert LIVE_PEAK in lead.group(0), "the labelled lead does not give the live-pair equivalent"
+    # Migration 2026-11-27 (registry §7.20): this fenced formula is the v19.2-D generation;
+    # its lead must give the live-pair equivalent OF THAT FIT (27.272481773080454), which is
+    # exactly what the paper rewrite will replace in the versioned round. The repo-wide live
+    # canonical is now the E fit (317.48...); a cross-fit equivalent here would be wrong.
+    assert "27.272481773080454" in lead.group(0), "the labelled lead does not give the live-pair equivalent"
 
 
 def test_relabel_is_a_label_change_not_a_number_change():

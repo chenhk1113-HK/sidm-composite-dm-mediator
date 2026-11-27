@@ -63,10 +63,13 @@ NON_INTERVAL_KEYS_RE = re.compile(
 )
 
 # Structural evidence that a file is the output of a stochastic run.
+# NOTE 2026-11-27: bare 'tau' was removed from this pattern. In this repo tau is also the
+# dimensionless core-collapse / gravothermal time (tau_cap, tau_balberg in the deterministic
+# t41 scan family), which is not sampler evidence; autocorrelation time is matched explicitly.
 SAMPLER_KEY_RE = re.compile(
     r"^(n_?walkers?|walkers|n_?steps|n_?burn|burn_?in|nlive|n_?live_points|n_?live|"
     r"n_?chains?|n_?draws|n_?samples|acceptance|chain|logz|log_?z|log_?Z|posterior_|prior_|"
-    r"ese|ess|sampler|ensemble|resampl|tau|n_?body|simulation_|simulat|nbody|monte_?carlo|"
+    r"ese|ess|sampler|ensemble|resampl|autocorr|tau_autocorr|n_?body|simulation_|simulat|nbody|monte_?carlo|"
     r"bootstrap|replica|seed)",
     re.IGNORECASE,
 )
@@ -136,6 +139,11 @@ def has_interval(payload) -> bool:
 
 def looks_stochastic(payload) -> bool:
     for k, v, _p in walk(payload):
+        # An explicit determinism declaration ("seed_note": "deterministic ...") is disclosure,
+        # not sampler evidence (2026-11-27: the t41 inversion scans carry this note).
+        if isinstance(v, str) and k.lower() in {"seed_note", "deterministic_note"} \
+                and v.lower().lstrip().startswith("deterministic"):
+            continue
         if SAMPLER_KEY_RE.search(k):
             return True
         if k in METHOD_VALUE_KEYS and isinstance(v, str) and SAMPLER_TEXT_RE.search(v):

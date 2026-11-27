@@ -33,9 +33,16 @@ PINNED_LIVE_F_H = 0.7501856343179664
 PINNED_LEGACY_F_H = 0.297
 PINNED_RATIO = 6.380057431067687
 PINNED_PAIRING_K = 0.15673840099471523
-PINNED_SIGMA_PEAK_LIVE = 27.272481773080454
+# Canonical pair after the 2026-11-27 migration (v19.2-E live pair; registry §7.20):
+PINNED_SIGMA_PEAK_LIVE = 317.4846029028654
+PINNED_SIGMA_0_LIVE = 0.004153567626359954
+PINNED_SIGMA_PEAK_E_ARCHIVED = 2025.57
+PINNED_SIGMA_0_E_ARCHIVED = 0.0265
+# The 2026-11-06 Cloud-9 bound artifact was produced under the v19.2-D live pair; those
+# D-era pairing values stay pinned for the frozen artifact:
+PINNED_SIGMA_PEAK_LIVE_V192D = 27.272481773080454
+PINNED_SIGMA_0_LIVE_V192D = 0.008150396851725193
 PINNED_SIGMA_PEAK_ARCHIVED = 174.0
-PINNED_SIGMA_0_LIVE = 0.008150396851725193
 PINNED_SIGMA_0_ARCHIVED = 0.052
 PINNED_Q_EFFECTIVE_LIVE = 100.03606419810939
 PINNED_Q_EFFECTIVE_LEGACY = 15.679492744216347
@@ -78,10 +85,17 @@ def test_both_f_H_conventions_are_live_and_pinned():
     assert scripts_layer.SIGMA_0_CM2_PER_G == pytest.approx(PINNED_SIGMA_0_LIVE, rel=1e-12)
     ratio = (live * live) / (scripts_layer.F_H_LEGACY_PLACEHOLDER_0297 ** 2)
     assert ratio == pytest.approx(PINNED_RATIO, rel=1e-9)
-    # Amplitudes and f_H moved together: the pairing factor is the inverse of the f_H^2 ratio.
-    k_amplitude = scripts_layer.SIGMA_PEAK_CM2_PER_G / scripts_layer.SIGMA_PEAK_LEGACY_PAIR_174
+    # Amplitudes and f_H move together WITHIN a fit: the pairing factor is the inverse of the
+    # f_H^2 ratio. Measured within the canonical (E) fit and, separately, within the superseded
+    # (D) fit — a cross-fit amplitude ratio is not a pairing and must not be checked this way.
+    k_amplitude = scripts_layer.SIGMA_PEAK_CM2_PER_G / scripts_layer.SIGMA_PEAK_E_ARCHIVED_PAIR_2025
     assert k_amplitude == pytest.approx(PINNED_PAIRING_K, rel=1e-12)
     assert k_amplitude * ratio == pytest.approx(1.0, rel=1e-9)
+    k_amplitude_d = (scripts_layer.LEGACY_V19_2_D_SIGMA_PEAK_LIVE
+                     / scripts_layer.SIGMA_PEAK_LEGACY_PAIR_174)
+    assert k_amplitude_d == pytest.approx(PINNED_PAIRING_K, rel=1e-12)
+    assert (scripts_layer.LEGACY_V19_2_D_SIGMA_0_LIVE
+            / scripts_layer.SIGMA_0_LEGACY_PAIR_052) == pytest.approx(PINNED_PAIRING_K, rel=1e-12)
 
 
 def test_cloud9_bound_artifact_declares_the_convention_split():
@@ -98,14 +112,20 @@ def test_cloud9_bound_artifact_declares_the_convention_split():
     assert live["sigma_peak_cm2_per_g"] == pytest.approx(PINNED_SIGMA_PEAK_LIVE, rel=1e-12)
     assert live["sigma_0_cm2_per_g"] == pytest.approx(PINNED_SIGMA_0_LIVE, rel=1e-12)
     assert archived["f_H"] == pytest.approx(PINNED_LEGACY_F_H, rel=1e-12)
-    assert archived["sigma_peak_cm2_per_g"] == pytest.approx(PINNED_SIGMA_PEAK_ARCHIVED, rel=1e-12)
-    assert archived["sigma_0_cm2_per_g"] == pytest.approx(PINNED_SIGMA_0_ARCHIVED, rel=1e-12)
+    assert archived["sigma_peak_cm2_per_g"] == pytest.approx(PINNED_SIGMA_PEAK_E_ARCHIVED, rel=1e-12)
+    assert archived["sigma_0_cm2_per_g"] == pytest.approx(PINNED_SIGMA_0_E_ARCHIVED, rel=1e-12)
     assert block["ratio_between_live_conventions"] == pytest.approx(1.0, rel=1e-12)
     assert block["pairing_k_archived_to_live"] == pytest.approx(PINNED_PAIRING_K, rel=1e-12)
     check = block["pairing_invariance_check"]
     assert check["abs difference"] < 1e-9, (
         "the two pairings must give the same sigma_eff at the resonance peak; a non-zero gap means "
         "one side was edited alone")
+    superseded = block["superseded_v19_2_d_pairing"]
+    assert superseded["sigma_peak_live_cm2_per_g"] == pytest.approx(PINNED_SIGMA_PEAK_LIVE_V192D, rel=1e-12)
+    assert superseded["sigma_peak_archived_cm2_per_g"] == pytest.approx(PINNED_SIGMA_PEAK_ARCHIVED, rel=1e-12)
+    assert superseded["sigma_0_archived_cm2_per_g"] == pytest.approx(PINNED_SIGMA_0_ARCHIVED, rel=1e-12)
+    assert (superseded["self_consistency_sigma_eff_peak"]
+            == pytest.approx(superseded["self_consistency_sigma_eff_peak_archived"], rel=1e-9))
 
 
 def test_legacy_convention_fails_the_cloud9_bar_that_the_live_one_passes():

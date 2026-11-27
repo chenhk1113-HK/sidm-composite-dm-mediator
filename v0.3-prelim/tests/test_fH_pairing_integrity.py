@@ -53,12 +53,19 @@ def test_one_live_f_H_under_three_names():
 
 
 def test_pairs_are_degenerate_at_peak_and_background():
-    peak_legacy = SIGMA_PEAK_LEGACY_PAIR_174 * LEGACY ** 2
+    # Migration 2026-11-27 (registry §7.20): pairing degeneracy is defined WITHIN one fit.
+    # The live canonical is the v19.2-E pair; its archived partner is 0.0265 / 2025.57.
+    peak_legacy = constants.SIGMA_PEAK_E_ARCHIVED_PAIR_2025 * LEGACY ** 2
     peak_live = SIGMA_PEAK_CM2_PER_G * CANON ** 2
-    bg_legacy = SIGMA_0_LEGACY_PAIR_052 * LEGACY ** 2
+    bg_legacy = constants.SIGMA_0_E_ARCHIVED_PAIR_00265 * LEGACY ** 2
     bg_live = SIGMA_0_CM2_PER_G * CANON ** 2
     assert abs(peak_live - peak_legacy) < 1e-9, (peak_legacy, peak_live)
     assert abs(bg_live - bg_legacy) < 1e-12, (bg_legacy, bg_live)
+    # The superseded v19.2-D fit must also be self-consistent as its own unit.
+    assert abs(constants.LEGACY_V19_2_D_SIGMA_PEAK_LIVE * CANON ** 2
+              - SIGMA_PEAK_LEGACY_PAIR_174 * LEGACY ** 2) < 1e-9
+    assert abs(constants.LEGACY_V19_2_D_SIGMA_0_LIVE * CANON ** 2
+              - SIGMA_0_LEGACY_PAIR_052 * LEGACY ** 2) < 1e-12
 
 
 def test_pairing_factor_is_the_ratio_of_squared_f_H():
@@ -156,21 +163,29 @@ def test_artifact_declares_the_pairing_it_was_produced_under():
     archived = pairing["archived_pair_amplitudes"]
     # Derived by dividing the live amplitudes by pairing_k, so exact equality is not the right
     # standard: the round trip through the pairing factor leaves ~1e-14 relative residue.
-    assert archived["v19_2_D_canonical_phase_44"]["sigma_0"] == pytest.approx(0.052, rel=1e-12)
-    assert archived["v19_2_D_canonical_phase_44"]["sigma_peak"] == pytest.approx(174.0, rel=1e-12)
+    assert archived["v19_2_D_legacy_phase_44"]["sigma_0"] == pytest.approx(0.052, rel=1e-12)
+    assert archived["v19_2_D_legacy_phase_44"]["sigma_peak"] == pytest.approx(174.0, rel=1e-12)
     assert archived["v19_2_E_A2_5param_DE_best_fit"]["sigma_0"] == pytest.approx(0.0265, rel=1e-12)
     assert archived["v19_2_E_A2_5param_DE_best_fit"]["sigma_peak"] == pytest.approx(2025.57, rel=1e-12)
-    # The amplitudes stored in the evaluations must be the LIVE pair.
+    # The amplitudes stored in the evaluations must be the LIVE pair of each fit: the canonical
+    # evaluation carries the E live pair (== SIGMA_*_CM2_PER_G); the legacy D evaluation carries
+    # the D live pair (LEGACY_V19_2_D_*). Migration 2026-11-27, registry §7.20.
     for ev in data["canonical_abstract_channel_count"]["evaluations"]:
-        if ev["parameter_set"] == "v19_2_D_canonical_phase_44":
+        if ev["parameter_set"] == "v19_2_E_A2_5param_DE_best_fit":
             assert ev["params"]["sigma_0"] == SIGMA_0_CM2_PER_G
             assert ev["params"]["sigma_peak"] == SIGMA_PEAK_CM2_PER_G
+        if ev["parameter_set"] == "v19_2_D_legacy_phase_44":
+            assert ev["params"]["sigma_0"] == constants.LEGACY_V19_2_D_SIGMA_0_LIVE
+            assert ev["params"]["sigma_peak"] == constants.LEGACY_V19_2_D_SIGMA_PEAK_LIVE
 
 
 def test_pairing_conventions_registry_names_the_raw_sigma_family():
     reg = PAIRING_CONVENTIONS
     assert reg["canonical_pair_fH_0p750"]["status"] == "LIVE"
-    assert reg["legacy_pair_fH_0p297"]["status"] == "ARCHIVED_PAIR"
+    assert reg["archived_pair_v19_2_E_fH_0p297"]["status"] == "ARCHIVED_PAIR"
+    # Migration 2026-11-27: the v19.2-D pair is no longer the archived partner of the live pair;
+    # it is a superseded fit unit (registry §7.20) and must say so.
+    assert reg["legacy_pair_fH_0p297"]["status"].startswith("SUPERSEDED_V19_2_D_PAIR")
     raw = reg["raw_sigma_no_fH"]
     assert raw["f_H"] == 1.0
     assert raw["status"].startswith("RESOLVED_BY_EXPLICIT_ARCHIVED_PINNING")
@@ -182,7 +197,7 @@ def test_constants_module_self_check_fires_on_a_half_pair(tmp_path):
     """Corrupt one half of the pairing in a copy of the module; the import must fail loudly."""
     src = (REPO / "scripts" / "constants.py").read_text(encoding="utf-8")
     broken = src.replace(
-        "SIGMA_0_CM2_PER_G = 0.008150396851725193",
+        "SIGMA_0_CM2_PER_G = 0.004153567626359954",
         "SIGMA_0_CM2_PER_G = 0.052",
         1,
     )

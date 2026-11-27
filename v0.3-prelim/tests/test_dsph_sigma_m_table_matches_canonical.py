@@ -221,7 +221,10 @@ def test_threshold_column_is_not_the_halo_level_comparison_yet():
     raw, halo = [], []
     for r in _paper_table():
         raw.append(cn.sigma_m_canonical_gaussian_archived(r["v"]))
-        halo.append(cn.sigma_eff_canonical(r["v"]))
+        # The table's sigma/m rows are the v19.2-D archived amplitudes; the matching effective
+        # curve is the D generation's sigma_eff (pairing-invariant within that fit), NOT the
+        # v19.2-E canonical curve (migration 2026-11-27, registry §7.20).
+        halo.append(cn.sigma_eff_canonical_v19_2_D_legacy(r["v"]))
     # The apples-to-oranges factor is 1/f_H_archived^2, NOT 1/f_H_live^2: the table's σ/m is the
     # archived amplitude and the published bound is the effective quantity.
     factor = 1.0 / (cn.F_H_LEGACY_PLACEHOLDER_0297 ** 2)

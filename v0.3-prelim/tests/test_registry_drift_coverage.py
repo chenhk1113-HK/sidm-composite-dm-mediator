@@ -57,7 +57,9 @@ def test_registry_pairing_guard_is_wired_into_the_drift_layer():
 
 
 def test_registry_pairing_rows_match_the_live_pair(registry_text, canonical):
-    live = canonical["v19_2_D_canonical_phase_44_free_fit"]
+    # Migration 2026-11-27 (registry §7.20): the live pair is the v19.2-E fit's live
+    # pairing; the registry rows must name THESE values.
+    live = canonical["v19_2_E_A2_5param_DE_best_fit"]["live_pair_equivalent"]
     want = {"F_H_CANONICAL": live["F_H"],
             "SIGMA_0_CM2_PER_G": live["sigma_0"],
             "SIGMA_PEAK_CM2_PER_G": live["sigma_peak"]}
@@ -99,6 +101,7 @@ def test_canonical_artifact_declares_the_pairing_of_its_a2_amplitudes(canonical)
 
 
 def test_phase44_interpretation_does_not_attribute_the_cap_to_the_live_pair(canonical):
-    text = canonical["v19_2_D_canonical_phase_44_free_fit"]["interpretation"]
+    # Migration 2026-11-27 (registry §7.20): the Phase-44 block is renamed to 'legacy'.
+    text = canonical["v19_2_D_legacy_phase_44_free_fit"]["interpretation"]
     assert "ARCHIVED pair" in text, "the 174 cm^2/g causality cap must be labelled as the archived pair's"
     assert "27.272481773080454" in text, "the live amplitude the cap does NOT constrain should be named"

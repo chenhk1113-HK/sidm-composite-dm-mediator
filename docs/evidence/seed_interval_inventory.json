@@ -1,20 +1,20 @@
 {
   "generated_by": "scripts/seed_interval_audit.py",
-  "generated_at": "2026-11-22T00:49:43+00:00",
+  "generated_at": "2026-11-27T15:56:58+00:00",
   "conduct_date": "2026-11-11",
   "counts": {
-    "total": 486,
-    "stochastic": 202,
-    "seed": 14,
-    "interval": 143,
-    "both": 12,
-    "legacy_gap": 190,
+    "total": 490,
+    "stochastic": 191,
+    "seed": 15,
+    "interval": 146,
+    "both": 13,
+    "legacy_gap": 178,
     "forward_violation": 0,
     "allowlisted_nonresult": 2,
     "corrupt": 1,
     "corrupt_allowlisted": 1,
-    "date_from_artifact": 88,
-    "date_from_git": 395,
+    "date_from_artifact": 89,
+    "date_from_git": 398,
     "date_from_mtime": 3
   },
   "forward_rule_violations": [],
@@ -63,10 +63,8 @@
     "nc_nf_scan_v0_6_nl2000_summary.json",
     "nc_nf_scan_v0_6_summary.json",
     "ohana2026_cloud9_joint_likelihood.json",
-    "other_dm_conditions_probe.json",
     "phase12_sigma_m_drop_mystery.json",
     "phase14_mphi_comparison.json",
-    "phase17_core_collapse_gD.json",
     "phase18_mchi_comparison.json",
     "phase19_full_fit_mchi_5GeV.json",
     "phase19b_parallel_mchi_45GeV.json",
@@ -74,7 +72,6 @@
     "phase2_minimal_hierarchical.json",
     "phase32b_multi_resonant_joint_fit.json",
     "phase33a_bayes_factor.json",
-    "phase39b_sidm_responsive_profile.json",
     "phase41_extended_comparison.json",
     "phase44_joint_fit_v2_real_likelihood.json",
     "phase47_stress_test.json",
@@ -94,7 +91,6 @@
     "t13_v2_udg_ablation_2026_09_12.json",
     "t177_bayes_factor.json",
     "t17_kiss_sidm_corrected_fit.json",
-    "t189_beam_dump.json",
     "t18_smoke_grid.json",
     "t18_two_component_fit.json",
     "t197_deep_lz_analysis.json",
@@ -210,16 +206,8 @@
     "t90_v63_v3_smoke.json",
     "t9_prior_variation.json",
     "v192_b_ohana3p2sigma_reproduction.json",
-    "v192_c_concerto_subhalo_cloud9.json",
-    "v19_2_e_b_per_halo_gravothermal.json",
-    "v19_2_f_cloud9_cM_elbert_2026_10_19.json",
     "v19_2_f_cloud9_cM_marginalized_2026_10_19.json",
-    "v19_2_f_cloud9_cM_tension.json",
-    "v19_2_f_cloud9_cM_three_prescriptions_2026_10_19.json",
-    "v19_2_f_cloud9_merger_history_2026_10_19.json",
-    "v19_2_f_cloud9_velocity_form_sensitivity_2026_10_19.json",
     "v19_2_f_fH_sensitivity_2026_10_19.json",
-    "v19_2_f_no_peak_analysis_2026_10_19.json",
     "v40_35_comparison.json",
     "v40_35_summary.json",
     "v40_36_results.json"
@@ -436,13 +424,6 @@
       "date_basis": "artifact field"
     },
     {
-      "file": "other_dm_conditions_probe.json",
-      "seed": false,
-      "interval": false,
-      "run_date": "2026-11-06",
-      "date_basis": "git commit date"
-    },
-    {
       "file": "phase12_sigma_m_drop_mystery.json",
       "seed": false,
       "interval": false,
@@ -451,13 +432,6 @@
     },
     {
       "file": "phase14_mphi_comparison.json",
-      "seed": false,
-      "interval": false,
-      "run_date": "2026-09-14",
-      "date_basis": "git commit date"
-    },
-    {
-      "file": "phase17_core_collapse_gD.json",
       "seed": false,
       "interval": false,
       "run_date": "2026-09-14",
@@ -510,13 +484,6 @@
       "seed": false,
       "interval": false,
       "run_date": "2026-09-15",
-      "date_basis": "git commit date"
-    },
-    {
-      "file": "phase39b_sidm_responsive_profile.json",
-      "seed": false,
-      "interval": false,
-      "run_date": "2026-11-05",
       "date_basis": "git commit date"
     },
     {
@@ -685,13 +652,6 @@
       "seed": false,
       "interval": true,
       "run_date": "2026-08-14",
-      "date_basis": "git commit date"
-    },
-    {
-      "file": "t189_beam_dump.json",
-      "seed": false,
-      "interval": false,
-      "run_date": "2026-09-21",
       "date_basis": "git commit date"
     },
     {
@@ -1353,6 +1313,13 @@
       "date_basis": "git commit date"
     },
     {
+      "file": "t41_v08_lensggsl_channel_draft.json",
+      "seed": true,
+      "interval": true,
+      "run_date": "2026-11-27",
+      "date_basis": "git commit date"
+    },
+    {
       "file": "t43_inelastic_dm_joint_fit.json",
       "seed": false,
       "interval": true,
@@ -1549,27 +1516,6 @@
       "date_basis": "artifact field"
     },
     {
-      "file": "v192_c_concerto_subhalo_cloud9.json",
-      "seed": false,
-      "interval": true,
-      "run_date": "2026-09-30",
-      "date_basis": "artifact field"
-    },
-    {
-      "file": "v19_2_e_b_per_halo_gravothermal.json",
-      "seed": false,
-      "interval": false,
-      "run_date": "2026-10-09",
-      "date_basis": "artifact field"
-    },
-    {
-      "file": "v19_2_f_cloud9_cM_elbert_2026_10_19.json",
-      "seed": false,
-      "interval": true,
-      "run_date": "2026-10-19",
-      "date_basis": "artifact field"
-    },
-    {
       "file": "v19_2_f_cloud9_cM_marginalized_2026_10_19.json",
       "seed": false,
       "interval": true,
@@ -1577,42 +1523,7 @@
       "date_basis": "artifact field"
     },
     {
-      "file": "v19_2_f_cloud9_cM_tension.json",
-      "seed": false,
-      "interval": true,
-      "run_date": "2026-10-19",
-      "date_basis": "artifact field"
-    },
-    {
-      "file": "v19_2_f_cloud9_cM_three_prescriptions_2026_10_19.json",
-      "seed": false,
-      "interval": true,
-      "run_date": "2026-10-19",
-      "date_basis": "artifact field"
-    },
-    {
-      "file": "v19_2_f_cloud9_merger_history_2026_10_19.json",
-      "seed": false,
-      "interval": false,
-      "run_date": "2026-10-19",
-      "date_basis": "artifact field"
-    },
-    {
-      "file": "v19_2_f_cloud9_velocity_form_sensitivity_2026_10_19.json",
-      "seed": false,
-      "interval": false,
-      "run_date": "2026-10-19",
-      "date_basis": "artifact field"
-    },
-    {
       "file": "v19_2_f_fH_sensitivity_2026_10_19.json",
-      "seed": false,
-      "interval": false,
-      "run_date": "2026-10-19",
-      "date_basis": "artifact field"
-    },
-    {
-      "file": "v19_2_f_no_peak_analysis_2026_10_19.json",
       "seed": false,
       "interval": false,
       "run_date": "2026-10-19",
