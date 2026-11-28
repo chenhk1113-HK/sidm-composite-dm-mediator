@@ -1,0 +1,1850 @@
+                                            Astronomy & Astrophysics manuscript no. main_paper                      ©ESO 2026
+                                            November 24, 2026
+
+arXiv:2611.15883v2 [astro-ph.GA] 23 Nov 2026                            Euclid Data Release 1 (DR1)
+
+                                                Euclid Lens Identification Pipeline and Scientific Exploration (ECLIPSE) A:
+                                                                              Strong lens catalogue overview
+
+                                              Euclid Collaboration: N. E. P. Lines, P. Holloway, T. Li, T. E. Collett, S. Schuldt, S. H. Vincken, J. W. Nightingale,
+                                            A. Nersesian, M. Fogliardi, A. Verma, C. J. Storfer, A. Manjón-García, J. Wilde, W. J. R. Enzi, J. A. Acevedo Barroso,
+
+                                                                                                 A. Sonnenfeld, K. Rojas, et al.
+
+                                                                                       (Full author list and affiliations details can be found after the references)
+
+                                                                                                                        November 24, 2026
+
+                                                                                                                                ABSTRACT
+
+                                            We present 15 072 high-confidence strong lens candidates in Euclid Data Release 1 (DR1), spanning 2000 deg2. These comprise 6073 grade A
+                                            (`sure lens') and 8999 grade B (`probable lens') systems, which we publish alongside a further 9010 grade C (`possible lens') candidates. With
+                                            more high-confidence candidates than all previous catalogues combined, this sample establishes a large, homogeneous data set of galaxy-scale
+                                            strong lenses with high-resolution imaging, transforming strong lensing from a field of rare discoveries to a robust statistical tool for astrophysics
+                                            and cosmology. Of the roughly 900 million sources in DR1, we searched the 68 million passing our catalogue selection using a bespoke discovery
+                                            pipeline that synthesises scores from five machine-learning models with visual classifications from around 7000 citizen scientists and 67 strong
+                                            lensing experts. Beyond classical Einstein rings, our catalogue includes 84 candidate double-source-plane lenses and over 1000 candidate disc
+                                            lenses, two exotic classes with few previously known examples, as well as several hundred candidate lensed AGN and quasars. We deliver
+                                            automated lens models for the combined grade A+B systems, and photometric redshifts and stellar population properties for the deflector galaxies,
+                                            providing immediate science-ready data products. We find that the majority of the deflector galaxies are massive and quiescent, with stellar masses
+                                            of log10(M/M) = 11.39+-00..3293 (assuming a Salpeter initial mass function; the range corresponding to the 16th­84th percentiles). The deflector
+                                            galaxies span a range of photometric redshifts (z = 0.68+-00..3239), extending to higher redshifts than previous ground-based lens samples, and the
+                                            lenses have a typical Einstein radius of 0.85-+00..4244 arcsec. Extrapolating by area, we expect over 100 000 high-confidence strong lens candidates in
+                                            the Euclid Wide Survey.
+
+                                            Key words. Gravitational lensing: strong ­ Catalogues ­ Galaxies ­ Cosmology: observations
+
+                                            1. Introduction                                                             Historically, strong lensing has been a data-starved field due
+                                                                                                                    to its inherent rarity. Strong lensing requires a near-perfect align-
+                                            Strong gravitational lensing is the general relativistic phe-           ment of the observer, a foreground deflector galaxy, and a back-
+                                            nomenon in which massive objects warp spacetime sufficiently            ground source ­ a rare configuration that occurs in fewer than
+                                            to bend the light from a background source into multiple images,        0.1% of observed galaxies. Additionally, galaxy-scale strong
+                                            arcs, Einstein rings, and Einstein crosses (Einstein 1936). These       lenses are hard to detect: the average radius of an Einstein ring
+                                            cosmic mirages are unique and powerful probes of astrophysics           is theoretically expected to be just 0.4 (Collett 2015), mean-
+                                            and cosmology. Strong lensing is one of the most robust methods         ing that a large fraction of strong lenses are unresolvable from
+                                            of accurately measuring the total mass of galaxies, providing a         the ground. The compounded effect of intrinsic rarity and small
+                                            unique probe of their underlying mass distributions without a re-       angular size has limited the growth of strong lens samples in
+                                            liance on luminous matter. In addition to producing multiple im-        the optical and near-infrared (NIR). Generally, previous imaging
+                                            ages, the strong lensing effect acts as a cosmic telescope, mag-        surveys have either been ground-based (e.g., Gavazzi et al. 2014;
+                                            nifying the light from the background source. This opens new            Jacobs et al. 2019a,b; Petrillo et al. 2019; Cañameras et al. 2020;
+                                            windows into galaxies in the early Universe, enabling the obser-        Storfer et al. 2024, 2026), and therefore limited by resolution,
+                                            vation of objects too distant and faint to otherwise be detectable.     or were conducted by high-resolution space telescopes, such as
+                                            Strong lensing is also sensitive to the composition and expansion       Hubble (HST) and James Webb (JWST; e.g., Garvin et al. 2022;
+                                            history of the Universe, and hence can be used to constrain cos-        Petit et al. 2025; Nightingale et al. 2025; Mahler et al. 2025;
+                                            mological parameters, including the Hubble constant when there          Hogg et al. 2025), which have a limited field of view. Figure 1
+                                            is a time-variable background source. We refer interested readers       illustrates this trade-off, showing the number of lenses found by
+                                            to Shajib et al. (2024) for a review of applications of galaxy-scale    previous optical and NIR imaging surveys as a function of survey
+                                            strong lensing to astrophysics and cosmology.                           area and lens number density. Wide-area ground-based searches
+                                                                                                                    have so far produced the largest samples, with the largest ho-
+                                               Results in this paper were obtained with the help of the volunteers  mogeneous catalogue previously identified from imaging con-
+                                            of the Space Warps project whose contributions are individually ac-     taining around 3000 lens candidates across 19 000 deg2 (Storfer
+                                            knowledged on the Space Warps `The Team' webpage and in Appendix        et al. 2024).
+                                            E.
+
+                                                                                                                    Article number, page 1
+                        A&A proofs: manuscript no. main_paper
+
+    However, Euclid (Euclid Collaboration: Mellier et al. 2025)                                  102   JWST COSMOS-Web   10,000  lenses  100,000 lenses  E(ufSoculriedrvcWaesyitd)e
+is perfectly designed to overcome these challenges. The Euclid                                           HST COSMOS
+Wide Survey (EWS) will cover an area of 14 000 deg2 over the
+nominal six-year mission, mitigating the intrinsic rarity, while      Number of lenses per deg2                       Euclid Q1
+its high-resolution imaging (with a 0.1 pixel scale in the VIS                                   101
+instrument) is sufficient to resolve a substantial fraction of the
+lenses that would otherwise go undetected. As a result, Euclid                                                10 lenses  CFHTLS
+will revolutionise the field of strong lens discoveries, being fore-
+cast to image around 170 000 galaxy-scale strong lenses ­ over                                   100                                     HSC
+an order of magnitude more than what was previously known                                                                                KiDS UNIONS
+(Collett 2015). Euclid DR1 (Euclid Data Release 1 2026) cov-
+ers approximately 2000 deg2 and represents an important mile-                                    10 1                                                    DES DESI-LS
+stone towards the survey's final data set. Making up 15% of
+the full survey area, forecasts suggest that around 23 000 strong                                10 2                                                    PanSTARRS
+lenses should be discoverable within DR1. The prospect of such                                           100
+a massive sample offers unprecedented scientific opportunities,                                               101                102     103             104
+but extracting these rare systems from the tens of millions of                                                           Area [deg2]
+non-lenses in the data is a non-trivial task. With true lenses out-
+numbered by ordinary galaxies by thousands to one, discovering        Fig. 1: Number of strong lens candidates found from different imaging
+even a majority of the strong lenses is not guaranteed. Maximis-      surveys as a function of survey area and lens number density. The Euclid
+ing the potential from this wealth of data therefore requires a       DR1 data point represents this work. All numbers are approximate due
+highly automated, robust, and concerted search effort.                to the subjective nature of grading and the varying details of each search
+                                                                      approach. The figure is adapted from Euclid Collaboration: Walmsley
+    Our DR1 strong lens search builds upon the `Strong Lens           et al. (2026).
+Discovery Engine' (SLDE; Euclid Collaboration: Walmsley
+et al. 2026; Euclid Collaboration: Rojas et al. 2026; Euclid Col-     photometric redshift and spectral energy distribution (SED) fit-
+laboration: Lines et al. 2026b; Euclid Collaboration: Li et al.       ting of the deflector galaxies from Euclid Collaboration: Ners-
+2026a; Euclid Collaboration: Holloway et al. 2026b; Euclid Col-       esian et al. (2026; `ECLIPSE-D'). Together, these efforts consti-
+laboration: Ecker et al. 2026), a lens-finding pipeline that led to   tute the first end-to-end strong lens discovery and characterisa-
+the discovery of approximately 600 galaxy-scale strong lens can-      tion at this scale.
+didates in the Euclid Quick Release 1 (Q1; Euclid Quick Release
+Q1 2025). Q1 consists of just seven days worth of Euclid obser-           The paper is structured as follows. Section 2 introduces the
+vations spanning 63 deg2, serving as a test-bed for developing        data, and Sect. 3 overviews the discovery pipeline. Section 4
+and refining the pipeline in preparation for DR1. While the over-     summarises the lens modelling, photometric redshift estimation,
+all approach of combining multiple complementary machine-             and SED fitting. The catalogue itself is presented in Sect. 5,
+learning (ML) models with the power of crowd-sourced visual           with notable systems highlighted in Sect. 6. Sample proper-
+inspection remains the same, the DR1 search benefits from im-         ties and completeness are discussed in Sects. 7 and 8, respec-
+proved ML models (Euclid Collaboration: Vincken et al. 2026b;         tively. We end with future prospects in Sect. 9 and our con-
+Euclid Collaboration: Lines et al. 2026a; Euclid Collaboration:       clusions in Sect. 10. Throughout the work we use the Planck
+Fogliardi et al. 2026), optimisation of visual inspection time (Eu-   2016 flat CDM cosmology with H0 = 67.74 km s-1 Mpc-1,
+clid Collaboration: Holloway et al. 2026a), and is informed by        m = 0.3089, and  = 0.6911 (Planck Collaboration: Ade
+lessons learnt from objects missed in the initial Q1 search (Eu-      et al. 2016).
+clid Collaboration: Ecker et al. 2026; Euclid Collaboration: Xu
+et al. 2026).                                                         2. Data
+
+    Discovering these systems is also only half of the challenge,     Euclid produces images from four photometric bands. The VIS
+since extracting the scientific information from them requires        instrument (Euclid Collaboration: Cropper et al. 2025) produces
+lens modelling. The most robust approach, fitting physical mass       images in the optical IE band, while the NISP instrument (Eu-
+and light profiles with posteriors inferred through sampling, is      clid Collaboration: Jahnke et al. 2025) produces images in the
+traditionally a system-by-system manual process that would be         NIR YE, JE, and HE bands. NISP reaches point-source depths of
+fundamentally infeasible at the scale of DR1. While automated         YE = 24.6, JE = 24.6, and HE = 24.5 at 5 , whereas VIS reaches
+modelling requiring minimal human input has been successfully         IE = 26.0 for extended sources at 5 . The DR1 data we searched
+carried out on roughly 300 systems from Euclid Q1 (Euclid Col-        through included single-visit coverage spanning 2000 deg2. Al-
+laboration: Walmsley et al. 2026) and 500 systems from JWST           though DR1 includes the deep fields at both wide depth (equiv-
+(Nightingale et al. 2025), scaling this up to over 10 000 lenses      alent to the Q1 release) and full deep-field depth, we excluded
+expected in DR1 demands a further order-of-magnitude shift.           these fields from the DR1 search to avoid duplication, to account
+                                                                      for the fact that the ML models were trained on Q1, and to keep
+    This paper presents the Euclid Lens Identification Pipeline       the search homogeneous.1
+and Scientific Exploration (`ECLIPSE') catalogue for DR1,
+comprising 24 082 strong lens candidates identified across                One of the strengths of Euclid in the context of galaxy-scale
+2000 deg2 of space-based imaging. The catalogue is the product        lens discoveries is that it is able to resolve the large population
+of the discovery pipeline developed and described by Euclid Col-      of strong lenses down to radii of around 0.4 (Euclid Collabo-
+laboration: Holloway et al. (2026a; `ECLIPSE-B'), which lever-        ration: Walmsley et al. 2026). This is primarily enabled by the
+ages the combined power of ML, citizen science, and expert vi-
+sual inspection. We overview the resulting catalogue here, along-     1 The original Q1 catalogue of strong lenses is available at https:
+side key results from lens modelling with PyAutoLens from Eu-         //doi.org/10.5281/zenodo.15025832.
+clid Collaboration: Nightingale et al. (2026; `ECLIPSE-C') and
+
+Article number, page 2
+  Euclid Collaboration: Lines et al.: ECLIPSE A ­ DR1 strong lens catalogue overview
+
+VIS imaging, which has a pixel scale of 0.1 and a point spread       3.2. Machine learning and visual inspection
+function (PSF) full width at half maximum (FWHM) of 0.16,
+compared with the NISP imaging that has a pixel scale of 0.3         With an unprecedented number of strong lenses in DR1, it
+and PSF FWHM 0.35. The VIS resolution helps in identifying           was essential to develop a search approach that maximised lens
+                                                                     recovery while retaining as many individually valuable lens-
+faint counter-images and arc structure, allowing us to better dis-   ing systems as possible. Expert visual inspection remains the
+                                                                     most reliable method for identifying strong lenses from imaging
+tinguish lenses from non-lenses. This motivated the design of our    alone. Definitive confirmation generally requires spectroscopy
+                                                                     showing distinct deflector and source redshifts, with a consistent
+search to use images produced using the luminance of VIS for         lens model providing strong corroborating evidence, but in many
+                                                                     cases the quality of Euclid VIS imaging is sufficient to identify
+maximal resolution, with relative colours of the pixels informed     a system confidently as a strong lens from its morphology alone.
+                                                                     However, inspecting 68 million images is far from viable, even
+by the NIR fluxes (following the image processing of Euclid          for a large and enthusiastic team of experts. While ML offers a
+                                                                     scalable alternative, current networks are not yet as reliable as
+Collaboration: Walmsley et al. 2026, where example images are        expert human classifiers for distinguishing true lenses from con-
+shown). For each system, we produced 10×10 cutouts, suffi-           taminants (Euclid Collaboration: Holloway et al. 2026b). For-
+cient for the expected extent of galaxy-scale strong lenses, with a  tunately, there exists a global community of citizen scientists
+                                                                     who volunteer their time to help with such large-scale people-
+range of processing options: arcsinh and mid-tone transfer func-     powered projects. However, the largest visual inspection search
+tion scalings, applied to grey-scale IE images and to IE +YE, IE     for strong lenses has been limited to 105 objects (Marshall et al.
++JE, and IE +YE +JE colour composites. These cutouts formed          2016), meaning that searching through the full 68 million re-
+the input to the search.                                             quires a synergy of ML and visual inspection by both citizens
+                                                                     and experts.
+3. Search method overview
+                                                                         For DR1, we developed a bespoke discovery pipeline that
+As in Q1, our DR1 lens search takes the broad strategy:              optimally synthesises information from these complementary
+                                                                     search components. In ECLIPSE-B we describe the development
+ i) produce cutouts of objects that could plausibly be lensing       and calibration of this pipeline in full, demonstrating how the op-
+     galaxies at the catalogue level;                                timal combination maximises both the completeness and purity
+                                                                     of the final catalogue. In brief summary, five ML networks were
+ii) apply ML networks to the resulting catalogue;                    developed to find strong lenses in DR1. These networks were
+iii) citizen scientists visually inspect the top ML scored objects;  created by different teams in the Euclid Consortium strong lens-
+iv) experts assign grades to objects the citizens voted as likely    ing group, each being sensitive to different lens morphologies
+                                                                     (Euclid Collaboration: Vincken et al., in prep.). These networks
+     lenses.                                                         scored all 68 million images, with their scores combined based
+                                                                     on their performance on a calibrated test set. The ML models
+The discovery pipeline is detailed fully in ECLIPSE-B, and here      performed well: for two of the top networks, none of the 1000
+we provide a brief summary.                                          highest-scoring objects were classified as non-lenses by the ex-
+                                                                     perts (in Fig. A.1 we show the top 117 images from these two
+3.1. Catalogue selection                                             ML networks). These ML scores were then used to prioritise the
+                                                                     220 000 most promising candidates, which were then passed to
+There are approximately 900 million detected sources in DR1          the citizen-science project `Space Warps' (Marshall et al. 2016;
+according to the official Euclid object detection catalogues         More et al. 2016) on the Zooniverse platform. In addition to the
+(MER; Euclid Collaboration: Kümmel et al. 2026). Of these, a         objects flagged by the ML models, 50 000 images were passed
+large number are objects that can be ruled out as uninteresting      to Space Warps that had been randomly selected from the orig-
+for our search at the catalogue level. Primarily these are stars     inal 68 million objects, allowing us to calibrate an intrinsic rate
+and galaxies too faint to exhibit plausibly detectable lensing fea-  of detectable strong lenses in the parent sample.
+tures. This motivated our catalogue selection cuts
+                                                                         Both the ML-prioritised and the randomly selected images
+  VIS_DET = 1       < 22.5)                                          were passed to Space Warps, with each initially assessed by
+  (IE < 23) or (HE                                                   between 6 and 25 citizens (more contentious systems required
+                                                                     more classifications). The median number of classifications per
+  MU_MAX > 15        -2.6 ,                                          volunteer was 25, with 6975 citizen scientists contributing to
+  MUMAX_MINUS_MAG >                                                  the project. These responses were calibrated and combined us-
+                                                                     ing a Bayesian framework to minimise the variability arising
+intended to hold for the putative lens galaxy. The condition         from the inherent subjectivity of the classification task (Mar-
+VIS_DET = 1 ensures that we only select objects that are detected    shall et al. 2016). Space Warps was carried out in two stages: the
+in VIS, and we keep those satisfying at least one of IE < 23 and     initial `Space Warps Classify' stage, in which volunteers clas-
+HE < 22.5, the latter to retain massive high-redshift galaxies.      sified each object as either a lens or a non-lens, and a subse-
+MU_MAX > 15 removes any object with a maximum peak sur-              quent `Space Warps Refine' stage, in which volunteers assigned
+face brightness brighter than 15 mag arcsec-2, at which point        lens grades. Of the images sent to Space Warps, around 30 000
+the pixels are saturated, and MUMAX_MINUS_MAG > -2.6 acts as a       were flagged as likely to be strong lenses. These candidates were
+                                                                     then sent to a final expert vetting stage (`Galaxy Judges'), where
+compactness filter, removing objects where the total magnitude       each candidate was assigned a grade by an average of ten mem-
+                                                                     bers of the Euclid Consortium's strong lensing group. These ex-
+is dominated by a few pixels. The VIS detection, saturation, and
+
+compactness criteria are the same as the Q1 search, while the
+
+magnitude limit now includes fainter and redder systems than
+the Q1 limit of IE < 22.5. This was motivated by the number
+of lenses in Q1 that were fainter than expected, and the consid-
+
+erable improvement in the ML models meant that we could be
+
+more lenient with the catalogue filters. After applying this cat-
+
+alogue selection and removing objects in the Q1 and deep field
+
+areas, there were 68 million objects to search through.
+
+                                                                                      Article number, page 3
+                        A&A proofs: manuscript no. main_paper
+
+pert grades were calibrated before aggregating into a final lens      · Outside model scope: the system is a multi-galaxy deflector
+score (see ECLIPSE-B for more details). The experts assigned             or a double-source-plane lens.
+each candidate one of four grades, defined as follows: grade A,
+a sure lens, showing clear lensing features with no additional        · Unsure if lens: the modelling casts doubt on whether the sys-
+information needed; grade B, a probable lens, showing lensing            tem is a strong lens at all.
+features but requiring additional information to verify; grade C,
+a possible lens, showing lens-like features that could also be ex-   Each system received at least four votes, and a classification was
+plained without gravitational lensing; and grade X, definitively     adopted when at least 75% of inspectors agreed (systems without
+not a lens. These reflect the confidence of the graders based on     75% agreement were recorded as having no consensus).
+the information available, and are not confirmations of the lens-
+ing nature of a system.                                              4.2. Deflector photometric redshifts and SED fitting
+
+    This DR1 lens catalogue is the product of an enormous col-       Although Euclid possesses slitless spectroscopic capabilities, it
+lective effort, involving 6975 citizen scientist volunteers and 67   was not optimised for obtaining redshifts in galaxy-scale strong
+experts from the Euclid Consortium's strong lensing group. This      lenses. In particular, the typically small angular separation be-
+catalogue would not have been possible without the immense           tween the deflector and source leads to significant blending of
+contributions of the citizen scientists who participated in the      their light in the slitless spectra. For the lensed sources, Euclid
+project. The names of all the participants who contributed to        Collaboration: Bergamini et al. (2026) show that reprocessing
+the Space Warps project are available on the Space Warps `The        the slitless spectra to remove the overlapping continuum can
+Team' webpage and are listed in Appendix E.                          recover emission lines from the brightest sources. This has so
+                                                                     far been applied to only a small number of systems, but shows
+4. Lens characterisation                                             promise for measuring source redshifts. For the deflectors, which
+                                                                     are mostly passive early-type galaxies, the Euclid depth is gener-
+4.1. Lens modelling                                                  ally insufficient to obtain spectroscopic redshifts. With external
+                                                                     spectroscopy also available for only a small fraction of the sam-
+Lens modelling provides independent corroborating evidence for       ple (Sect. 5), we rely on photometry to provide deflector redshifts
+the lensing nature of candidates beyond the morphological as-        at scale.
+sessment of visual inspection, and also enables a wealth of sci-
+ence through reconstruction of the light of the source galaxies          For systems with successful lens models, the resulting de-
+and mass distributions of the deflectors. The full details of the    blended photometry enables robust photometric redshift and
+modelling are covered in ECLIPSE-C, but we provide a brief           SED modelling of the deflector galaxies, avoiding the biases in-
+overview here. We attempted to model all grade A+B systems           troduced by catalogue-level measurements where the deflector
+using an automated pipeline implemented with PyAutoLens              and source light are blended. ECLIPSE-D presents a detailed
+(Nightingale et al. 2021).2 These lens models were initiated by      analysis of these deblended measurements, which is overviewed
+an automated ML-based decomposition of the data into deflec-         here. The deblended photometry comes from the final, Sérsic
+tor light, source light, and other line-of-sight objects, allowing   stage of the lens modelling (Sect. 4.1). The deflector and lensed
+automated masking and adjustment of model priors (Euclid Col-        source are each fitted with a single Sérsic profile (Sérsic 1963)
+laboration: Vincken et al. 2026a). The lens models employed a        in the high-resolution IE band, giving their Sérsic indices, ef-
+multi-Gaussian expansion (MGE) for the deflector light and a         fective radii, and IE fluxes. The same fixed mass model and
+singular isothermal ellipsoid (SIE) combined with external shear     IE-based mask are then applied to every other available band,
+for the deflector mass. Throughout this paper we report the effec-   with the Sérsic index and effective radius of each component
+tive Einstein radius E defined in ECLIPSE-C, which is derived        held constant and only the flux in each band left free. This pro-
+from the area enclosed by the tangential critical curve of the full  duces unconvolved deflector and source images at each observed
+lens model. The modelling proceeds in three stages: an initial       wavelength, extending beyond the Euclid bands to ground-based
+fit with MGEs for both the deflector and source light, which es-     imaging from the Ultraviolet Near Infrared Optical Northern
+tablishes the mass model and deflector-light subtraction; a sec-     Survey (UNIONS; Gwyn et al. 2025) in the north and the Dark
+ond fit that replaces the source with a pixelised reconstruction     Energy Survey (DES; Abbott et al. 2021) in the south. Aperture
+on an adaptive Delaunay mesh, which refines the mass model           photometry is then conducted on the PSF-matched model im-
+and recovers the source morphology; and a final fit with Sérsic      ages. Photometric redshift and SED fitting are attempted only for
+profiles for the deflector and source light, with the mass model     the deflector population, since characterising the lensed sources
+held fixed, which provides the deblended photometry and struc-       requires a separate treatment of the lensing configuration and
+tural parameters used in Sect. 4.2. The set-up assumes a single      their larger photometric uncertainties, which is left to future
+deflector galaxy and a single source plane, and is therefore not     work.
+designed to fit multi-galaxy deflector systems (e.g., groups and
+clusters) or multi-source-plane lenses.                                  Deflector photometric redshifts are derived with the
+                                                                     template-fitting code Phosphoros (Paltani et al., in prep.), using
+    Each resulting lens model was vetted by at least four mem-       the same SED library adopted for the main Euclid photometric-
+bers of the Euclid Consortium's strong lensing group to assess       redshift analysis (Euclid Collaboration: Tucci et al. 2026; Eu-
+the robustness and accuracy of the individual models, quantify       clid Collaboration: Hartley et al. 2026), and validated against the
+an overall success rate, and understand failure modes. Each sys-     subset of lenses with spectroscopic redshifts. Stellar population
+tem was assigned one of the following categories.                    properties are then inferred by SED fitting with Prospector
+                                                                     (Johnson et al. 2021), which generates model SEDs from the
+ · Success: the model is sufficiently robust for the inferred Ein-   Flexible Stellar Population Synthesis (FSPS) code (Conroy et al.
+    stein radius to be trusted.                                      2009) with a non-parametric star-formation history and adopting
+                                                                     a Salpeter initial mass function (IMF; Salpeter 1955). This al-
+ · Failure: the system appears to be a lens, but the fit failed.     lows us to infer stellar masses, star-formation rates, stellar ages,
+                                                                     and metallicities for the deflector population.
+2 https://github.com/PyAutoLabs/PyAutoLens
+
+Article number, page 4
+                          Euclid Collaboration: Lines et al.: ECLIPSE A ­ DR1 strong lens catalogue overview
+
+a: J045008.828-571519.90              b: J144744.880+755853.21             5. Catalogue overview
+
+                                   N  d: J050024.386-553446.87             Our final catalogue contains every system that reached the ex-
+      2                                                                    pert visual inspection stage of the search (Sect. 3), together with
+                                                                           its grade and, where available, the lens model parameters and
+                             E                                             deflector properties described in Sect. 4. In total, the catalogue
+                                                                           contains 26 662 unique objects, comprising
+c: J012042.263-514353.09
+                                                                            · 6073 grade A lens candidates;
+e: J022441.899-503814.52              f: J094355.265+671643.41              · 8999 grade B lens candidates;
+                                                                            · 9010 grade C lens candidates;
+g: J103255.226+751853.52              h: J035453.857-303432.61              · 2580 grade X (non-lenses).
+
+i: J141724.990+761254.72              j: J034548.076-382746.01             Of these, 417 grade A, 161 grade B, and 55 grade C had been re-
+                                                                           ported as candidates in prior publications (Sect. 8.3). Examples
+k: J023341.239-344800.03              m: J062500.123-452608.74             of the lenses found are shown in Fig. 2, while the top 117 can-
+                                                                           didates according to the ML networks (all grade A) are shown
+Fig. 2: Selection of lenses in DR1. All cutouts are 10 × 10 and names      in Fig. A.1 and randomly selected examples from each grade are
+are abbreviated e.g., from `Euclid DR1 J023656.861-583041.95' to           shown in Fig. A.2. These grades are inherently subjective, with
+`J023656.861-583041.95'.  marks systems that have been reported as         blurred boundaries between categories, although we expect the
+                                                                           vast majority of grade A and a large fraction of grade B candi-
+lens candidates in prior publications (references are listed in the cata-  dates to be genuine strong lenses. The catalogue therefore also
+                                                                           includes a continuous lens score, aggregated from the individ-
+logue).                                                                    ual inspector classifications, allowing readers to set their own
+                                                                           boundaries for their use case. This catalogue, together with all
+                                                                           data products used and the subsequent lens modelling and SED
+                                                                           fitting results, is available on Zenodo.3
+
+                                                                               Following the automated lens modelling and subsequent vet-
+                                                                           ting stage (covered in detail in ECLIPSE-C), the experts reached
+                                                                           a consensus (at least 75% agreement) that the model was suc-
+                                                                           cessful for 67% (43%) of grade A (B) systems. A further 5%
+                                                                           (4%) exhibited lensing geometries that fell outside the scope of
+                                                                           the adopted galaxy­galaxy model, mostly multi-deflector lenses
+                                                                           plus a small number of double-source-plane lenses. These sys-
+                                                                           tems are being modelled separately by Wielders et al. (in prep.)
+                                                                           and Euclid Collaboration: Li et al. (2026b), respectively. Of the
+                                                                           remainder, 10% (13%) were flagged as lens model failures, 0.1%
+                                                                           (1.4%) were flagged as uncertain lenses, and 17% (38%) reached
+                                                                           no consensus. Since subtracting the deflector light can reveal a
+                                                                           missing counter-image or an unphysical lens configuration, the
+                                                                           models also offer an independent check on the visual grades. A
+                                                                           successful model corroborates rather than proves a lensing in-
+                                                                           terpretation, and a failed model often reflects the limitations of
+                                                                           the automated pipeline, so the clearest test is how often the mod-
+                                                                           elling cast doubt on a system being a lens at all. Even at 50%
+                                                                           agreement, this was the case for only 0.4% (4.8%) of grade A
+                                                                           (B) systems. By this test the grade A sample appears very pure,
+                                                                           and the higher rate among grade B systems reflects the lower
+                                                                           confidence of that grade.
+
+                                                                               Spectroscopy provides independent evidence on the lensing
+                                                                           nature of a candidate. Of the spectroscopic data currently avail-
+                                                                           able, the Dark Energy Spectroscopic Instrument (DESI) provides
+                                                                           the most extensive usable overlap. Storfer et al. (in prep.) cross-
+                                                                           match this ECLIPSE catalogue with DESI DR1 (DESI Collab-
+                                                                           oration et al. 2026) and vet the spectra for deflector and source
+                                                                           redshifts. Of our grade A, B, and C candidates, 351 have a de-
+                                                                           flector redshift only (95 grade A, 146 grade B, and 110 grade C),
+                                                                           eight have a source redshift only (four grade A and four grade B),
+                                                                           and a further 20 have both (12 grade A, five grade B, and three
+                                                                           grade C). These deflector redshifts span 0.05 < z < 1.1, and the
+                                                                           source redshifts span 0.3 < z < 2.7. A detection of two distinct
+                                                                           redshifts is highly informative where arc-like features could in-
+                                                                           stead be intrinsic to the deflector (e.g., a ring galaxy or tidal fea-
+                                                                           ture), but does little for two clearly aligned objects where the
+
+                                                                           3 https://doi.org/10.5281/zenodo.19654904
+
+                                                                                                                                     Article number, page 5
+                                 A&A proofs: manuscript no. main_paper
+
+question is whether the configuration is strongly or only weakly        a: J045417.497-340950.95  b: J125718.567+640613.04
+lensed. Lens modelling is complementary, since subtracting the          c: J040450.853-580447.18  d: J150758.546+724738.33
+deflector light can reveal a counter-image blended with the de-
+flector, and so is most informative in the latter case. Two of the
+three grade C systems with two redshifts (Appendix B) fall into
+the former category, and as such the detection of two distinct
+redshifts provides almost conclusive evidence that these systems
+are genuine strong lenses. In addition to vetting the DESI spec-
+tra, Storfer et al. (in prep.) present additional optical spectro-
+scopic follow-up of 12 systems from this catalogue with the
+Next Generation Palomar Spectrograph (NGPS). One of these,
+a grade A candidate, shows evidence of not being a strong lens,
+based on a slit placed along the arc showing emission lines at
+the same redshift as the putative deflector, whose redshift was
+already known from DESI. This is not entirely conclusive since
+this could have been contamination from the seeing. Neverthe-
+less, it illustrates that the grades reflect the confidence attainable
+from Euclid imaging alone, and are imperfect in both directions.
+
+6. Individual lenses of interest                                        e: J042829.614-352625.48  f: J053233.629-371545.77
+
+This catalogue represents not only the largest homogeneous
+catalogue of strong lenses with which population-level statis-
+tics are meaningful, but it is also a treasure trove of rarer and
+more unique lensing configurations. The majority of galaxy-
+scale strong lens systems involve a massive red elliptical de-
+flector lensing a blue star-forming source. However, a sample
+of this size also contains rarer classes of lenses in meaningful
+numbers, including double-source-plane lenses, disc-galaxy de-
+flectors, and lensed quasars.
+
+6.1. Double-source-plane lenses                                         g: J060447.736-364412.03  h: J172848.634+620851.61
+
+Double-source-plane lenses (DSPLs) are strong-lensing systems           i: J042724.367-233942.21  j: J115942.573+674249.70
+in which multiple background source galaxies at different red-
+shifts are lensed by the same foreground deflector, producing           k: J044453.041-380845.51  m: J022455.052-601235.97
+multiple rings at different radii. Strong lenses with multiple
+source planes provide especially powerful probes of the den-            Fig. 3: Double-source-plane lens candidates.
+sity profiles and dark matter substructure of galaxies. The second
+source can help break lensing degeneracies under appropriate as-
+sumptions, and provides an additional aperture within which the
+enclosed mass is tightly constrained (e.g., Enzi et al. 2025; Li
+et al. 2026). The ratio of the Einstein radii is also related to the
+cosmological scaling factor and can therefore provide geometric
+leverage on cosmological parameters (Gavazzi et al. 2008; Col-
+lett et al. 2012; Collett & Auger 2014; Euclid Collaboration: Li
+et al. 2026a; Ballard et al. 2026), although its ability is limited
+by the mass-sheet degeneracy (Schneider 2014).
+
+    Galaxy-scale DSPLs are rare, since the probability of lens-
+ing two independent background sources is much smaller than
+that of producing a single-source-plane lens. Prior to DR1, there
+were approximately ten discovered galaxy-scale DSPLs. Four
+of these were discovered in Euclid Q1, demonstrating that such
+systems can be identified in Euclid imaging with our search ap-
+proach. This number discovered in the Q1 area was broadly con-
+sistent with the expected rate from forecasts (Euclid Collabora-
+tion: Li et al. 2026a). In our DR1 search, we identify 84 candi-
+date DSPLs. These are systems passed to the final expert inspec-
+tion stage that showed evidence of two sets of lensed features
+at distinct Einstein radii. We then checked their configuration
+with initial lens models built specifically for DSPLs, in which
+the two sources are fitted on separate source planes (Euclid Col-
+laboration: Li et al. 2026b). Examples of DSPLs identified in
+this catalogue are shown in Fig. 3. Figure 3a shows the clearest
+
+Article number, page 6
+                          Euclid Collaboration: Lines et al.: ECLIPSE A ­ DR1 strong lens catalogue overview
+
+a: J042911.429-204453.48  b: J024725.536-414019.58      example, with two concentric, almost complete Einstein rings of
+                                                        distinct colours. Figure 3m, despite having a low signal-to-noise
+                                                        ratio (S/N), is notable for showing signs of two Einstein rings
+                                                        around an edge-on disc galaxy, the first such system of its kind. If
+                                                        confirmed, this system would enable a unique study of the mass
+                                                        profiles of disc galaxies in a way never previously possible.
+
+c: J021953.535-350014.20  d: J020341.418-564539.16      6.2. Disc lenses
+
+e: J044225.523-493659.01  f: J100256.607+670542.38      Much of what is known about the mass structure of spiral galax-
+                                                        ies comes from rotation curves in the local Universe, which
+g: J050659.625-383640.35  h: J005847.084-571537.38      probe deep into the halo. However, this kind of kinematic infor-
+                                                        mation becomes more difficult to obtain beyond the local Uni-
+i: J140103.674+783014.02  j: J121702.920+704430.95      verse. This is compounded by the intrinsic rarity of massive spi-
+                                                        rals, whose abundance declines sharply above M  1011 M.
+k: J005044.676+052239.32  m: J040900.429-344523.14      Strong lensing offers a powerful complementary probe of the
+                                                        decomposed mass structure of disc galaxies in this otherwise in-
+Fig. 4: Striking examples of lensing by disc galaxies.  accessible regime. Disc galaxies comprise several superimposed
+                                                        components (discs, bulges or bars, and dark matter haloes), and
+                                                        samples of disc lenses spanning a range of Einstein radii and
+                                                        inclinations can help disentangle their mass contributions. Face-
+                                                        on systems make it easier to separate the bulge or bar from the
+                                                        disc, while in edge-on systems the flattened disc and rounder
+                                                        halo project differently, making them sensitive to the dark matter
+                                                        distribution and the disc mass-to-light ratio, and allowing tests of
+                                                        alternative models of gravity (Sonnenfeld 2026). Together, these
+                                                        measurements enable studies of the stellar mass-to-light ratio
+                                                        and the IMF (e.g., Brewer et al. 2012). Furthermore, comparing
+                                                        disc and elliptical lenses provides constraints on how the dark
+                                                        matter fraction depends on galaxy morphology, complementing
+                                                        studies of the stellar-to-halo mass relation (e.g., Posti et al. 2019;
+                                                        Tortora et al. 2019, 2025), thereby weighing the relative roles of
+                                                        internal physical processes (e.g., supernova and AGN feedback)
+                                                        and mergers in their formation.
+
+                                                            Despite this potential, lensing by disc galaxies is consider-
+                                                        ably rarer than lensing by ellipticals. Disc galaxies are generally
+                                                        less massive, and there is an additional selection effect in that
+                                                        lensed arcs are harder to distinguish in galaxies with more com-
+                                                        plex structure and dust extinction. Among disc lenses, inclined
+                                                        and edge-on systems are expected to be more common, since
+                                                        inclination increases the projected mass density and thereby the
+                                                        lensing cross-section. Before Euclid, only a few tens of edge-on
+                                                        disc lenses were known, most of them identified spectroscop-
+                                                        ically (e.g., Treu et al. 2011), and morphological searches in
+                                                        UNIONS (Acevedo Barroso et al. 2026) and Euclid Q1 (Euclid
+                                                        Collaboration: Lines et al. 2026b) have since roughly doubled
+                                                        this number. Face-on disc lenses, in contrast, are less efficient
+                                                        lenses and harder to identify. No complete Einstein rings had
+                                                        previously been identified within a face-on disc galaxy, and the
+                                                        few known face-on spiral deflectors had been spectroscopically
+                                                        selected (e.g., Courbin et al. 2012). In our DR1 search, we iden-
+                                                        tify 1060 candidate disc lenses (including S0 galaxies) with a
+                                                        projected deflector axis ratio q  0.5, corresponding to an incli-
+                                                        nation of i  60. We identify them by morphology alone, using
+                                                        the median q of the deflector light measured in the IE imaging,
+                                                        the segmentation maps, and the lens-light models, with contam-
+                                                        inants removed manually. Because elliptical galaxies rarely ap-
+                                                        pear flatter than q  0.4 in projection, this selection reliably
+                                                        identifies inclined discs, but face-on and moderately inclined
+                                                        discs cannot as easily be distinguished from ellipticals, so the
+                                                        sample is a lower limit on the number of disc lenses. Figure 4
+                                                        shows the most striking disc lenses in the catalogue, with clear
+                                                        lensing arcs alongside resolved internal structure in the deflec-
+                                                        tor, such as spiral arms and dust lanes. These include a small
+
+                                                                                                                  Article number, page 7
+A&A proofs: manuscript no. main_paper
+
+number of face-on disc lens candidates with clearly identifiable        a: J053854.775-421847.61  b: J040449.520-362529.35
+lensed arcs, of which Figs. 4a and 4c are the two clearest exam-        c: J034621.612-614228.64  d: J043754.852-575054.39
+ples.
+
+    The complex, asymmetric light structure of disc deflector
+galaxies and the effects of dust attenuation complicate not only
+detection but also lens modelling. In ECLIPSE-C, many auto-
+mated lens-model failures are attributed to poor deflector light
+subtraction, driven by dust or asymmetric structure such as in
+spiral galaxies. Therefore, these particularly valuable systems
+require a more rigorous treatment to fully exploit the lensing in-
+formation. Ecker et al. (in prep.) present a dedicated modelling
+project for a subset of edge-on disc lenses, while Enzi et al. (in
+prep.) present a detailed analysis of the face-on system in Fig. 4a.
+In this latter case, the availability of both the deflector and source
+redshifts (provided by the DESI collaboration) enables a joint
+lensing and photometric analysis, in which the lens model si-
+multaneously decomposes the deflector and source light while
+SED fitting of the spiral constrains the stellar mass.
+
+6.3. Lensed AGN and quasars                                             e: J023448.593-434141.87  f: J030001.038-502338.69
+
+Lensed quasars and AGN are among the most scientifically valu-          g: J030832.139-384745.16  h: J130226.204+653456.48
+able classes of strong gravitational lenses. One of their most
+powerful applications is time-delay cosmography: quasars are            i: J094316.828+644334.63  j: J031600.711-410609.60
+intrinsically variable, allowing measurements of the time delay
+between the multiple images. These time delays are sensitive            k: J170835.516+573616.93  m: J001316.836-623706.54
+to the Hubble constant (H0; Refsdal 1964), and have been used
+to constrain H0 to high precision (e.g., TDCOSMO Collabora-             Fig. 5: Candidate lensed and lensing AGN, selected through cross-
+tion 2026). Additionally, the multiple lines of sight through the       matches with external AGN catalogues and independent evidence of
+deflector galaxy make lensed quasars sensitive probes of dark           nuclear activity (Acevedo Barroso et al., in prep.; Moustakas et al., in
+matter substructure via flux ratio anomalies (Dalal & Kochanek          prep.).
+2002). Stellar-mass objects within the deflector galaxy produce
+microlensing, causing magnification fluctuations that can be
+used to spatially resolve the quasar structure down to 10-6 arc-
+sec scales (Vernardos et al. 2024). As such, a larger sample of
+lensed quasars from Euclid would provide a valuable resource
+for a wide range of science cases.
+
+    Our search specifically targets galaxy­galaxy lenses and not
+lensed quasars: the catalogue-level selection cuts intentionally
+exclude compact sources (aimed at excluding stars). Although
+these cuts act on the deflector rather than the source, in small-
+separation systems where the lensed quasar images dominate the
+light, the blended detection can be sufficiently compact to fail the
+criteria. A further selection arises from the search itself. The ML
+networks are primarily trained on galaxy­galaxy lenses and are
+best at recognising extended arcs. Lensed quasars are also more
+difficult for humans to identify, since point-like configurations
+are much more often false positives. For these reasons, a dedi-
+cated lensed quasar search, using a targeted catalogue selection
+and tailored ML models, will be presented in future work. Nev-
+ertheless, lensed quasars with a visibly lensed host galaxy will
+survive the selection cuts and are likely to be recognised by both
+the ML models and human inspectors, making them a probable
+product of this search.
+
+    Acevedo Barroso et al. (in prep.) crossmatch this ECLIPSE
+catalogue with external AGN selections, such as through their
+optical variability, their mid-infrared colours, or X-ray emis-
+sion. Around 300 lens systems from this ECLIPSE catalogue
+are found to have counterparts. However, an AGN counterpart
+does not necessarily reveal the origin of the activity, which
+could be the lensed source (e.g., Figs. 5a, 5b, 5i, 5j), the de-
+flector galaxy (e.g., Figs. 5k and 5m), or in a neighbouring
+galaxy or group. For around 65 of these 300 systems, the ac-
+tivity can be confidently tied to the lens system. Moustakas et
+
+Article number, page 8
+                          Euclid Collaboration: Lines et al.: ECLIPSE A ­ DR1 strong lens catalogue overview
+
+a: J032251.921-394609.84  b: J030007.674-625305.82  al. (in prep.) take the complementary approach, assembling a
+                                                    sample of four-image lensed quasars and AGN in DR1 from
+c: J053804.631-473513.82  d: J054127.098-584750.88  multiple origins, and requiring for each system both an astro-
+                                                    metric lens model and independent evidence of nuclear activity
+e: J040822.666-532714.06  f: J023656.861-583041.95  from spectroscopy, X-rays, or mid-infrared colours. Around 30
+                                                    of their systems are in this catalogue, almost all at grade A (ex-
+g: J034435.104-444744.26  h: J034929.313-445418.15  amples in Figs. 5a­h). These approaches also rediscover several
+                                                    previously studied lensed quasars amongst our sample, includ-
+                                                    ing SDSS J1524+4409 (Oguri et al. 2008), DES J0408-5354
+                                                    (Lin et al. 2017), DES J0420-4037 (Shajib et al. 2019), AT-
+                                                    LAS J2344-3056 (Schechter et al. 2017), DES J0115-5244
+                                                    (Agnello et al. 2015), and the three-image system J0316-4106
+                                                    (Fig. 5j; Sheu et al. 2026).
+
+                                                        Cross-matching Euclid candidates with external catalogues
+                                                    is constrained by the depth of the catalogues, with many fainter
+                                                    lensed AGN and quasars likely going undetected. Morphology
+                                                    offers a complementary and less conservative route for iden-
+                                                    tification. During visual inspection, around 500 objects were
+                                                    flagged as potential lensed quasars on the basis of a bright, com-
+                                                    pact multiple-image morphology. However, compact morphol-
+                                                    ogy alone is not a reliable discriminant of lensed quasars, since
+                                                    such systems could equally be extremely compact galaxies (e.g.,
+                                                    blue nuggets; Napolitano et al. 2020; Jaelani et al. 2020b; Li
+                                                    et al. 2024).
+
+                                                        In total, this catalogue contains around 65 lens candidates in
+                                                    which the activity can be tied to the lens system, and a few hun-
+                                                    dred more with either an AGN counterpart of uncertain origin
+                                                    or a quasar-like morphology. These provide a starting sample
+                                                    for a dedicated lensed quasar search, which can build on Eu-
+                                                    clid's demonstrated capability for quasar science, including the
+                                                    discovery of some of the highest-redshift quasars known (Yang
+                                                    et al. 2026).
+
+i: J032224.044-390047.16  j: J030243.739-371524.57  6.4. Other rare strong lenses
+
+k: J051352.143-381635.91  m: J012717.715-551709.35  In Fig. 6, we show a collection of some of the other more in-
+                                                    teresting systems found in the search. In addition to galaxy­
+Fig. 6: Selection of more unusual lenses in DR1.    galaxy lenses, we find multi-deflector lenses (e.g., Fig. 6, pan-
+                                                    els a­e), which are explored in more detail in Wielders et al.
+                                                    (in prep.). Systems such as Fig. 6f show bright extended arcs
+                                                    with resolved source structure, making them particularly sensi-
+                                                    tive to mass perturbations in the deflector galaxy such as from
+                                                    dark matter substructure (Despali et al. 2022; O'Riordan et al.
+                                                    2023; Amvrosiadis et al. 2026). Such systems also enable studies
+                                                    of individual star-forming regions at spatial scales unattainable
+                                                    at these redshifts in the absence of gravitational lensing. Lenses
+                                                    like those in Figs. 6g and 6h with satellite galaxies perturbing the
+                                                    lensed arc allow us to probe the mass of satellite galaxies beyond
+                                                    the local group.
+
+                                                        Figures 6i, 6j, and 6k show systems with redder sources,
+                                                    either from high-redshift galaxies or from intrinsically redder
+                                                    populations, such as quiescent red nuggets or dust-obscured
+                                                    submillimetre galaxies. We note that our reliance on VIS for
+                                                    high-resolution images (as discussed in Sect. 2) means that any
+                                                    sources that are VIS-dropouts (e.g., systems beyond z = 7
+                                                    or very dust-obscured galaxies) will go undetected. Therefore,
+                                                    searches for such objects will require using different data prod-
+                                                    ucts (e.g., Euclid Collaboration: Fogliardi et al. 2026), or a tar-
+                                                    geted search for specific VIS-dropout objects (e.g., Harvey et
+                                                    al., in prep.). Another consequence of relying on VIS is that
+                                                    lenses with very red deflector galaxies appear to have low sur-
+                                                    face brightness in the inspection images, despite the deflectors
+                                                    being clearly detected in the NIR bands (e.g., Fig. 6m). This is
+                                                    contrasted with a class of objects discovered in our search show-
+
+                                                                                                              Article number, page 9
+                         A&A proofs: manuscript no. main_paper
+
+Fig. 7: Distributions of lens and source properties for the grade A+B systems (blue). Lens redshifts, stellar masses, and sSFR are measured
+photometrically in ECLIPSE-D for the 9538 systems passing its quality cuts. Einstein radii, magnitudes, and source colours come from the 7980
+lens models judged successful in ECLIPSE-C, and physical Einstein radii use the 6199 systems in both samples. Where predictions are available,
+comparisons to the forecasts of Collett (2015) are overlaid (orange). Vertical dashed lines represent the inferred median, while the darker shaded
+region represents the inferred 16th­84th percentile range.
+
+ing ring-like structures with no central detection from any filter   lensed sources are consistent with a predominantly star-forming
+bands (including Euclid NIR data, as well as data in other filter    population at higher redshift. Although deflector galaxies are ex-
+bands from ground-based surveys), discussed in detail in Ap-         pected to be more massive than the underlying population on av-
+pendix C.                                                            erage, these deflector galaxies are found to be largely represen-
+                                                                     tative of the broader population of massive quiescent galaxies.
+7. Properties                                                        In particular, they follow the expected stellar mass­size relation,
+                                                                     with further scaling relations presented in ECLIPSE-D.
+The lens models and deblended deflector photometry allow us to
+characterise the lens population as a whole. Einstein radii, mag-        Figure 8 compares the Einstein radii and redshifts of our
+nitudes, and source colours come from the 7980 lens models           lenses with those of previous samples, namely the spectroscop-
+judged successful in ECLIPSE-C, and deflector redshifts, stel-       ically selected Sloan Lens ACS Survey (SLACS; Bolton et al.
+lar masses, and specific star-formation rates come from the 9538     2008; Auger et al. 2009) and BOSS emission-line lens survey
+systems in the ECLIPSE-D final sample. Because these rely on         (BELLS; Brownstein et al. 2012), the ground-based imaging-
+the deblended photometry from the lens models, ECLIPSE-D             selected Strong Lensing Legacy Survey (SL2S; Gavazzi et al.
+excludes systems whose models were flagged as failures, multi-       2014; Sonnenfeld et al. 2013), Survey of Gravitationally lensed
+deflector lenses, double-source-plane lenses, or unlikely lenses,    Objects in Hyper Suprime-Cam (HSC) Imaging (SuGOHI; Son-
+and further requires detections in at least six bands, reliable      nenfeld et al. 2018; Gawade et al. 2025), Highly Optimized
+photometric redshifts and SED fits, and a stellar mass above         Lensing Investigations of Supernovae, Microlensing Objects,
+1010 M. Neither subset is a random sample of the catalogue.          and Kinematics of Ellipticals and Spirals (HOLISMOKES;
+Modelling fails preferentially for the systems that are hardest to   Schuldt et al. 2025), and the JWST COSMOS-Web Lens Sur-
+model, such as those with small Einstein radii or complex deflec-    vey (COWLS; Nightingale et al. 2025; Mahler et al. 2025; Hogg
+tor morphologies, so the distributions presented here are biased     et al. 2025). Compared with the ground-based samples, our cat-
+against such systems.                                                alogue extends to smaller Einstein radii (1st­99th percentile
+                                                                     range 0.42 < E < 2.32 arcsec for systems with a successful
+    Figure 7 presents the distributions of several key measured      lens model) and contains higher-redshift lenses on average (me-
+properties of these lenses, compared with the expected distri-       dian z = 0.68, compared with z = 0.22, 0.52, 0.46, and 0.59
+butions from the forecasts of Collett (2015). As expected, we        for SLACS, BELLS, SL2S, and HSC, respectively). COWLS
+find that our deflector galaxies are primarily quiescent, early-     reaches smaller Einstein radii and higher redshifts still (median
+type galaxies, with stellar masses of log10(M/M) = 11.39+-00..2339,  z = 0.81) owing to the depth and resolution of JWST, but over a
+and specific star-formation rates (sSFR) of log10(sSFR/yr-1) =       limited area. Our deflector stellar masses are typical of the pre-
+-11.25-+00..3577 (quoted ranges correspond to the 16th and 84th      vious spectroscopic samples, lying predominantly in the range
+percentile values around the median), while the colours of the       11  log10(M/M)  12 (Fig. 7) as found for SLACS and
+
+Article number, page 10
+Euclid Collaboration: Lines et al.: ECLIPSE A ­ DR1 strong lens catalogue overview
+
+                                                Third, because the lensed sources in our sample are typically a
+                                                magnitude brighter than forecast, their spectroscopic follow-up
+                                                will be easier than planned in the design of the 4MOST Strong
+                                                Lensing Spectroscopic Legacy Survey (4SLSLS; Collett et al.
+                                                2023), a programme to measure source redshifts and deflector
+                                                velocity dispersions for large samples of strong lenses, including
+                                                those found by Euclid. On the other hand, missing these bright-
+                                                deflector systems will make it harder for 4SLSLS to measure
+                                                large numbers of reliable lens velocity dispersions.
+
+                                                                          8. Completeness
+
+                                                                          A statistically large sample of strong lenses is beneficial for
+                                                                          population-level science, but requires an understanding of the
+                                                                          completeness rate to mitigate selection effects. Although this cat-
+                                                                          alogue is the largest of its kind to date, it is not exhaustive. We
+                                                                          explore the completeness of our sample in three ways: by es-
+                                                                          timating the fraction of lenses lost at each stage of the search
+                                                                          (Sect. 8.1), by measuring the selection function of visual inspec-
+                                                                          tion with simulated lenses (Sect. 8.2), and by testing the recovery
+                                                                          of previously known lenses (Sect. 8.3).
+
+Fig. 8: Distribution of lens redshift and Einstein radius of lenses from  8.1. End-to-end completeness
+previous samples (SLACS, BELLS, SL2S, SuGOHI, HOLISMOKES,
+and COWLS) compared to this work (ECLIPSE). For ECLIPSE we                Based on the randomly selected objects from the parent sample
+show the 6199 grade A+B systems with a successful lens model and          of objects passing the catalogue selection, it is possible to es-
+an ECLIPSE-D photometric redshift, together with the 122 success-         timate the completeness of the DR1 lens search against expert
+fully modelled systems with a vetted DESI DR1 spectroscopic lens          grading (i.e., estimating the number of lenses we would have
+redshift, and the solid and dashed contours enclose 68% and 95% of        found had the experts inspected all 68 million objects passing the
+the photometric-redshift sample. For the HSC lenses we limit the sam-     catalogue selection, taking their grades as the ground truth). In
+ple to grade A+B lens candidates, for COWLS we limit the sample           doing so, we attribute any incompleteness to systems that failed
+to the lenses of score `S07' and above, and we plot photometric red-      to exceed the score thresholds imposed on the ML models, or
+shifts where spectroscopic redshifts are not available. In most cases,    systems that were identified by the ML models but not scored
+Einstein radii are inferred from lens modelling, with the exception of    highly enough by the citizen scientists of the Space Warps stage.
+HOLISMOKES where they are inferred by ML.                                 For these calculations, we also do not consider potential lens
+                                                                          candidates missed due to not passing our catalogue selection cri-
+BELLS (Bolton et al. 2012, also assuming a Salpeter IMF). Un-             teria.
+like these spectroscopic samples, our deflectors are relatively
+faint (median IE  21.3), and so our catalogue probes this pop-                Since the expert grades are taken as the ground truth, every
+ulation of massive early-type galaxies out to higher redshifts,           lens in this analysis is by construction a system seen by the ex-
+making it well suited to studying their scaling relations and evo-        perts. However, a system could reach the final expert grading
+lution.                                                                   stage by one of three routes. Objects with the highest ML scores
+                                                                          were sent directly to expert grading, while those with interme-
+    Compared to the forecasts of Collett (2015), our Einstein             diate scores were first passed to Space Warps Classify (SWC).
+radii are systematically larger and our lensed sources are system-        Systems with high SWC scores were then sent directly to expert
+atically brighter by almost a magnitude. This is likely because           grading, while those with intermediate SWC scores were passed
+Collett (2015) assumed the Euclid lens search would be IE-band            to Space Warps Refine (SWR), and those passing SWR were in
+only, using lens-light subtracted images with subtractions lim-           turn sent to expert grading. Each stage can therefore both find
+ited only by Poisson noise. In reality, we used the Euclid NISP           lenses, by passing them to the experts, and lose them, by reject-
+photometric data to construct high-resolution colour images:              ing systems that had passed the previous stage. The number of
+while this bypassed the need for lens-light subtraction, it limited       lenses found and lost can be written as
+our ability to distinguish faint arcs buried in the cores of bright
+deflectors. This could also explain why we miss lenses with the           Lfound = LML found + LSWC found + LSWR found                   (1)
+brightest deflectors relative to the forecast, since the deflector
+light makes the lensed images in these systems harder to iden-            and
+tify. The implications are three-fold. First, the close agreement
+between the number density of lenses found (around 8 deg-2) for           Llost = LML lost + LSWC lost + LSWR lost ,                     (2)
+grade A+B and the Collett (2015) forecast (11 deg-2) is largely
+coincidental: the two approaches select substantially different,          respectively. Therefore, the completeness f can be written as
+only partially overlapping systems, and the agreement in num-
+ber belies a real difference in the types of lenses that are found.       f  =      Lfound      .                                        (3)
+Second, it follows that a large population of strong lenses ­ pref-             Lfound + Llost
+erentially those with small image separations and low arc-to-lens
+contrast ­ remains to be discovered in lens-subtracted imaging.               We estimate these numbers of found and lost lenses at
+                                                                          each stage using three sets of random objects injected into the
+                                                                          pipeline. The first is 50 000 objects drawn randomly from those
+
+                                                                                                                        Article number, page 11
+                         A&A proofs: manuscript no. main_paper
+
+passing the catalogue selection and shown to SWC regardless of          Fig. 9: Probability distribution of the completeness of this lens sample,
+ML score, which quantifies the systems missed by the ML classi-         for both the grade A and grade A+B lens candidates. These numbers are
+fiers. The second and third are samples of around 1000 and 2000         inferred from the number of lenses found from the randomly selected
+objects drawn randomly from those seen by SWC and SWR,                  samples, and use expert visual inspection scores as the ground truth.
+respectively. Both were shown in their entirety to the experts,         The shaded regions represent the inferred 16th­84th percentile range,
+which allows us to quantify the systems missed by the citizens.         with the dashed lines representing the median.
+While showing the 50 000 randoms directly to experts would
+have been simpler, this would have far exceeded the project's in-       tion stages (both Space Warps and expert grading) can instead
+spection capacity, and with a base rate of only one lens per sev-       be measured independently by inserting simulated lenses with
+eral thousand objects, a smaller random sample would instead            known properties into the lens identification pipeline. We used
+have been dominated by small-number statistics. We therefore            two sets of simulations, described fully in ECLIPSE-B: lenses
+showed the full random sample to the citizens and corrected for         constructed from real Euclid galaxies for both the deflector and
+the Space Warps completeness separately. Amongst the initial            source (Euclid Collaboration: Rojas et al. 2026), and lenses gen-
+50 000 randoms, we recovered five grade A, 16 grade B, and 34           erated with GLAMER (Metcalf & Petkova 2014) using deflectors
+grade C systems.                                                        from the Flagship simulation (Euclid Collaboration: Castander
+                                                                        et al. 2025) and sources based on Hubble Ultra Deep Field galax-
+    Each lost term is drawn from a Beta posterior (Jeffreys prior)      ies. Together these span a wide range of Einstein radii and source
+conditioned on the number of lenses recovered in the relevant           brightness. The simulations were injected into the lens identifica-
+random sample, and scaled to the number of objects rejected             tion pipeline at the Space Warps stage, and so bypassed the ML
+at that stage. The ML term is additionally divided by the com-          selection. Recovery was measured cumulatively, with a simu-
+pleteness of the citizen stages, since the 50 000 randoms were in-      lated lens counting as recovered at a given stage only if it passed
+spected by citizen scientists rather than experts. The full deriva-     that stage's selection threshold and every preceding stage, with
+tion is given in ECLIPSE-B. For grade A systems, we infer that          recovery at the expert stage requiring a final grade of A or B.
+490-+5439000 lenses were lost at the ML stage, 270-+2145000 at the SWC  Owing to inspection constraints, only a random subset of the
+stage, and 860+-323300 at the SWR stage. While we have definitive       simulations passing each stage was forwarded to the next.
+examples of grade A lenses that were lost at the SWC and SWR
+stages, there were notably zero grade A lenses in the random                Figure 10 shows the resulting visual inspection selection
+sample of 50 000 that did not separately pass the ML threshold.         function. We quantify the lensed-source brightness through its
+The inferred rate of grade A lenses lost by the ML is entirely          S/N, taken as the maximum ratio of the cumulative lensed-source
+prior-dominated and the most likely value is that zero are lost by      flux to the cumulative root-mean-square background noise, and
+the ML. For grade A+B systems, the numbers lost at the ML,              the recovery probability is smoothed with a Gaussian-process re-
+SWC, and SWR stages are respectively 5300+-416940000, 7100+-34620000,   gressor. S/N is the dominant driver of recovery: simulated lenses
+and 7000+-678500. These numbers exclude the lenses found and lost       with S/N  10 typically have a cumulative recovery probabil-
+during the initial stages of the DR1 search, as part of the ML          ity below 20%. At fixed S/N, systems with larger Einstein radii
+training and calibration stages. Extrapolating from these num-          are more likely to be recovered, although a large Einstein radius
+bers to the full DR1 area, we infer a completeness of 0.81+-00..0197    does not compensate for low S/N. The selection is broadly sim-
+for grade A and 0.43+-00..0087 for grade A+B systems. The posterior     ilar at each individual stage, so the effect compounds through
+probability distributions are shown in Fig. 9.                          the pipeline. This motivated the direct-to-expert routes, in which
+                                                                        systems with the very highest ML or SWC scores bypassed the
+    Unlike in smaller searches such as Q1, the completeness here        subsequent stages, ensuring that the clearest lenses were not lost
+is limited not only by the ML models but also by the capacity           to the compounded selection.
+for visual inspection. The experts could inspect only 0.04% of
+the parent sample, so the threshold for reaching the expert grad-           The selection function also depends on parameters beyond
+ing stage was necessarily very high. As a result, many candi-           Einstein radius and S/N, such as the colour contrast between de-
+dates that the ML models and Space Warps ranked highly could            flector and source, and the recovery probability measured here
+not be shown to the experts. The completeness is relatively high        is therefore an average over the distribution of these parame-
+for grade A systems but much lower for grade A+B, and no-               ters in the simulations. Furthermore, it only applies directly to
+tably the number of grade A+B lenses we infer to have been              real lenses that resemble the simulated population. The simula-
+missed exceeds the number of non-lenses graded by the experts.
+Consequently, even with perfect ML and Space Warps selection,
+the expert capacity of this project would not have allowed every
+grade A+B lens to be recovered. At this scale, the question is
+therefore not only how many lenses are found, but which ones,
+and our search preferentially recovers grade A systems. With
+67 strong lensing experts across the Euclid Consortium already
+contributing substantial time to this project, expanding expert
+inspection much further is unlikely to be feasible. Scaling the
+search to later data releases is likely to require automating the
+final grading stage, for example with ML.
+
+8.2. Visual inspection selection function
+
+Our completeness estimate above uses expert grades as the
+ground truth, and so cannot reveal systems that the experts them-
+selves would miss. The selection function of the human inspec-
+
+Article number, page 12
+Euclid Collaboration: Lines et al.: ECLIPSE A ­ DR1 strong lens catalogue overview
+
+Fig. 10: Selection probability for simulated strong lenses passing         ous counter-images. Of the 108 `possible' lenses that we missed,
+through the visual-inspection stages, as a function of the lensed-source   only seven were lost at the catalogue level: five had no MER en-
+S/N and the input Einstein radius. Points show individual simulations      try owing to nearby imaging artefacts, and two were too faint to
+(red selected, blue not selected), and the background contours show the    pass our magnitude cuts (both originally identified in HST imag-
+smoothed selection probability inferred from them. A simulation counts     ing). A further 40 were rejected by the ML models and 58 by
+as selected if it passes both Space Warps stages and receives a final ex-  the citizen scientists, while the remaining three were ambiguous
+pert grade of A or B.                                                      systems with conflicting grades.
+
+tions are not optimised for deflectors with complex morpholo-                  Overall, only eight of the 549 lenses (1.5%) were lost at the
+gies, such as discs, mergers, or multi-deflector lenses, and since         catalogue level, and six of these were never detected by MER
+such systems are also less familiar to both the ML models and the          owing to imaging artefacts rather than being removed by our se-
+human inspectors, the selection function measured here likely              lection cuts. Our catalogue selection, which the random sample
+overestimates their recovery probability.                                  could not test, therefore removes very few genuine lenses. Most
+                                                                           missed lenses were instead lost at the Space Warps (66) and ML
+8.3. Missed known lenses                                                   (44) stages. Since previously reported lenses were mostly found
+                                                                           in ground-based imaging, they are biased towards bright systems
+Since the random sample contains only a few tens of lenses, all            with large Einstein radii, so the 96% recovery of `sure' lenses is
+drawn from objects passing our catalogue selection, and the sim-           best regarded as an upper limit on our completeness for the full
+ulations do not necessarily capture the full diversity of real sys-        Euclid lens population.
+tems, the several hundred previously reported lenses within the
+DR1 footprint provide a complementary test of completeness.                9. Discussion and future prospects
+However, some candidates identified as strong lenses in ground-
+based imaging are revealed in Euclid data to be clear non-lenses,          A sample of 15 072 grade A+B lenses allows strong lensing to
+and we would therefore not expect to recover these. To address             be studied at the population level, not only system by system.
+this, Rojas et al. (in prep.) re-inspect previously reported lens          However, population studies require a thorough understanding
+candidates that now have Euclid imaging, reclassifying each as             of the selection function to account for the incompleteness and
+a `sure' or `possible' lens (the original publications are acknowl-        biases of the sample. In Sect. 8.2 we showed that recovery de-
+edged in Appendix D). This homogeneously graded sample al-                 pends strongly on S/N and Einstein radius, and these dependen-
+lows us to test what our systematic search missed and at what              cies must be accounted for to avoid biasing any population-level
+stage lenses were lost.                                                    science results. That measurement covers only the visual inspec-
+                                                                           tion stages, since the simulated lenses were injected at the Space
+    Of the previously reported candidates that the re-inspection           Warps stage and so skipped the ML selection. Extending the
+classifies as galaxy­galaxy lenses, 549 lie within our DR1 search          same approach to the ML models is substantially more chal-
+footprint (excluding the Q1 area and deep fields, which were not           lenging, since, as shown in Euclid Collaboration: Lines et al.
+searched), of which 428 (78%) are recovered in our catalogue.              (2026a), they treat simulations fundamentally differently to real
+The recovery rate depends strongly on the confidence of the re-            lenses in terms of predicted lens probability. Developing robust
+inspection: 96% (290/303) of the `sure' lenses are recovered,              methods for characterising ML selection functions that take this
+compared with 56% (138/246) of the `possible' lenses, consis-              into account will be the subject of future research. An alterna-
+tent with our search preferentially recovering the clearest sys-           tive strategy is to limit the sample to a subset that can reasonably
+tems. Out of the 13 `sure' lenses we missed, one never entered             be assumed to be close to complete, such as by restricting the
+our search: an overlapping imaging artefact meant that MER did             sample to large Einstein radii with high S/N, where the lensed
+not detect it, so it was absent from the Euclid catalogue rather           arcs subtend a large angle. For example, this approach was used
+than removed by our selection cuts. Four of the 13 lenses were             by Euclid Collaboration: Sonnenfeld et al. (2026) on the Q1 lens
+rejected by the ML models, two of which had image-processing               sample to study the mass-to-light ratio of elliptical galaxies, tak-
+issues and two of which were not fully contained within the                ing into account selection effects.
+search cutout. The remaining eight passed the ML selection but
+were not passed on by the citizen scientists; half of these had                A further complication, affecting both ML and visual inspec-
+atypically extended, diffuse arcs, while the others lacked obvi-           tion approaches, is the definition of ground truth itself. Through-
+                                                                           out this work we have used expert visual inspection grades to
+                                                                           provide our ground truth, but human inspectors are not infallible
+                                                                           (Rojas et al. 2023). These grades are inherently subjective and
+                                                                           sensitive to substantial variability between inspectors, making
+                                                                           them imperfect as an absolute standard. Spectroscopic follow-
+                                                                           up provides the most robust means of validating lens candidates
+                                                                           (Sect. 5), but only a small fraction of this catalogue currently
+                                                                           has the necessary spectra. The largest planned programme is
+                                                                           4SLSLS, beginning late 2026, which will measure deflector and
+                                                                           source redshift pairs for 10 000 lenses and velocity dispersions
+                                                                           for 5000 deflector galaxies. Beyond anchoring angular measure-
+                                                                           ments to physical quantities and providing independent mass es-
+                                                                           timates, these data will help us calculate the true positive rate
+                                                                           among our grade A, B, and C candidates and serve as a more
+                                                                           robust ground truth for data-driven studies of lens populations.
+                                                                           DESI is a comparable wide-field fibre spectroscopic survey that
+                                                                           is already ongoing, and although it does not systematically tar-
+                                                                           get lenses, it has observed around 2400 of our lens candidates,
+
+                                                                                    Article number, page 13
+                         A&A proofs: manuscript no. main_paper
+
+950 of which are in DR2. Once vetted, these are expected to pro-                                     · Beyond classical Einstein rings, the catalogue contains rarer
+vide deflector redshifts for many systems and a smaller subset of                                       and more exotic systems. This includes 84 double-source-
+source redshifts (Storfer et al., in prep.). Beyond these spectro-                                      plane lens candidates, over 1000 candidate cases of lensing
+scopic surveys, there is an ongoing effort to obtain deflector and                                      by disc galaxies (including a small number of face-on spi-
+source redshifts for of order 100 lenses, leveraging optical and                                        rals), and several hundred lensed AGN and quasar candi-
+NIR observations on 8­10 m class telescopes.                                                            dates. Together, these constitute the largest sample to date
+                                                                                                        for most of these classes.
+    Looking further ahead, one of the most exciting prospects is
+the synergy with the Vera C. Rubin Observatory, which is ex-                                         · Using the intrinsic rate of lenses identified from a randomly
+pected to transform the discovery of lensed transients, and in                                          selected subset of the parent sample, we estimate a complete-
+particular lensed supernovae (SNe). The most reliable strategy                                          ness of 81-+917% for the grade A lens candidates, and 43+-78%
+for finding cosmologically useful lensed SNe is expected to be                                          for the grade A+B lens candidates, relative to what would
+the systematic monitoring of known lens candidates for tran-                                            have been discovered had we inspected everything passing
+sient events (Sainz de Murieta et al. 2024), and the catalogue                                          the catalogue selection cut. The main limitation is the ca-
+presented here provides a natural watchlist of targets for this                                         pacity for expert grading rather than the purity of the search
+purpose. Lensed SNe offer a promising avenue for time-delay                                             stages.
+cosmography. Like lensed quasars, lensed SNe allow time-delay
+measurements, but with several advantages for constraining H0:                                       · We recover 96% of previously reported galaxy­galaxy lenses
+their lightcurves are well understood, allowing time delays to be                                       in our search area that are independently verified as `sure'
+measured in weeks rather than years; they disappear, enabling                                           lenses in Euclid imaging.
+us to resolve the lensed host for lens modelling; and the Type Ia
+subset has standardisable luminosities that break modelling de-                                     This catalogue enables a broad range of science cases, exploiting
+generacies (Weisenbach et al. 2024). Only a few galaxy-scale                                        both the deflector and source populations at a scale not previ-
+lensed SNe have been discovered to date, but by combining Ru-                                       ously possible. These include: the internal structure of deflector
+bin's monitoring with Euclid's lens catalogues, this sample is                                      galaxies, including dark matter content, density slope, and the
+set to grow substantially. More broadly, Euclid's large-scale dis-                                  stellar IMF; how these properties depend on galaxy morphol-
+covery of strong lenses will be complemented by similarly large                                     ogy, comparing elliptical and disc deflectors; scaling relations
+samples from upcoming surveys, including the Chinese Space                                          between lens properties, stellar mass, and redshift, extending to
+Station Telescope (Cao et al. 2024) and the Nancy Grace Roman                                       a wider range of both than previous spectroscopically selected
+Space Telescope (Wedig et al. 2025), providing an increasingly                                      samples; resolved studies of the source population, from ex-
+extensive population of strong lenses for follow-up and cosmo-                                      tended star-forming galaxies to compact and point-like sources
+logical studies.                                                                                    such as quasars; and cosmological constraints from double-
+                                                                                                    source-plane systems and, longer term, from lensed quasars and
+10. Conclusions                                                                                     SNe via time-delay cosmography. As the Euclid survey pro-
+                                                                                                    gresses through its data releases, the scale of the lens sample will
+We have presented the Euclid DR1 strong lens catalogue, the                                         grow substantially. Scaling up the number of grade A+B systems
+largest homogeneous catalogue of strong gravitational lenses to                                     to Euclid DR2 (mid 2029) and DR3 (late 2031) by area, we an-
+date, discovered across 2000 deg2 of space-based imaging. The                                       ticipate the discovery of 60 000 and 110 000 cumulative Euclid
+catalogue was constructed using a bespoke discovery pipeline                                        strong lens candidates, respectively. With similarly large sam-
+(described in ECLIPSE-B) combining five complementary ML                                            ples expected from the Nancy Grace Roman Space Telescope
+models, over 4.5 million classifications from 6975 citizen sci-                                     and the Chinese Space Station Telescope, Euclid DR1 marks the
+entists via the Space Warps project on Zooniverse, and expert                                       beginning of the statistical era of strong gravitational lensing.
+grading by 67 members of the Euclid Consortium strong lensing                                       What was once a population of hundreds of individual systems
+group. Our main conclusions are as follows.                                                         is now becoming a sample of tens of thousands, opening up new
+                                                                                                    possibilities for the systematic study and exploitation of strong
+ · Amongst an initial sample of 68 million objects, we dis-                                         lenses for astrophysics and cosmology.
+    covered 6073 grade A, 8999 grade B, and 9010 grade C
+    strong lens candidates.                                                                         11. Data availability
+
+ · Of these DR1 strong lens candidates, 93% of grade A, 98%                                         The lens catalogue, lens models, photometric redshifts, and stel-
+    of grade B, and 99% of grade C systems are new discoveries                                      lar population properties are available on Zenodo at https:
+    not previously reported.                                                                        //doi.org/10.5281/zenodo.19654904. The ECLIPSE cat-
+                                                                                                    alogue can also be browsed interactively at https://
+ · Automated lens models are available for the combined                                             euclid-eclipse-lenses.org. The Euclid DR1 data are
+    grade A+B systems (ECLIPSE-C), providing Einstein radii,                                        available at https://www.cosmos.esa.int/web/euclid/
+    deblended deflector and source photometry, and pixelised                                        data-release-dr1.
+    source reconstructions. The model outputs were vetted, with
+    67% of grade A and 43% of grade B systems having a lens                                         Acknowledgements. NL is supported through a graduate studentship from the
+    model judged to be successful by 75% of the vetters.                                            UKRI STFC and the University of Portsmouth, and acknowledges travel sup-
+                                                                                                    port provided by Euclid:UK through STFC grant APP91126 and by STFC for
+ · Photometric redshifts and stellar population properties of                                       UK participation in the Rubin LSST through grant ST/X001334/1. This work
+    the deflector galaxies are provided in ECLIPSE-D. The                                           has received funding from the European Research Council (ERC) under the Eu-
+    deflectors are predominantly massive quiescent galaxies,                                        ropean Union's Horizon 2020 research and innovation program (LensEra: grant
+    with log10(M/M) = 11.39+-00..3293, log10(sSFR/yr-1) =                                           agreement No. 945536). TC is funded by the Royal Society through a Univer-
+                                                                                                    sity Research Fellowship. PH is funded by the Royal Society (RF/ERE/210033).
+ · -Ve1t1te.2d5+-D00..E5377S,Ianspdezcpthroots=co0p.6ic8+-r00e..d2393s.hifts are available for 379  JWN is supported by an STFC/UKRI Ernest Rutherford Fellowship, Project Ref-
+    systems, of which 20 have both deflector and source red-                                        erence: ST/X003086/1. AN gratefully acknowledges the support of the Belgian
+    shifts. For the deflector and source galaxies, these span                                       Federal Science Policy Office (BELSPO) for the provision of financial support
+    0.05 < zlens < 1.1 and 0.3 < zsource < 2.7, respectively.                                       in the framework of the PRODEX Programme of the European Space Agency
+
+Article number, page 14
+Euclid Collaboration: Lines et al.: ECLIPSE A ­ DR1 strong lens catalogue overview
+
+(ESA) under contract number 4000143347. CJS acknowledges funding from              Space Agency. A complete and detailed list is available on the Euclid web site
+the NASA Euclid General Investigator Program Grant No. 80NSSC25K7735.              (www.euclid-ec.org/consortium/community/).
+WJRE acknowledges the support by the Italian Ministry of University and Re-
+search (grant FIS2023-01611, CUP C53C25000300001). AS acknowledges sup-            References
+port from the National Key R&D Program of China (No. 2023YFA1607800,
+2023YFA1607802), and from the Yangyang Development Fund. AG acknowl-               Abbott, T. M. C., Adamów, M., Aguena, M., et al. 2021, ApJS, 255, 20
+edges support by the SNSF through PostDoc Mobility Return grant P5R5-              Acevedo Barroso, J. A., Clément, B., Courbin, F., et al. 2026, A&A, 706, A146
+2_235360. MG acknowledges support from the Polish National Agency for              Agnello, A., Treu, T., Ostrovski, F., et al. 2015, MNRAS, 454, 1260
+Academic Exchange grant No. BPN/BEK/2024/1/00325/DEC/1. RC acknowl-                Amvrosiadis, A., Nightingale, J. W., He, Q., et al. 2026, arXiv e-prints,
+edges support from the French government under the France 2030 invest-
+ment plan, as part of the Initiative d'Excellence d'Aix-Marseille Université          arXiv:2605.21212
+­ A*MIDEX (AMX-23-CEI-088). QH was supported by the Dutch Research                 Appleton, P. N. & Struck-Marcell, C. 1996, Fund. Cosmic Phys., 16, 111
+Council (NWO) through the grant Open Competitie ENW M21-1. DJ acknowl-             Auger, M. W., Treu, T., Bolton, A. S., et al. 2009, ApJ, 705, 1099
+edges support by the First Rand Foundation, South Africa, and the Centre Na-       Ballard, D. J., Enzi, W. J. R., Collett, T. E., et al. 2026, arXiv e-prints,
+tional de la Recherche Scientifique of France. MB acknowledges support from
+the ERC Grant FIRSTLIGHT #101053208, Slovenian national research agency               arXiv:2609.08573
+ARIS through grant P1-0188, and ESA PRODEX Experiment Arrangements                 Bolton, A. S., Brownstein, J. R., Kochanek, C. S., et al. 2012, ApJ, 757, 82
+No. 4000146646 and 4000149972. PB acknowledges financial support from the          Bolton, A. S., Burles, S., Koopmans, L. V. E., et al. 2008, ApJ, 682, 964
+Italian Space Agency (ASI) through contract "Euclid - Phase E", and INAF           Brewer, B. J., Dutton, A. A., Treu, T., et al. 2012, MNRAS, 422, 3574
+Grants "The Big-Data era of cluster lensing" and "Probing Dark Matter and          Brownstein, J. R., Bolton, A. S., Schlegel, D. J., et al. 2012, ApJ, 744, 41
+Galaxy Formation in Galaxy Clusters through Strong Gravitational Lensing".         Cañameras, R., Schuldt, S., Shu, Y., et al. 2021, A&A, 653, L6
+The work of PJM was supported by DOE Contract DE-AC02-76SF00515. Sup-              Cañameras, R., Schuldt, S., Suyu, S. H., et al. 2020, A&A, 644, A163
+port was provided by Schmidt Sciences, LLC, for J.H.-H.C. JAAB's research          Cabanac, R. A., Valls-Gabaud, D., Jaunsen, A. O., Lidman, C., & Jerjen, H.
+was supported by an appointment to the NASA Postdoctoral Program at the
+NASA Jet Propulsion Laboratory administered by Oak Ridge Associated Uni-              2005, A&A, 436, L21
+versities under contract with NASA. Part of this research was carried out at the   Calanog, J. A., Fu, H., Cooray, A., et al. 2014, ApJ, 797, 138
+Jet Propulsion Laboratory, California Institute of Technology, under a contract    Cao, X., Li, R., Li, N., et al. 2024, MNRAS, 533, 1960
+with the National Aeronautics and Space Administration (80NM0018D0004).            Cao, X., Li, R., Shu, Y., et al. 2020, MNRAS, 499, 3610
+JP is supported by the ACME, ELSA, and OSCARS projects. `ACME: Astro-              Carrasco, M., Barrientos, L. F., Anguita, T., et al. 2017, ApJ, 834, 210
+physics Centre for Multimessenger studies in Europe', `ELSA: Euclid Legacy         Collett, T. E. 2015, ApJ, 811, 20
+Science Advanced analysis tools', and `OSCARS: Open Science Clusters' Ac-          Collett, T. E. & Auger, M. W. 2014, MNRAS, 443, 969
+tion for Research and Society' are funded by the European Union under grant        Collett, T. E., Auger, M. W., Belokurov, V., Marshall, P. J., & Hall, A. C. 2012,
+agreement nos 101131928, 101135203, and 101129751, respectively; ELSA is
+also funded by Innovate UK grant 10093177. Views and opinions expressed are           MNRAS, 424, 2864
+however those of the authors only and do not necessarily reflect those of the Eu-  Collett, T. E., Sonnenfeld, A., Frohmaier, C., et al. 2023, The Messenger, 190,
+ropean Union. Numerical computations were carried out on the SCIAMA High
+Performance Compute (HPC) cluster, which is supported by the ICG and the              49
+University of Portsmouth. This research makes (extensive) use of ESA Datal-        Conroy, C., Gunn, J. E., & White, M. 2009, ApJ, 699, 486
+abs (datalabs.esa.int), an initiative by ESA's Data Science and Archives Divi-     Courbin, F., Faure, C., Djorgovski, S. G., et al. 2012, A&A, 540, A36
+sion in the Science and Operations Department, Directorate of Science. This        Dalal, N. & Kochanek, C. S. 2002, ApJ, 572, 25
+research used data obtained with the Dark Energy Spectroscopic Instrument          DESI Collaboration, Abdul Karim, M., Adame, A. G., et al. 2026, AJ, 171, 285
+(DESI). DESI construction and operations is managed by the Lawrence Berke-         Despali, G., Vegetti, S., White, S. D. M., et al. 2022, MNRAS, 510, 2480
+ley National Laboratory. This material is based upon work supported by the         Desprez, G., Richard, J., Jauzac, M., et al. 2018, MNRAS, 479, 2630
+U.S. Department of Energy, Office of Science, Office of High-Energy Physics,       Diehl, H. T., Buckley-Geer, E. J., Lindgren, K. A., et al. 2017, ApJS, 232, 15
+under Contract No. DE­AC02­05CH11231, and by the National Energy Re-               Einstein, A. 1936, Science, 84, 506
+search Scientific Computing Center, a DOE Office of Science User Facility un-      Enzi, W. J. R., Krawczyk, C. M., Ballard, D. J., & Collett, T. E. 2025, MNRAS,
+der the same contract. Additional support for DESI was provided by the U.S.
+National Science Foundation (NSF), Division of Astronomical Sciences un-              540, 247
+der Contract No. AST-0950945 to the NSF's National Optical-Infrared Astron-        Euclid Collaboration: Bergamini, P., Rosati, P., Meneghetti, M., et al. 2026,
+omy Research Laboratory; the Science and Technology Facilities Council of the
+United Kingdom; the Gordon and Betty Moore Foundation; the Heising-Simons             A&A, submitted, arXiv:2611.15891
+Foundation; the French Alternative Energies and Atomic Energy Commission           Euclid Collaboration: Castander, F., Fosalba, P., Stadel, J., et al. 2025, A&A,
+(CEA); the National Council of Humanities, Science and Technology of Mexico
+(CONAHCYT); the Ministry of Science and Innovation of Spain (MICINN), and             697, A5
+by the DESI Member Institutions: www.desi.lbl.gov/collaborating-institutions.      Euclid Collaboration: Cropper, M., Al-Bahlawan, A., Amiaux, J., et al. 2025,
+The DESI collaboration is honored to be permitted to conduct scientific re-
+search on I'oligam Du'ag (Kitt Peak), a mountain with particular significance         A&A, 697, A2
+to the Tohono O'odham Nation. Any opinions, findings, and conclusions or           Euclid Collaboration: Ecker, L. R., Fabricius, M., Seitz, S., et al. 2026, A&A,
+recommendations expressed in this material are those of the author(s) and do
+not necessarily reflect the views of the U.S. National Science Foundation, the        accepted, arXiv:2603.28580
+U.S. Department of Energy, or any of the listed funding agencies. We express       Euclid Collaboration: Fogliardi, M., Holloway, P., Schuldt, S., et al. 2026, A&A,
+our gratitude to the DESI collaboration for releasing the spectrum of Euclid
+DR1 J042911.429-204453.48. This work has made use of the Euclid Data Re-              submitted, arXiv:2611.17420
+lease 1 (DR1) from the European Space Agency (ESA) mission Euclid, avail-          Euclid Collaboration: Hartley, W. G., Paltani, S., Dubath, F., et al. 2026, A&A,
+able at https://www.cosmos.esa.int/web/euclid/data-release-dr1.
+The Euclid Consortium acknowledges the European Space Agency and a num-               submitted, arXiv:2611.15987
+ber of agencies and institutes that have supported the development of Euclid,      Euclid Collaboration: Holloway, P., Verma, A., Lines, N. E. P., et al. 2026a,
+in particular the Agenzia Spaziale Italiana, the Austrian Forschungsförderungs-
+gesellschaft funded through BMIMI, the Belgian Science Policy, the Canadian           A&A, submitted, arXiv:2611.15886
+Euclid Consortium, the Deutsches Zentrum für Luft- und Raumfahrt, the DTU          Euclid Collaboration: Holloway, P., Verma, A., Walmsley, M., et al. 2026b,
+Space and the Niels Bohr Institute in Denmark, the French Centre National
+d'Etudes Spatiales, the Fundação para a Ciência e a Tecnologia, the Hungar-           A&A, 711, A30
+ian Academy of Sciences, the Ministerio de Ciencia, Innovación y Universi-         Euclid Collaboration: Jahnke, K., Gillard, W., Schirmer, M., et al. 2025, A&A,
+dades, the National Aeronautics and Space Administration, the National As-
+tronomical Observatory of Japan, the Netherlandse Onderzoekschool Voor As-            697, A3
+tronomie, the Norwegian Space Agency, the Research Council of Finland, the         Euclid Collaboration: Kümmel, M., Romelli, E., Gracia-Carpio, J., et al. 2026,
+Romanian Space Agency, the Swiss Space Office (SSO) at the State Secre-
+tariat for Education, Research, and Innovation (SERI), and the United Kingdom         A&A, submitted, arXiv:2611.17832
+                                                                                   Euclid Collaboration: Li, T., Collett, T. E., Walmsley, M., et al. 2026a, A&A,
+
+                                                                                      711, A29
+                                                                                   Euclid Collaboration: Li, T., Lines, N. E. P., Holloway, P., et al. 2026b, arXiv
+
+                                                                                      e-prints, arXiv:2611.20166
+                                                                                   Euclid Collaboration: Lines, N. E. P., Collett, T. E., Holloway, P., et al. 2026a,
+
+                                                                                      A&A, 711, A32
+                                                                                   Euclid Collaboration: Lines, N. E. P., Collett, T. E., Walmsley, M., et al. 2026b,
+
+                                                                                      A&A, 711, A28
+                                                                                   Euclid Collaboration: Mellier, Y., Abdurro'uf, Acevedo Barroso, J., et al. 2025,
+
+                                                                                      A&A, 697, A1
+                                                                                   Euclid Collaboration: Nersesian, A., Nightingale, J. W., Sluse, D., et al. 2026,
+
+                                                                                      A&A, submitted, arXiv:2611.15877
+                                                                                   Euclid Collaboration: Nightingale, J. W., Vincken, S. H., Ecker, L. R., et al. 2026,
+
+                                                                                      A&A, submitted, arXiv:2611.15888
+                                                                                   Euclid Collaboration: Rojas, K., Collett, T. E., Acevedo Barroso, J. A., et al.
+
+                                                                                      2026, A&A, 711, A27
+
+                                                                                    Article number, page 15
+                         A&A proofs: manuscript no. main_paper
+
+Euclid Collaboration: Sonnenfeld, A., Nersesian, A., Rojas, K., et al. 2026, arXiv   Sonnenfeld, A. 2026, The European Physical Journal Plus, 141, 1099
+   e-prints, arXiv:2611.00224                                                        Sonnenfeld, A., Chan, J. H. H., Shu, Y., et al. 2018, PASJ, 70, S29
+                                                                                     Sonnenfeld, A., Treu, T., Gavazzi, R., et al. 2013, ApJ, 777, 98
+Euclid Collaboration: Tucci, M., Paltani, S., Hartley, W. G., et al. 2026, A&A,      Stein, G., Blaum, J., Harrington, P., Medan, T., & Lukic´, Z. 2022, ApJ, 932, 107
+   711, A5                                                                           Storfer, C., Huang, X., Gu, A., et al. 2024, ApJS, 274, 16
+                                                                                     Storfer, C. J., Magnier, E. A., Huang, X., et al. 2026, ApJ, 999, 1
+Euclid Collaboration: Vincken, S. H., Lines, N. E. P., Nightingale, J. W., et al.    Talbot, M. S., Brownstein, J. R., Dawson, K. S., Kneib, J.-P., & Bautista, J. 2021,
+   2026a, A&A, submitted, arXiv:2611.17894
+                                                                                        MNRAS, 502, 4617
+Euclid Collaboration: Vincken, S. H., Rojas, K., Melchior, M., et al. 2026b,         TDCOSMO Collaboration. 2026, arXiv e-prints, arXiv:2610.14781
+   A&A, submitted, arXiv:2604.21977                                                  Teimoorinia, H., Toyonaga, R. D., Fabbro, S., & Bottrell, C. 2020, PASP, 132,
+
+Euclid Collaboration: Walmsley, M., Holloway, P., Lines, N. E. P., et al. 2026,         044501
+   A&A, 711, A26                                                                     Tortora, C., Busillo, V., Napolitano, N. R., et al. 2025, A&A, 702, A177
+                                                                                     Tortora, C., Posti, L., Koopmans, L. V. E., & Napolitano, N. R. 2019, MNRAS,
+Euclid Collaboration: Xu, X., Chen, R., Li, T., et al. 2026, A&A, 712, A207
+Euclid Data Release 1. 2026, https://doi.org/10.57780/esa-d079c51                       489, 5483
+Euclid Quick Release Q1. 2025, https://doi.org/10.57780/esa-2853f3b                  Treu, T., Dutton, A. A., Auger, M. W., et al. 2011, MNRAS, 417, 1601
+Garvin, E. O., Kruk, S., Cornen, C., et al. 2022, A&A, 667, A141                     Vernardos, G., Sluse, D., Pooley, D., et al. 2024, Space Sci. Rev., 220, 14
+Gavazzi, R., Marshall, P. J., Treu, T., & Sonnenfeld, A. 2014, ApJ, 785, 144         Wedig, B., Daylan, T., Birrer, S., et al. 2025, ApJ, 986, 42
+Gavazzi, R., Treu, T., Koopmans, L. V. E., et al. 2008, ApJ, 677, 1046               Weisenbach, L., Collett, T., de Murieta, A. S., et al. 2024, MNRAS, 531, 4349
+Gawade, P., More, A., More, S., et al. 2025, MNRAS, 540, 3384                        Wong, K. C., Chan, J. H. H., Chao, D. C.-Y., et al. 2022, PASJ, 74, 1209
+González, J., Holloway, P., Collett, T., et al. 2026, ApJ, 1002, 116                 Wong, K. C., Sonnenfeld, A., Chan, J. H. H., et al. 2018, ApJ, 867, 107
+Gwyn, S., McConnachie, A. W., Cuillandre, J.-C., et al. 2025, AJ, 170, 324           Yang, D., Hennawi, J. F., Guarneri, F., et al. 2026, A&A, 711, A104
+Hogg, N. B., Nightingale, J. W., He, Q., et al. 2025, MNRAS, 544, 782                Zhong, F., Li, R., & Napolitano, N. R. 2022, Research in Astronomy and Astro-
+Huang, X., Storfer, C., Gu, A., et al. 2021, ApJ, 909, 27
+Inchausti, J. C., Storfer, C. J., Huang, X., et al. 2026, ApJ, 1008, 102                physics, 22, 065014
+Jacobs, C., Collett, T., Glazebrook, K., et al. 2019a, MNRAS, 484, 5330
+Jacobs, C., Collett, T., Glazebrook, K., et al. 2019b, ApJS, 243, 17
+Jaelani, A. T., More, A., Oguri, M., et al. 2020a, MNRAS, 495, 1291
+Jaelani, A. T., More, A., Sonnenfeld, A., et al. 2020b, MNRAS, 494, 3156
+Jaelani, A. T., More, A., Wong, K. C., et al. 2024, MNRAS, 535, 1625
+Johnson, B. D., Leja, J., Conroy, C., & Speagle, J. S. 2021, ApJS, 254, 22
+Karp, J. S. M., Schlegel, D. J., Huang, X., et al. 2026, ApJ, 999, 198
+Keerthi Vasan, G. C., Sheng, S., Jones, T., Choi, C. P., & Sharpnack, J. 2023,
+
+   MNRAS, 524, 5368
+Lagattuta, D. J., Richard, J., Ebeling, H., et al. 2023, MNRAS, 522, 1091
+Lemon, C., Anguita, T., Auger-Williams, M. W., et al. 2023, MNRAS, 520, 3305
+Lemon, C., Auger, M. W., McMahon, R., et al. 2020, MNRAS, 494, 3491
+Li, R., Napolitano, N. R., Spiniello, C., et al. 2021, ApJ, 923, 16
+Li, R., Napolitano, N. R., Tortora, C., et al. 2020, ApJ, 899, 30
+Li, R., Napolitano, N. R., Xie, L., et al. 2024, ApJ, 973, 145
+Li, T., Collett, T. E., Krawczyk, C. M., et al. 2026, MNRAS, 548, 683
+Lin, H., Buckley-Geer, E., Agnello, A., et al. 2017, ApJ, 838, L15
+Liu, Y., Tu, L., Li, J., et al. 2025, ApJ, 978, 151
+Madore, B. F., Nelson, E., & Petrillo, K. 2009, ApJS, 181, 572
+Mahler, G., Nightingale, J. W., Hogg, N. B., et al. 2025, MNRAS, 544, L8
+Marshall, P. J., Verma, A., More, A., et al. 2016, MNRAS, 455, 1171
+Meena, A. K. & Bagla, J. S. 2020, MNRAS, 492, 3294
+Metcalf, R. B. & Petkova, M. 2014, MNRAS, 445, 1942
+More, A., Verma, A., Marshall, P. J., et al. 2016, MNRAS, 455, 1191
+Nagam, B. C., Acevedo Barroso, J. A., Wilde, J., et al. 2025, A&A, 702, A130
+Napolitano, N. R., Li, R., Spiniello, C., et al. 2020, ApJ, 904, L31
+Nightingale, J. W., Hayes, R. G., Kelly, A., et al. 2021, Journal of Open Source
+
+   Software, 6, 2825
+Nightingale, J. W., Mahler, G., McCleary, J., et al. 2025, MNRAS, 543, 203
+Nord, B., Buckley-Geer, E., Lin, H., et al. 2016, ApJ, 827, 51
+O'Donnell, J. H., Wilkinson, R. D., Diehl, H. T., et al. 2022, ApJS, 259, 27
+Oguri, M., Inada, N., Clocchiatti, A., et al. 2008, AJ, 135, 520
+O'Riordan, C. M., Despali, G., Vegetti, S., Lovell, M. R., & Moliné, Á. 2023,
+
+   MNRAS, 521, 2342
+O'Ryan, D. & Gómez, P. 2025, A&A, 704, A227
+Pawase, R. S., Courbin, F., Faure, C., Kokotanekova, R., & Meylan, G. 2014,
+
+   MNRAS, 439, 3392
+Petit, Q., Ducourant, C., Slezak, E., et al. 2025, A&A, 696, A51
+Petrillo, C. E., Tortora, C., Vernardos, G., et al. 2019, MNRAS, 484, 3879
+Planck Collaboration: Ade, P. A. R., Aghanim, N., Arnaud, M., et al. 2016, A&A,
+
+   594, A13
+Posti, L., Fraternali, F., & Marasco, A. 2019, A&A, 626, A56
+Refsdal, S. 1964, MNRAS, 128, 307
+Repp, A. & Ebeling, H. 2018, MNRAS, 479, 844
+Rojas, K., Collett, T. E., Ballard, D., et al. 2023, MNRAS, 523, 4413
+Rojas, K., Savary, E., Clément, B., et al. 2022, A&A, 668, A73
+Sainz de Murieta, A., Collett, T. E., Magee, M. R., et al. 2024, MNRAS, 535,
+
+   2523
+Salpeter, E. E. 1955, ApJ, 121, 161
+Schechter, P. L., Morgan, N. D., Chehade, B., et al. 2017, AJ, 153, 219
+Schneider, P. 2014, A&A, 568, L2
+Schuldt, S., Cañameras, R., Shu, Y., et al. 2025, A&A, 699, A350
+Sérsic, J. L. 1963, Boletin de la Asociacion Argentina de Astronomia La Plata
+
+   Argentina, 6, 41
+Shajib, A. J., Birrer, S., Treu, T., et al. 2019, MNRAS, 483, 5649
+Shajib, A. J., Vernardos, G., Collett, T. E., et al. 2024, Space Sci. Rev., 220, 87
+Sheu, W., Treu, T., Agnello, A., et al. 2026, arXiv e-prints, arXiv:2608.07470
+Shu, Y., Cañameras, R., Schuldt, S., et al. 2022, A&A, 662, A4
+
+Article number, page 16
+                                    Euclid Collaboration: Lines et al.: ECLIPSE A ­ DR1 strong lens catalogue overview
+
+Authors and affiliations
+
+Euclid Collaboration: N. E. P. Lines 1, P. Holloway 1, T. Li 1, T. E. Collett 1, S. Schuldt 2, 3, 4, S. H. Vincken 5,
+  J. W. Nightingale 6, A. Nersesian 7, 8, M. Fogliardi 9, 10, A. Verma 11, C. J. Storfer 12, A. Manjón-García 13,
+    J. Wilde 14, W. J. R. Enzi 1, 15, J. A. Acevedo Barroso 16, A. Sonnenfeld 17, 18, 19, K. Rojas 20, E. Baeten21,
+   P. Bergamini 10, C. Cornen 21, F. Courbin 14, 22, 23, H. Degaudenzi 24, G. Despali 25, 10, 26, R. Gavazzi 27, 28,
+
+C. Macmillan21, R. B. Metcalf 25, 10, D. J. Bowden 11, R. Cañameras 27, J. H.-H. Chan 29, 30, L. R. Ecker 31, 32, 33,
+          M. Grespan 11, 34, Q. He 35, D. P. Johnson 36, C. Krawczyk 1, N. Massari 27, A. Melo 37, 38, 39,
+
+        L. A. Moustakas 16, C. Olave40, A. Paulino-Afonso 41, 42, C. Saulder 32, 31, D. Sluse 7, G. Smadja43,
+  H. Srivastava 44, D. Stern 16, T. T. Thai 45, C. Tortora 46, N. Wielders 6, I. T. Andika 31, A. Angress 47, 30,
+
+     D. J. Ballard 48, M. Bradac 49, D. Delley 32, P. Fleury 36, A. Galan 24, G. Granata 1, T. Harvey 50, 51,
+         N. B. Hogg 52, 53, K. Jahnke 51, K. Kuijken 54, T. Li 55, P. J. Marshall 56, 57, M. Meneghetti 10, 26,
+           A. More 58, 59, B. C. Nagam 60, D. O'Ryan 61, J. Pearson 62, H. Qu 63, D. Ryczanowski 1, 64,
+
+ T. Saifollahi 65, 66, S. Serjeant 62, C. Spiniello 39, 11, L. Trobbiani 40, 15, X. Xu 55, 67, M. Zumalacarregui 68, 69,
+   A. L. Faisst 63, B. Altieri 61, S. Andreon 70, N. Auricchio 10, C. Baccigalupi 71, 72, 73, 74, M. Baldi 40, 10, 26,
+        A. Balestra 75, S. Bardelli 10, P. Battaglia 10, R. Bender 32, 31, A. Biviano 72, 71, M. Bolzonella 10,
+        E. Branchini 76, 77, 70, M. Brescia 78, 46, S. Camera 79, 80, 81, G. Cañas-Herrera 54, V. Capobianco 81,
+     C. Carbone 4, V. F. Cardone82, 83, J. Carretero 84, 85, M. Castellano 82, G. Castignani 10, S. Cavuoti 46, 86,
+   K. C. Chambers 12, A. Cimatti87, C. Colodro-Conde88, G. Congedo 89, C. J. Conselice 50, L. Conversi 90, 61,
+    Y. Copin 43, A. Costille27, H. M. Courtois 91, M. Cropper 92, G. De Lucia 72, C. Dolding 92, H. Dole 93,
+
+ F. Dubath 24, X. Dupac61, S. Dusini 94, S. Escoffier 95, M. Farina 96, R. Farinelli10, F. Faustini 82, S. Ferriol43,
+ S. Fotopoulou 97, M. Frailis 72, E. Franceschi 10, M. Fumana 4, L. Gabarra 11, S. Galeotta 72, K. George 98,
+ B. Gillis 89, C. Giocoli 10, 26, J. Gracia-Carpio 32, A. Grazian 75, F. Grupp32, 31, S. Gwyn 99, W. G. Hartley 24,
+
+        S. V. H. Haugan 100, S. Hemmati 63, H. Hoekstra 54, W. Holmes 16, I. M. Hook 101, F. Hormuth102,
+       A. Hornstrup 103, 104, M. Jhabvala105, B. Joachimi 106, S. Kermiche 95, A. Kiessling 16, B. Kubik 43,
+     M. Kümmel 31, M. Kunz 107, H. Kurki-Suonio 3, 108, A. M. C. Le Brun 109, S. Ligori 81, P. B. Lilje 100,
+     V. Lindholm 3, 108, I. Lloro 110, M. Magliocchetti 96, G. Mainetti 111, D. Maino112, 4, 113, O. Mansutti 72,
+    O. Marggraf 114, M. Martinelli 82, 83, N. Martinet 27, F. Marulli 25, 10, 26, R. J. Massey 115, N. Mauri 87, 26,
+         E. Medinaceli 10, M. Melchior5, E. Merlin 75, G. Meylan 116, P. Monaco 117, 72, 73, 71, A. Mora 118,
+         M. Moresco 25, 10, C. Moretti 72, 71, 73, L. Moscardini 25, 10, 26, R. Nakajima 114, C. Neissner 119, 85,
+      R. C. Nichol 120, S.-M. Niemi 121, C. Padilla 119, S. Paltani 24, F. Pasian 72, W. J. Percival 122, 123, 124,
+     V. Pettorino 121, A. Pezzotta 70, G. Polenta 125, M. Poncet66, L. A. Popa126, L. Pozzetti 10, F. Raison 32,
+ R. Rebolo 88, 127, 128, A. Renzi 129, 94, 10, J. Rhodes 16, G. Riccio46, I. Risso 76, 77, 70, F. Rizzo 72, E. Romelli 72,
+      M. Roncarelli 10, B. Rusholme 63, R. Saglia 31, 32, Z. Sakr 69, 130, 131, D. Sapone 132, B. Sartoris 32, 72,
+
+          M. Schirmer 51, P. Schneider 114, T. Schrabback 133, A. Secroun 95, E. Sihvola 134, P. Simon114,
+       C. Sirignano 129, 94, G. Sirri 26, L. Stanco 94, J.-L. Starck 135, P. Tallada-Crespí 84, 85, A. N. Taylor89,
+ H. I. Teplitz 136, I. Tereno 137, 138, N. Tessore 92, S. Toft 139, 140, R. Toledo-Moreo 141, 142, F. Torradeflot 85, 84,
+      A. Tsyganov143, I. Tutusaus 144, 145, 130, J. Valiviita 3, 108, T. Vassallo 72, 98, Y. Wang 63, J. Weller 31, 32,
+A. Zacchei 72, 71, G. Zamorani 10, F. M. Zerbi 70, E. Zucca 10, M. Ballardini 9, 146, 10, S. Borgani 117, 71, 72, 73, 147,
+
+           E. Bozzo 24, C. Burigana 15, 148, R. Cabanac 130, A. Cappi149, 10, F. Caro 82, T. Castro 150, 72, 71,
+          J. A. Escartin Vigo32, J. García-Bellido 69, T. Gasparetto 82, V. Gautard151, C. M. Gutierrez 88, 128,
+       J. Macias-Perez 152, R. Maoli 153, 82, M. Pöntinen 3, E. Sarpa 72, V. Scottez 154, 155, M. Sereno 10, 26,
+        M. Tenti 26, M. Tucci24, M. Wiesmann 100, Y. Akrami 69, 156, G. Angora 46, 9, S. Anselmi 94, 129, 157,
+
+             M. Archidiacono 112, 113, G. Aricò 26, F. Atrio-Barandela 158, M. Baes 8, L. Bazzanini 9, 10,
+       D. Bertacca 129, 75, 94, M. Bethermin 65, F. Beutler 89, L. Blot 159, 109, M. L. Brown 50, S. Bruton 160,
+A. Calabro 82, B. Camacho Quevedo 71, 74, 72, C. S. Carvalho138, F. Cogato 25, 10, S. Conseil 43, A. R. Cooray 55,
+
+              P. Corcho-Caballero 35, B. Csizi 133, O. Cucciati 10, H. Dannerbauer 88, 128, T. de Boer 12,
+F. De Paolis 161, 162, 163, G. Desprez 35, A. Díaz-Sánchez 13, S. Di Domizio 76, 77, J. M. Diego 164, P.-A. Duc 65,
+
+     V. Duret 95, M. Y. Elkhashab 72, 73, 117, 71, A. Enia 151, 10, Y. Fang 31, A. Farina 70, 77, A. Finoguenov 3,
+   A. Franco 161, 162, 163, Y. Fu 54, 35, K. Ganga 165, E. Gaztanaga 144, 145, 1, Z. Ghaffari 72, 71, F. Giacomini 26,
+
+                    F. Gianotti 10, G. Gozaliasl 166, 3, A. Gruppuso 10, 26, M. Guidi 40, 10, A. Hall 89,
+                 C. Hernández-Monteagudo 128, 88, T. Heuberger 20, H. Hildebrandt 167, J. Hjorth 168,
+    M. Jauzac 169, 115, 170, 171, 130, J. J. E. Kajava 172, 2, 173, Y. Kang 133, V. Kansal 174, 175, D. Karagiannis 9, 176,
+    J. Kim 11, C. C. Kirkpatrick134, A. Kovács 177, 178, I. Kovacic´ 8, K. Koyama 1, S. Kruk 61, M. C. Lam 89,
+
+                                                                                                                                                  Article number, page 17
+                                                               A&A proofs: manuscript no. main_paper
+
+     M. Lattanzi 146, L. Legrand 179, 93, G. Leroy 169, 115, G. F. Lesci 25, 10, J. Lesgourgues 180, L. Linke 133,
+   S. J. Liu 96, G. Maggio 72, E. A. Magnier 12, F. Mannucci 181, F. R. Marleau 133, C. J. A. P. Martins 41, 42,
+
+        M. Migliaccio182, 183, M. Miluzio61, 184, G. Morgante10, S. Nadathur 1, K. Naidoo 1, 51, P. Natoli 9, 146,
+A. Navarro-Alsina 114, S. Nesseris 69, L. Nicastro 10, M. Oguri 185, 186, F. Oppizzi 77, 94, 129, F. Pace 79, 80, 81, 187,
+
+   D. Paoletti 10, 148, F. Passalacqua 94, K. Paterson 51, L. Patrizii26, C. Pattison 1, A. Pisani 95, D. Potter 188,
+        G. W. Pratt135, S. Quai 25, 10, M. Radovich 75, G. Rodighiero 129, 75, W. Roster 32, S. Sacquegna 189,
+       M. Sahlén 190, D. B. Sanders 12, J. Schaye 54, A. Schneider 188, D. Sciotti 82, 83, E. Sellentin 191, 54,
+
+     F. Shankar 192, L. C. Smith 52, M. Talia 25, 10, K. Tanidis 193, C. Tao 95, G. Testera 77, R. Teyssier 194,
+S. Tosi 76, 70, 77, A. Troja 72, C. Uhlemann 195, 6, C. Valieri26, A. Venhola 196, D. Vergani 10, G. Vernardos 30, 29,
+
+     P. Vielzeuf 95, E. Vilenius 92, S. Vinciguerra 27, M. von Wietersheim-Kramsta 115, 169, N. A. Walton 52,
+                                        L. Wang 197, 35, A. H. Wright 167, and D. Scott 44
+
+  1 Institute of Cosmology and Gravitation, University of Portsmouth, Portsmouth PO1 3FX, UK
+  2 Finnish Centre for Astronomy with ESO (FINCA), Quantum, Vesilinnantie 5, University of Turku, 20014 Turku, Finland
+  3 Department of Physics, P.O. Box 64, University of Helsinki, 00014 Helsinki, Finland
+  4 INAF-IASF Milano, Via Alfonso Corti 12, 20133 Milano, Italy
+  5 University of Applied Sciences and Arts of Northwestern Switzerland, School of Engineering, 5210 Windisch, Switzerland
+  6 School of Mathematics, Statistics and Physics, Newcastle University, Herschel Building, Newcastle-upon-Tyne, NE1 7RU, UK
+  7 STAR Institute, University of Liège, Quartier Agora, Allée du six Août 19c, 4000 Liège, Belgium
+  8 Universiteit Gent, Department of Physics and Astronomy, Proeftuinstraat 86 N3, 9000 Ghent, Belgium
+  9 Dipartimento di Fisica e Scienze della Terra, Università degli Studi di Ferrara, Via Giuseppe Saragat 1, 44122 Ferrara, Italy
+ 10 INAF-Osservatorio di Astrofisica e Scienza dello Spazio di Bologna, Via Piero Gobetti 93/3, 40129 Bologna, Italy
+ 11 Department of Physics, University of Oxford, Keble Road, Oxford OX1 3RH, UK
+ 12 Institute for Astronomy, University of Hawaii, 2680 Woodlawn Drive, Honolulu, HI 96822, USA
+ 13 Departamento Física Aplicada, Universidad Politécnica de Cartagena, Campus Muralla del Mar, 30202 Cartagena, Murcia, Spain
+ 14 Institut de Ciències del Cosmos (ICCUB), Universitat de Barcelona (IEEC-UB), Martí i Franquès 1, 08028 Barcelona, Spain
+ 15 INAF, Istituto di Radioastronomia, Via Piero Gobetti 101, 40129 Bologna, Italy
+ 16 Jet Propulsion Laboratory, California Institute of Technology, 4800 Oak Grove Drive, Pasadena, CA, 91109, USA
+ 17 Department of Astronomy, School of Physics and Astronomy, Shanghai Jiao Tong University, Shanghai 200240, China
+ 18 State Key Laboratory of Dark Matter Physics, School of Physics and Astronomy, Shanghai Jiao Tong University, Shanghai 200240, China
+ 19 Shanghai Key Laboratory for Particle Physics and Cosmology, Shanghai 200240, China
+ 20 University of Applied Sciences and Arts of Northwestern Switzerland, School of Computer Science, 5210 Windisch, Switzerland
+ 21 Citizen Scientist, Zooniverse c/o University of Oxford, Keble Road, Oxford OX1 3RH, UK
+ 22 Institució Catalana de Recerca i Estudis Avançats (ICREA), Passeig de Lluís Companys 23, 08010 Barcelona, Spain
+ 23 Institut de Ciencies de l'Espai (IEEC-CSIC), Campus UAB, Carrer de Can Magrans, s/n Cerdanyola del Vallés, 08193 Barcelona, Spain
+ 24 Department of Astronomy, University of Geneva, ch. d'Ecogia 16, 1290 Versoix, Switzerland
+ 25 Dipartimento di Fisica e Astronomia "Augusto Righi" - Alma Mater Studiorum Università di Bologna, via Piero Gobetti 93/2, 40129 Bologna,
+
+     Italy
+ 26 INFN-Sezione di Bologna, Viale Berti Pichat 6/2, 40127 Bologna, Italy
+ 27 Aix-Marseille Université, CNRS, CNES, LAM, Marseille, France
+ 28 Institut d'Astrophysique de Paris, UMR 7095, CNRS, and Sorbonne Université, 98 bis boulevard Arago, 75014 Paris, France
+ 29 American Museum of Natural History, Department of Astrophysics, New York, NY 10024, USA
+ 30 Department of Physics and Astronomy, Lehman College of the CUNY, Bronx, NY 10468, USA
+ 31 Universitäts-Sternwarte München, Fakultät für Physik, Ludwig-Maximilians-Universität München, Scheinerstr. 1, 81679 München, Germany
+ 32 Max Planck Institute for Extraterrestrial Physics, Giessenbachstr. 1, 85748 Garching, Germany
+ 33 Max-Planck-Institut für Astrophysik, Karl-Schwarzschild-Str. 1, 85748 Garching, Germany
+ 34 National Centre for Nuclear Research, ul. Pasteura 7, 02-093, Warsaw, Poland
+ 35 Kapteyn Astronomical Institute, University of Groningen, PO Box 800, 9700 AV Groningen, The Netherlands
+ 36 Laboratoire univers et particules de Montpellier, Université de Montpellier, CNRS, 34090 Montpellier, France
+ 37 Departamento de Física, Universidad de Santiago de Chile, Av. Victor Jara 3493, Santiago, Chile
+ 38 Center for Interdisciplinary Research in Astrophysics Space Science (CIRAS), Universidad de Santiago, Chile
+ 39 European Southern Observatory, Karl-Schwarzschild-Str. 2, 85748 Garching, Germany
+ 40 Dipartimento di Fisica e Astronomia, Università di Bologna, Via Gobetti 93/2, 40129 Bologna, Italy
+ 41 Centro de Astrofísica da Universidade do Porto, Rua das Estrelas, 4150-762 Porto, Portugal
+ 42 Instituto de Astrofísica e Ciências do Espaço, Universidade do Porto, CAUP, Rua das Estrelas, PT4150-762 Porto, Portugal
+ 43 Université Lyon 1, CNRS/IN2P3, IP2I Lyon, Villeurbanne, France
+ 44 Department of Physics and Astronomy, University of British Columbia, Vancouver, BC V6T 1Z1, Canada
+ 45 National Astronomical Observatory of Japan, 2-21-1 Osawa, Mitaka, Tokyo 181-8588, Japan
+ 46 INAF-Osservatorio Astronomico di Capodimonte, Via Moiariello 16, 80131 Napoli, Italy
+ 47 CUNY Graduate Center, City University of New York, 365 5th Ave., New York, NY 10016, USA
+ 48 Sydney Institute for Astronomy, School of Physics, University of Sydney, NSW 2006, Australia
+ 49 University of Ljubljana, Faculty of mathematics and physics, Jadranska ulica 19, 1000 Ljubljana, Slovenia
+ 50 Jodrell Bank Centre for Astrophysics, Department of Physics and Astronomy, University of Manchester, Oxford Road, Manchester M13 9PL,
+
+     UK
+ 51 Max-Planck-Institut für Astronomie, Königstuhl 17, 69117 Heidelberg, Germany
+ 52 Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge CB3 0HA, UK
+
+Article number, page 18
+                                   Euclid Collaboration: Lines et al.: ECLIPSE A ­ DR1 strong lens catalogue overview
+
+ 53 Kavli Institute for Cosmology Cambridge, Madingley Road, Cambridge, CB3 0HA, UK
+ 54 Leiden Observatory, Leiden University, Einsteinweg 55, 2333 CC Leiden, The Netherlands
+ 55 Department of Physics & Astronomy, University of California Irvine, Irvine CA 92697, USA
+ 56 Kavli Institute for Particle Astrophysics & Cosmology (KIPAC), Stanford University, Stanford, CA 94305, USA
+ 57 SLAC National Accelerator Laboratory, 2575 Sand Hill Road, Menlo Park, CA 94025, USA
+ 58 The Inter-University Centre for Astronomy and Astrophysics, Post Bag 4, Ganeshkhind, Pune 411007, India
+ 59 Kavli Institute for the Physics and Mathematics of the Universe (WPI), University of Tokyo, Kashiwa, Chiba 277-8583, Japan
+ 60 Minnesota Institute for Astrophysics, University of Minnesota, 116 Church St SE, Minneapolis, MN 55455, USA
+ 61 ESAC/ESA, Camino Bajo del Castillo, s/n., Urb. Villafranca del Castillo, 28692 Villanueva de la Cañada, Madrid, Spain
+ 62 School of Physical Sciences, The Open University, Milton Keynes, MK7 6AA, UK
+ 63 Caltech/IPAC, 1200 E. California Blvd., Pasadena, CA 91125, USA
+ 64 School of Physics and Astronomy, University of Birmingham, Birmingham, B15 2TT, UK
+ 65 Université de Strasbourg, CNRS, Observatoire astronomique de Strasbourg, UMR 7550, 67000 Strasbourg, France
+ 66 Centre National d'Etudes Spatiales ­ Centre spatial de Toulouse, 18 avenue Edouard Belin, 31401 Toulouse Cedex 9, France
+ 67 University of Southern California, 3551 Trousdale Parkway, Los Angeles, CA 90089, USA
+ 68 Max Planck Institute for Gravitational Physics (Albert Einstein Institute), Am Muhlenberg 1, D-14476 Potsdam-Golm, Germany
+ 69 Instituto de Física Teórica UAM-CSIC, Campus de Cantoblanco, 28049 Madrid, Spain
+ 70 INAF-Osservatorio Astronomico di Brera, Via Brera 28, 20122 Milano, Italy
+ 71 IFPU, Institute for Fundamental Physics of the Universe, via Beirut 2, 34151 Trieste, Italy
+ 72 INAF-Osservatorio Astronomico di Trieste, Via G. B. Tiepolo 11, 34143 Trieste, Italy
+ 73 INFN, Sezione di Trieste, Via Valerio 2, 34127 Trieste TS, Italy
+ 74 SISSA, International School for Advanced Studies, Via Bonomea 265, 34136 Trieste TS, Italy
+ 75 INAF-Osservatorio Astronomico di Padova, Via dell'Osservatorio 5, 35122 Padova, Italy
+ 76 Dipartimento di Fisica, Università di Genova, Via Dodecaneso 33, 16146, Genova, Italy
+ 77 INFN-Sezione di Genova, Via Dodecaneso 33, 16146, Genova, Italy
+ 78 Department of Physics "E. Pancini", University Federico II, Via Cinthia 6, 80126, Napoli, Italy
+ 79 Dipartimento di Fisica, Università degli Studi di Torino, Via P. Giuria 1, 10125 Torino, Italy
+ 80 INFN-Sezione di Torino, Via P. Giuria 1, 10125 Torino, Italy
+ 81 INAF-Osservatorio Astrofisico di Torino, Via Osservatorio 20, 10025 Pino Torinese (TO), Italy
+ 82 INAF-Osservatorio Astronomico di Roma, Via Frascati 33, 00078 Monteporzio Catone, Italy
+ 83 INFN-Sezione di Roma, Piazzale Aldo Moro, 2 - c/o Dipartimento di Fisica, Edificio G. Marconi, 00185 Roma, Italy
+ 84 Centro de Investigaciones Energéticas, Medioambientales y Tecnológicas (CIEMAT), Avenida Complutense 40, 28040 Madrid, Spain
+ 85 Port d'Informació Científica, Campus UAB, C. Albareda s/n, 08193 Bellaterra (Barcelona), Spain
+ 86 INFN ­ Sezione di Napoli, Via Cinthia 6, 80126, Napoli, Italy
+ 87 Dipartimento di Fisica e Astronomia "Augusto Righi" - Alma Mater Studiorum Università di Bologna, Viale Berti Pichat 6/2, 40127 Bologna,
+
+    Italy
+ 88 Instituto de Astrofísica de Canarias, E-38205 La Laguna, Tenerife, Spain
+ 89 Institute for Astronomy, University of Edinburgh, Royal Observatory, Blackford Hill, Edinburgh EH9 3HJ, UK
+ 90 European Space Agency/ESRIN, Largo Galileo Galilei 1, 00044 Frascati, Roma, Italy
+ 91 Université Lyon 1, CNRS/IN2P3, IUF, IP2I Lyon, Villeurbanne, France
+ 92 Mullard Space Science Laboratory, University College London, Holmbury St Mary, Dorking, Surrey RH5 6NT, UK
+ 93 Université Paris-Saclay, CNRS, Institut d'astrophysique spatiale, 91405, Orsay, France
+ 94 INFN-Padova, Via Marzolo 8, 35131 Padova, Italy
+ 95 Aix-Marseille Université, CNRS/IN2P3, CPPM, Marseille, France
+ 96 INAF-Istituto di Astrofisica e Planetologia Spaziali, via del Fosso del Cavaliere, 100, 00100 Roma, Italy
+ 97 School of Physics, HH Wills Physics Laboratory, University of Bristol, Tyndall Avenue, Bristol, BS8 1TL, UK
+ 98 University Observatory, LMU Faculty of Physics, Scheinerstr. 1, 81679 Munich, Germany
+ 99 National Research Council, Herzberg Astronomy and Astrophysics Research Centre, 5071 W. Saanich Rd. Victoria, BC, V9E 2E7, Canada
+100 Institute of Theoretical Astrophysics, University of Oslo, P.O. Box 1029 Blindern, 0315 Oslo, Norway
+101 Department of Physics, Lancaster University, Lancaster, LA1 4YB, UK
+102 Felix Hormuth Engineering, Goethestr. 17, 69181 Leimen, Germany
+103 Technical University of Denmark, Elektrovej 327, 2800 Kgs. Lyngby, Denmark
+104 Cosmic Dawn Center (DAWN), Denmark
+105 NASA Goddard Space Flight Center, Greenbelt, MD 20771, USA
+106 Department of Physics and Astronomy, University College London, Gower Street, London WC1E 6BT, UK
+107 Université de Genève, Département de Physique Théorique and Centre for Astroparticle Physics, 24 quai Ernest-Ansermet, CH-1211 Genève
+
+    4, Switzerland
+108 Helsinki Institute of Physics, Gustaf Hällströmin katu 2, University of Helsinki, 00014 Helsinki, Finland
+109 Laboratoire d'etude de l'Univers et des phenomenes eXtremes, Observatoire de Paris, Université PSL, Sorbonne Université, CNRS, 92190
+
+    Meudon, France
+110 SKAO, Jodrell Bank, Lower Withington, Macclesfield SK11 9FT, UK
+111 Centre de Calcul de l'IN2P3/CNRS, 21 avenue Pierre de Coubertin 69627 Villeurbanne Cedex, France
+112 Dipartimento di Fisica "Aldo Pontremoli", Università degli Studi di Milano, Via Celoria 16, 20133 Milano, Italy
+113 INFN-Sezione di Milano, Via Celoria 16, 20133 Milano, Italy
+114 Universität Bonn, Argelander-Institut für Astronomie, Auf dem Hügel 71, 53121 Bonn, Germany
+115 Department of Physics, Institute for Computational Cosmology, Durham University, South Road, Durham, DH1 3LE, UK
+116 Institute of Physics, Laboratory of Astrophysics, Ecole Polytechnique Fédérale de Lausanne (EPFL), Observatoire de Sauverny, 1290 Versoix,
+
+    Switzerland
+117 Dipartimento di Fisica - Sezione di Astronomia, Università di Trieste, Via Tiepolo 11, 34131 Trieste, Italy
+118 Telespazio UK S.L. for European Space Agency (ESA), Camino bajo del Castillo, s/n, Urbanizacion Villafranca del Castillo, Villanueva de la
+
+                                                                                                                                                  Article number, page 19
+                                                               A&A proofs: manuscript no. main_paper
+
+     Cañada, 28692 Madrid, Spain
+119 Institut de Física d'Altes Energies (IFAE), The Barcelona Institute of Science and Technology, Campus UAB, 08193 Bellaterra (Barcelona),
+
+     Spain
+120 School of Mathematics and Physics, University of Surrey, Guildford, Surrey, GU2 7XH, UK
+121 European Space Agency/ESTEC, Keplerlaan 1, 2201 AZ Noordwijk, The Netherlands
+122 Waterloo Centre for Astrophysics, University of Waterloo, Waterloo, Ontario N2L 3G1, Canada
+123 Department of Physics and Astronomy, University of Waterloo, Waterloo, Ontario N2L 3G1, Canada
+124 Perimeter Institute for Theoretical Physics, Waterloo, Ontario N2L 2Y5, Canada
+125 Space Science Data Center, Italian Space Agency, via del Politecnico snc, 00133 Roma, Italy
+126 Institute of Space Science, Str. Atomistilor, nr. 409 Magurele, Ilfov, 077125, Romania
+127 Consejo Superior de Investigaciones Cientificas, Calle Serrano 117, 28006 Madrid, Spain
+128 Universidad de La Laguna, Dpto. Astrofísica, E-38206 La Laguna, Tenerife, Spain
+129 Dipartimento di Fisica e Astronomia "G. Galilei", Università di Padova, Via Marzolo 8, 35131 Padova, Italy
+130 Institut de Recherche en Astrophysique et Planétologie (IRAP), Université de Toulouse, CNRS, UPS, CNES, 14 Av. Edouard Belin, 31400
+
+     Toulouse, France
+131 Université St Joseph; Faculty of Sciences, Beirut, Lebanon
+132 Departamento de Física, FCFM, Universidad de Chile, Blanco Encalada 2008, Santiago, Chile
+133 Universität Innsbruck, Institut für Astro- und Teilchenphysik, Technikerstr. 25/8, 6020 Innsbruck, Austria
+134 Department of Physics and Helsinki Institute of Physics, Gustaf Hällströmin katu 2, University of Helsinki, 00014 Helsinki, Finland
+135 Université Paris-Saclay, Université Paris Cité, CEA, CNRS, AIM, 91191, Gif-sur-Yvette, France
+136 Infrared Processing and Analysis Center, California Institute of Technology, Pasadena, CA 91125, USA
+137 Departamento de Física, Faculdade de Ciências, Universidade de Lisboa, Edifício C8, Campo Grande, PT1749-016 Lisboa, Portugal
+138 Instituto de Astrofísica e Ciências do Espaço, Faculdade de Ciências, Universidade de Lisboa, Tapada da Ajuda, 1349-018 Lisboa, Portugal
+139 Cosmic Dawn Center (DAWN)
+140 Niels Bohr Institute, University of Copenhagen, Jagtvej 128, 2200 Copenhagen, Denmark
+141 Universidad Politécnica de Cartagena, Departamento de Electrónica y Tecnología de Computadoras, Plaza del Hospital 1, 30202 Cartagena,
+
+     Spain
+142 European University of Technology EUt+, European Union
+143 Centre for Information Technology, University of Groningen, P.O. Box 11044, 9700 CA Groningen, The Netherlands
+144 Institute of Space Sciences (ICE, CSIC), Campus UAB, Carrer de Can Magrans, s/n, 08193 Barcelona, Spain
+145 Institut d'Estudis Espacials de Catalunya (IEEC), Edifici RDIT, Campus UPC, 08860 Castelldefels, Barcelona, Spain
+146 Istituto Nazionale di Fisica Nucleare, Sezione di Ferrara, Via Giuseppe Saragat 1, 44122 Ferrara, Italy
+147 ICSC - Centro Nazionale di Ricerca in High Performance Computing, Big Data e Quantum Computing, Via Magnanelli 2, Bologna, Italy
+148 INFN-Bologna, Via Irnerio 46, 40126 Bologna, Italy
+149 Université Côte d'Azur, Observatoire de la Côte d'Azur, CNRS, Laboratoire Lagrange, Bd de l'Observatoire, CS 34229, 06304 Nice cedex 4,
+
+     France
+150 Department of Mathematical Physics, Institute of Physics, University of São Paulo, R. do Matão 1371, 05508-090, São Paulo, SP, Brazil
+151 CEA Saclay, DFR/IRFU, Service d'Astrophysique, Bat. 709, 91191 Gif-sur-Yvette, France
+152 Univ. Grenoble Alpes, CNRS, Grenoble INP, LPSC-IN2P3, 53, Avenue des Martyrs, 38000 Grenoble, France
+153 Dipartimento di Fisica, Sapienza Università di Roma, Piazzale Aldo Moro 2, 00185 Roma, Italy
+154 Institut d'Astrophysique de Paris, 98bis Boulevard Arago, 75014, Paris, France
+155 ICL, Junia, Université Catholique de Lille, LITL, 59000 Lille, France
+156 CERCA/ISO, Department of Physics, Case Western Reserve University, 10900 Euclid Avenue, Cleveland, OH 44106, USA
+157 Laboratoire Univers et Théorie, Observatoire de Paris, Université PSL, Université Paris Cité, CNRS, 92190 Meudon, France
+158 Departamento de Física Fundamental. Universidad de Salamanca. Plaza de la Merced s/n. 37008 Salamanca, Spain
+159 Center for Data-Driven Discovery, Kavli IPMU (WPI), UTIAS, The University of Tokyo, Kashiwa, Chiba 277-8583, Japan
+160 California Institute of Technology, 1200 E California Blvd, Pasadena, CA 91125, USA
+161 Department of Mathematics and Physics E. De Giorgi, University of Salento, Via per Arnesano, CP-I93, 73100, Lecce, Italy
+162 INFN, Sezione di Lecce, Via per Arnesano, CP-193, 73100, Lecce, Italy
+163 INAF-Sezione di Lecce, c/o Dipartimento Matematica e Fisica, Via per Arnesano, 73100, Lecce, Italy
+164 Instituto de Física de Cantabria, Edificio Juan Jordá, Avenida de los Castros, 39005 Santander, Spain
+165 Université Paris Cité, CNRS, Astroparticule et Cosmologie, 75013 Paris, France
+166 Department of Computer Science, Aalto University, PO Box 15400, Espoo, FI-00 076, Finland
+167 Ruhr University Bochum, Faculty of Physics and Astronomy, Astronomical Institute (AIRUB), German Centre for Cosmological Lensing
+
+     (GCCL), 44780 Bochum, Germany
+168 DARK, Niels Bohr Institute, University of Copenhagen, Jagtvej 155, 2200 Copenhagen, Denmark
+169 Department of Physics, Centre for Extragalactic Astronomy, Durham University, South Road, Durham, DH1 3LE, UK
+170 Astrophysics Research Centre, University of KwaZulu-Natal, Westville Campus, Durban 4041, South Africa
+171 School of Mathematics, Statistics & Computer Science, University of KwaZulu-Natal, Westville Campus, Durban 4041, South Africa
+172 Department of Physics and Astronomy, Vesilinnantie 5, University of Turku, 20014 Turku, Finland
+173 Serco for European Space Agency (ESA), Camino bajo del Castillo, s/n, Urbanizacion Villafranca del Castillo, Villanueva de la Cañada,
+
+     28692 Madrid, Spain
+174 ARC Centre of Excellence for Dark Matter Particle Physics, Melbourne, Australia
+175 Centre for Astrophysics & Supercomputing, Swinburne University of Technology, Hawthorn, Victoria 3122, Australia
+176 Department of Physics and Astronomy, University of the Western Cape, Bellville, Cape Town, 7535, South Africa
+177 MTA-CSFK Lendület Large-Scale Structure Research Group, Konkoly-Thege Miklós út 15-17, H-1121 Budapest, Hungary
+178 Konkoly Observatory, HUN-REN CSFK, MTA Centre of Excellence, Budapest, Konkoly Thege Miklós út 15-17. H-1121, Hungary
+179 Brazilian Center for Research in Physics (CBPF), Dr. Xavier Sigaud st. 150, zip 22290-180, Rio de Janeiro, RJ, Brazil
+180 Institute for Theoretical Particle Physics and Cosmology (TTK), RWTH Aachen University, 52056 Aachen, Germany
+181 INAF-Osservatorio Astrofisico di Arcetri, Largo E. Fermi 5, 50125, Firenze, Italy
+
+Article number, page 20
+                                   Euclid Collaboration: Lines et al.: ECLIPSE A ­ DR1 strong lens catalogue overview
+
+182 Dipartimento di Fisica, Università di Roma Tor Vergata, Via della Ricerca Scientifica 1, Roma, Italy
+183 INFN, Sezione di Roma 2, Via della Ricerca Scientifica 1, Roma, Italy
+184 HE Space for European Space Agency (ESA), Camino bajo del Castillo, s/n, Urbanizacion Villafranca del Castillo, Villanueva de la Cañada,
+
+    28692 Madrid, Spain
+185 Center for Frontier Science, Chiba University, 1-33 Yayoi-cho, Inage-ku, Chiba 263-8522, Japan
+186 Department of Physics, Graduate School of Science, Chiba University, 1-33 Yayoi-Cho, Inage-Ku, Chiba 263-8522, Japan
+187 Instituto de Astrofísica e Ciências do Espaço, Faculdade de Ciências, Universidade de Lisboa, Campo Grande, 1749-016 Lisboa, Portugal
+188 Department of Astrophysics, University of Zurich, Winterthurerstrasse 190, 8057 Zurich, Switzerland
+189 INAF - Osservatorio Astronomico d'Abruzzo, Via Maggini, 64100, Teramo, Italy
+190 Theoretical astrophysics, Department of Physics and Astronomy, Uppsala University, Box 524, 751 20 Uppsala, Sweden
+191 Mathematical Institute, University of Leiden, Einsteinweg 55, 2333 CA Leiden, The Netherlands
+192 School of Physics & Astronomy, University of Southampton, Highfield Campus, Southampton SO17 1BJ, UK
+193 Center for Astrophysics and Cosmology, University of Nova Gorica, Nova Gorica, Slovenia
+194 Department of Astrophysical Sciences, Peyton Hall, Princeton University, Princeton, NJ 08544, USA
+195 Fakultät für Physik, Universität Bielefeld, Postfach 100131, 33501 Bielefeld, Germany
+196 Space physics and astronomy research unit, University of Oulu, Pentti Kaiteran katu 1, FI-90014 Oulu, Finland
+197 SRON Netherlands Institute for Space Research, Landleven 12, 9747 AD, Groningen, The Netherlands
+
+ e-mail: stefan.schuldt@utu.fi
+
+                                Article number, page 21
+Fig. A.1: Top 117 lens candidates in DR1 according to ML scores. All of these were assigned grade A during the expert inspection stage.
+(a) Randomly selected subset of the grade A systems.
+
+(b) Randomly selected subset of the grade B systems.
+
+(c) Randomly selected subset of the grade C systems.
+Fig. A.2: Examples of randomly selected systems assigned grades A, B, and C during the expert inspection stage.
+                                   A&A proofs: manuscript no. main_paper
+
+Fig. B.1: Grade C candidates with both deflector and source redshifts from DESI DR1. The left panels show the smoothed DESI spectra with
+
+their 1 uncertainties (shaded), with deflector absorption features (red, dotted) and source emission lines (blue, dashed) marked at the indicated
+redshifts. Vertical grey bands mark the telluric O2 absorption bands. The right images show 10 × 10 Euclid cutouts, with the white ticks marking
+the edge of the 1.5 DESI fibre.
+
+Appendix A: Representative images                                   tween purity and completeness can instead use the continuous
+A.1. Top images identified by ML                                    lens score provided in the catalogue.
+
+In Fig. A.1 we show the top 117 (unique) lenses in DR1 accord-      Appendix B: DESI spectra of grade C candidates
+ing to the mean score of two ML classifiers (neural networks
+4 and 5 of ECLIPSE-B). All of these lenses were classified as       In Fig. B.1 we show the three grade C candidates for which DESI
+grade A, indicating a 100% purity for these ML classifiers in the   DR1 spectra include both a deflector and a source redshift (Stor-
+top ranks based on expert grades.                                   fer et al., in prep.). In each case, a single fibre centred on the
+                                                                    deflector captures both the deflector continuum and absorption
+A.2. Random images of each grade class                              features and the emission lines of a background source.
+
+In Fig. A.2 we show a random selection of systems from each             J170734.355+555258.98 (top) is a bright early-type galaxy
+grade assigned during the expert classification. Grade A sys-       at z = 0.258 with a faint arc close to the deflector light. The
+tems typically show clear arcs or multiple images, while grade B    spectrum shows [O ii], H , [O iii], and H  emission at z =
+and C systems increasingly include fainter, smaller-separation,     0.468, placing a star-forming galaxy behind the deflector and
+or less symmetric features, for which a lensing interpretation      within the fibre. However, without an obvious counter-image,
+is plausible but not certain from the imaging alone. In particu-    we cannot exclude that the background galaxy is only weakly
+lar, grade C systems mostly consist of either arcs with no obvi-    lensed. This would likely be resolved through lens modelling.
+ous counter-image, or ring-like structures that are not clear Ein-  J171525.314+583731.15 (middle) is an inclined disc galaxy at
+stein rings. The boundaries between grades are not sharp, and       z = 0.302 with a blue ring close to its centre, for which a spiral
+some systems shown here could reasonably have been assigned         arm or star-forming ring could provide a plausible non-lensing
+an adjacent grade. Readers who require a different trade-off be-    explanation. However, strong [O ii], H , and [O iii] emission at
+                                                                    z = 0.731 shows that the emission does not originate in the disc
+                                                                    itself. J094904.876+652707.32 (bottom) has a compact red de-
+
+Article number, page 24
+                                Euclid Collaboration: Lines et al.: ECLIPSE A ­ DR1 strong lens catalogue overview
+a: J100937.880+724953.06 b: J172549.501+563907.56 c: J042343.285-241418.07 d: J130125.466+710615.84 e: J032906.375-434038.64
+
+f: J021644.008-321624.80 g: J032418.949-550556.29 h: J025740.734-494114.13 i: J035136.026-435007.42 j: J052748.283-393012.74
+
+Fig. C.1: Empty rings identified during the search. Individual images are 10 × 10.
+
+flector at z = 0.805, identified from Ca H+K and G-band ab-           is less compelling. The rings are generally more elliptical than
+sorption, with blue features on either side. The spectrum shows       is typical for galaxy-scale lenses, and the features are often
+strong [O ii] emission at 9263 Å, placing a star-forming source       clumpy, diffuse, and asymmetric in a manner less characteris-
+at z = 1.485 behind the deflector and within the fibre. Together      tic of strongly lensed arcs. We attempted to model one such sys-
+with the configuration of the blue features, this makes the system    tem, shown in Fig. C.2b. The lens model used an elliptical power
+a very likely strong lens. These examples show that the grade C       law plus shear to model the mass (with the neighbouring galaxy
+sample, while of lower purity than grades A and B, still contains     masked out), and attempted to reconstruct the source light on a
+genuine strong lenses.                                                pixelised grid, as in Li et al. (2026). While the model was able
+                                                                      to reproduce the broad ring-like morphology, it failed to recover
+Appendix C: Unusual non-lenses discovered in the                      the detailed structure of the data while focusing the source in the
+    search                                                            source plane. Although a more sophisticated lens model with ad-
+                                                                      ditional degrees of freedom could potentially improve the fit, this
+The ML algorithms trained to detect strong lenses have been           exercise serves as a useful diagnostic test and indicates that the
+shown to focus on arcs (Euclid Collaboration: Vincken et al.          system is not straightforwardly explained as a strong lens.
+2026b). Therefore, we expect that unusual arc-like structures are
+likely to come up in our search. While the models are trained             Additionally, the fact that all cases have a nearby companion
+against more standard contaminants, typically spiral and ring         galaxy suggests that these objects are more likely to be colli-
+galaxies, there exist other atypical arc structures in the Universe.  sional ring systems (Appleton & Struck-Marcell 1996) ­ e.g.,
+                                                                      see Arp 147 ­ than instances of strong gravitational lensing. In
+    During the Space Warps inspection phase of the project, ap-       collisional ring galaxies, a companion passes through the disc
+proximately 20 objects were flagged that exhibit ring-like mor-       of a larger galaxy, driving an expanding density wave that pulls
+phologies with seemingly empty centres in all Euclid bands and        stars outwards and compresses gas into a star-forming ring. The
+in available ground-based data, some of which are displayed in        absence of a central detection is not unusual for such systems:
+Fig. C.1. Follow-up checks confirmed that the ring structures         the stellar density interior to the wave can be left far below that
+are not Euclid artefacts; an example is shown in Fig. C.2a. This      of the ring, leaving any remaining central population too faint to
+distinguishes them from red deflectors such as that in Fig. 6m,       detect, and an off-centre impact can displace the nucleus into the
+which are faint in VIS but clearly detected in the NIR. Due to        ring itself. Madore et al. (2009) present a catalogue of over 100
+their unusual morphologies, these systems were mostly graded          collisional ring candidates, many of which resemble the systems
+as non-lenses. If such objects were confirmed as strong-lensing       highlighted here, and for all of which a plausible companion col-
+systems, they would be of considerable interest. Rare lensing         lider is identified.
+configurations arising from unstable caustics can produce offset,
+four-image ring-like structures, known as hyperbolic umbilics             Spectroscopy supports this interpretation in the one case
+(Meena & Bagla 2020); however, these configurations require           where it is available for both a ring and its companion. Two
+highly complex mass distributions and are primarily expected in       DESI DR1 fibres were placed on J175700.256+631344.17: one
+cluster-scale lenses (e.g., Lagattuta et al. 2023), which does not    on the ring, and one on the compact red galaxy to its north-east.4
+appear to be the case for these systems. More generally, more         The ring has a blue, star-forming spectrum with [O ii], H , and
+exotic lensing scenarios involving predominantly dark deflectors      [O iii] emission at z = 0.7718, while the companion has a red
+(e.g., dark matter haloes or non-luminous compact objects) are        continuum with Ca H+K and G-band absorption at z = 0.7732.
+not excluded in principle, but there is currently no observational    The two are separated by only about 240 km s-1 in velocity and
+evidence for such configurations at the scales relevant here.
+                                                                      4 https://www.legacysurvey.org/viewer/desi-spectrum/
+    When considering the full set of examples collectively, the       dr1/targetid39633425258253254 (ring) and https:
+interpretation of these systems as potential gravitational lenses     //www.legacysurvey.org/viewer/desi-spectrum/dr1/
+                                                                      targetid39633425258253267 (companion).
+
+                                                                                    Article number, page 25
+                         A&A proofs: manuscript no. main_paper
+
+(a)                                                                   (b)
+
+Fig. C.2: Empty ring J100937.880+724953.06. (a) 10 × 10 cutouts in all eight available filters; although the ground-based resolution is limited,
+the structure appears similar in every filter, none containing significant central flux. (b) Attempted lens model, showing the data, model image,
+normalised residuals, and reconstructed source.
+
+21 kpc in projection, and are therefore a physically associated       for all those who classified more than one image are listed on
+pair, strongly favouring a collisional ring over a lensed back-
+ground source.                                                        `The Team' webpage. We greatly appreciate their commitment,
+
+    Nevertheless, collisional ring systems remain rare and astro-     enthusiasm, and time.
+physically interesting in their own right. It is also encouraging
+that the ML models do not appear to be strongly biased towards        A. Kirkpatrick, Aaira Sharjeel, Aaron Michael Cano, Abbey Jennings, Abby Cle-
+recognising only systems resembling those in the training set,        venger, Abegail Chanyalew, Abiel Wong, Abigail Ginsberg, Abigail Zheng, Ada
+and that unusual arc-like morphologies are nonetheless recov-         Rosenfield, Adam Setchfield, Adam Vitti, Addison Butz, Adeerah Nair, Adrian As-
+ered by the search pipeline.                                          traeus Powers, Adrian Kai En Tee, Adriana Campos Dominik, Adrit Dongol, Agastya
+                                                                      Srivastava, Agustina Villa Vidal, Aidan Conrad Gibbs, Aidan Duncan, Aiden Hum-
+Appendix D: Previously reported lenses                                melgaard, Aidyn Cuenca, Akeela Valdes, Al Lamperti, Alaa Mahjoubi, Alan M.
+                                                                      Gross, Alan Needham, Alan Pellé, Alan W Upchurch, Alberto Hernadez, Alejandro
+Of the strong lens candidates presented in this catalogue, 417        Morales, Aleks Stoyanov, Aleksandr Timofeev, Aleksandra Bijata, Aleksri Bykov,
+grade A, 161 grade B, and 55 grade C systems had been reported        Alessandro Bejinaru, Alex Alves, Alex Anchain, Alex Arktos, Alex Ceballo, Alex
+in prior publications. For each of these systems, our catalogue       Faber, Alex LaCoss, Alex Znyk, Alexander Benra, Alexander Folkers, Alexander
+includes the earliest publication we could identify in which it       Gagliano, Alexander Ivitsky, Alexander Ramer, Alexander Wehl Nielsen, Alexandra
+was reported. These works, along with those reporting the lenses      Attikova, Alexandre Hainaut, Alexandre Portefaix, Alexis Goupil, Alexis Louis C.
+used to test our completeness in Sect. 8.3, span ground-based         Lebrun, Alexis Reed, Alexsey Gorbkov, Ali Alhawas, Ali Hasan Naser Hasan, Alicia
+and space-based imaging as well as spectroscopic searches: Ca-        Teo, Alicia Weissman, Alina Schulz, Alina Stefanescu, Alisa Karaneuskaya, Alison
+banac et al. (2005); Oguri et al. (2008); Calanog et al. (2014);      Watson, Alissa Strauf, Alkistis Kallinikou, Allie Bender, Allison Espinosa, Alma Qui-
+Pawase et al. (2014); Agnello et al. (2015); Nord et al. (2016);      jano, Alondra Lara Cruz, Alyona Kobzeva, Alyssa Adam, Alyssa Ferrazzara, Amanda
+Carrasco et al. (2017); Diehl et al. (2017); Schechter et al.         Demster, Amanda Peters, Amanda Peters, Amelia Booth, Amelia Evans, Amelina
+(2017); Lin et al. (2017); Desprez et al. (2018); Repp & Ebel-        Anna, Amera Mostafa, Amit Kumar Tamrakar, Amoli Kakkar, Amy Nerkeliunas, Ana
+ing (2018); Wong et al. (2018); Jacobs et al. (2019a,b); Petrillo     Fernandez Alvarez, Anaaya Chowdhary, Anakin Belarmino, Ananya Yogesh, Ande-
+et al. (2019); Shajib et al. (2019); Cañameras et al. (2020); Cao     lana O'Hara, Andrea Ceriana, Andrea Schimpke, Andreas Gruber, Andreas Lauth,
+et al. (2020); Jaelani et al. (2020a); Lemon et al. (2020); Li        Andreas Richnow, Andreas Thöny, Andres Eloy Martinez Rojas, Andrew Croager,
+et al. (2020); Teimoorinia et al. (2020); Cañameras et al. (2021);    Andrew Lackoff, Andrew M. Hodges, Andrew St.Clair, Andrew Stanley, Andrey CRB
+Huang et al. (2021); Li et al. (2021); Talbot et al. (2021); Garvin   Gorokhov, András Kovács, André Holland, Andrés Abel Cosio Tello, Andy Middle-
+et al. (2022); O'Donnell et al. (2022); Rojas et al. (2022); Shu      ton, Andy Spafford, Angela Jursevics, Angela Karunakaran, Angelin Vincent, Angelo
+et al. (2022); Stein et al. (2022); Wong et al. (2022); Zhong et al.  Ricciardo, Angus Geidesz, Aniruddh Herle, Anja Verhöfen, Anmol Gandhi, Anna Fei,
+(2022); Keerthi Vasan et al. (2023); Lemon et al. (2023); Jae-        Anna Holub, Anna Ivanova, Anna Jungell, Anna Kozak, Anna Nikodym-Bilska, Anna
+lani et al. (2024); Storfer et al. (2024); Liu et al. (2025); Nagam   Todorova, Annie Su, Anthony Charest, Anthony Michel, Anthony Yoder, Antonio
+et al. (2025); O'Ryan & Gómez (2025); Schuldt et al. (2025);          David Garcia Gil, Antonio Pasqua, Antonín Unucka, Anupreeta More, Anvi Digra,
+González et al. (2026); Inchausti et al. (2026); Karp et al. (2026);  Arabella Brosnan, Arief Al Hadid, Arkhipova Daria, Armando Campos, Armin L.
+Sheu et al. (2026); Storfer et al. (2026).                            Steyn, Arnaud Geollot, Arnaud Trybou, Arnav Singh, Arnav Srivastava, Arndt Stel-
+                                                                      ter, Arne Peterson, Artem Barto, Artemiy Seleznev, Arthur Rodrigues Oliveira, Arto
+Appendix E: Space Warps volunteers                                    Inkala, Arto Koukkula, Arturo M. Gtz., Aruzhan Sungatkyzy, Aryan Kate, Aryan
+                                                                      Pandey, Aryash Singh, Ashish Rai, Ashley McCann, Ashley Pullen, Ashton Taylor,
+This project would not be possible without the immense                Ashwini Axl Malayan, Asiah Ath-Thohiroh, Astro Yona VII, Athanasia Vlachou,
+contributions of citizen-scientists. Volunteers who classified        Athene Bunch, Aubrey Tyson, Audrey Schollier, Augusto Gabanzo, Aurélien Genin,
+more than 100 Euclid images on Space Warps whose names                Autumn Faulk, Autumn Pearce, Ava Biasotti, Ava Johnston, Ava K Wozniak, Ava
+were available for publication are listed below. Zooniverse IDs       Vanhemert, Avanteesh Motheram, Avisha Gupta, Aviva Christie, Aya Mellaoui, Ayana
+                                                                      Sinton, Ayesha Kashif Khan, Aymeric Galan, Baba Karthik Kalapatapu, Bailey Kin-
+                                                                      ner, Balaji Prasath S, Barbara Pavlov, Barbara Téglás, Baris Mouland, Baron Michael
+                                                                      Mcdonald, BeBe Wren Kiel, Belbahi Oualid, Ben Adamowski, Ben Apgar, Benjamin
+                                                                      Cassan-de Gorostarzu, Benjamin Gill, Benjamin Graetz, Benjamin Keplinger, Ben-
+                                                                      jamin Langley, Benjamin See, Bernd Nikolaus, Bill Richardson, Birte Rosiñol Prieto,
+                                                                      Blaise Pyz´, Bob Fletcher, Brad Brown, Brad M. Collins, Braden Sharette, Bradford
+                                                                      Riley, Bradley Kavanagh, Brett Sorby, Brian Altmeyer, Brian Eckfeldt, Brian Myers,
+                                                                      Brian Olivero, Brice Young, Brigitte Wollenweber-Ratzer, Brodie Dines, Brody Hoff-
+                                                                      man, Brody Ramirez, Bruce Binnie, Bruno Chiaranti, Bryan Ranharter, Bryan Shook,
+                                                                      Bryan Tom, Bryce Greco, Byunghee Kim, C Unsworth, C. Graham, C. S. Tolliver, Ca-
+                                                                      den Freimark, Cadence Edkins, Cadence Mestel, Caeley N Carmack, Callum Baird,
+                                                                      Callum Blake, Camden Micci, Camelia Mallek, Canteloup Samy, Caoimhe Murphy,
+                                                                      Carl Larsson, Carl Noack, Carla Brown, Carlos Gainzarain Armentia, Carlos Gonza-
+                                                                      lez, Carlos Romero, Carlos Santiago, Carlotta Mevert, Carly Gillespie, Carly Siedman,
+                                                                      Carol Sabo, Casey Lambert, Casper Lehmann Aalund Vestergaard, Cassandra J Kurtz,
+                                                                      Catherine Sui, Cathleen Robinson, Cathryn Collins, Chaithanya K Iruvaram, Char-
+                                                                      ity Mystique Gregory, Charles Kime, Charlie Granger, Charlie Parks, Charlie Ray-
+                                                                      field, Charlotte Smith, Charlotte Williams, Charlotte Williams, Cheng Yilin, Cherie
+
+Article number, page 26
+Euclid Collaboration: Lines et al.: ECLIPSE A ­ DR1 strong lens catalogue overview
+
+Spielman, Cheyenne Best, Chhavy Loch, Chiara Cisternino, Chimalume Eze, Chioma            John Barcelona, John Bragg, John Davis, John Fellows, John Kotas, John Michael,
+Anyasodo, Chiriac Eduard Cristian, Chloe Hyndes, Chloe Reyes, Chonglin Ran,               John Parks, John R DuPont III, John V Morris, John Webb, Johnny B. Cowart Jr,
+Chris Calleja, Chris Clarkson, Chris Ensign, Chris Harshaw, Chris McConnell, Chris        Johnny Reid, Jon-Paul Merry, Jonah Turner, Jonathan Grossauer, Jonathan Tielve,
+Molloy, Chrissy Holwerda, Christian Malbroux, Christian Stork, Christine Rödel,           Jonathan Verrier, Jordan A. Simpson, Jordi Solaz, Jordyn Hutchins, Jorge Sobradelo
+Christine Steller, Christine V. Macmillan, Christophe Sims, Christopher B. Edwards,       Silva, Joris Beelen, Jose Diego, Jose Luis Navarro, Jose Palafox, Jose Pinto, Joseph
+Christopher Doran, Christopher Pemberton, Christopher Tanner, Christopher Vittore,        Downs, Joseph Henderson, Josh Gebelein, Josh Hill, Josh Wilde, Joshua Fitzpatrick,
+Ciro Sirio Perrella, Claire Bonnett, Claire Duguin, Claire Watts, Clara Stanton, Clare J  Joshua McArthur, Joshua Ridgill, José Manuel Leal Quesada, José Victor de Matos
+Flood, Claude Cornen, Claude Revilliod, Claudio Pedrazzi, Clément Imbert­Youssef,         Lima, Juan Alberto Cano Díez, Jude Garbe, Jude Wechsler, Judelin Joasilus, Judith
+Colby Jones, Colette Boever, Colin Bilsland, Colin Chandler, Collien Stone, Colter        Waschelitz, Judy Garstone, Juli Fowler, Julia Brazolim dos Santos, Julia Cavanaugh,
+Kashian, Connor Bruce Campbell, Connor Choi, Connor J Gibson, Connor Wallace,             Julia de Montfort, Julia H. Stickney, Julia Katona, Julian Asialo Kioa, Julian Col-
+Cooper Bell, Corina Trifu, Cory Nathan Fessler, Cory O'Brien, Coy Morris, Craig           lis, Juliana Newman, Julie Paynter, Julie Potasiewicz, Julien Blary, Julien Frutozo,
+Janda, Crescenzo Tortora, Damien Cherouvrier, Dan Prins, Dani Muller, Daniel Cun-         Julien Lühning, Julien Schaer, Jur Vogelzang, Justin Klingele, Justine Lefebvre, Jus-
+ningham, Daniel Gascón Jiménez, Daniel Hearnden, Daniel Lopes, Daniel Molina              tus Maximilian Gebauer, Jérémie Cuny, Jérôme F. Delaunay, Jérôme Rafani, K Siva
+Fernandez, Daniel Motherway, Daniel Pantoja, Daniel Piaget, Daniel Pishyar, Daniel        Srinath Reddy, Kai (Connor) Young, Kai Kaufmann, Kai Schindler, Kai Thomas, Kait-
+Robinson, Daniel Skarednov, Daniela Mantula, Danielle Hoss, DanielR. Gigot, Daniil        lyn Randall, Kaja Sinur, Kal Marshall, Kalvin Dewayne Rush Sr, Kamil Debowski,
+Filatov, Danika Belzile, Danilo Blagojevic´, Danny Muskens, Danny Westphal, Daria         Kamila Vesela, Kareem Hany, Karen L Jones, Karolína Minaríková, Karthika Kan-
+Dawson, Darla Dangcil, Darrell Bettany, Dave Hardy, Dave Santos, David Aldred,            nan, Karthikeyan Duraisamy, Katharina Stowe Martin, Katherine Collins, Katherine
+David Alexander, David Browne, David Carozza, David Hockaday, David Klemmer,              Erin Calton, Kathleen Del Prince, Kathrin Loch, Katie Stigter, Katrina Wong, Katya
+David Lafuente, David M Williams, David Meierhenry, David Mumma, David N.                 Shlyakhova, Kaustubhi Joshi, Kaylie Scorza, Kazi Rejwan Islam, Kelsey Ryan, Kel-
+Saunders, David Osten, David Plesl, David Serrano, David Stegemann, David Svin-           son Sisk, Kelvin Salter, Kemo Sidibeh, Ken Davis, Ken Lyman, Ken Nakada, Ken
+ning, David Truckenmiller, David W. Rodgers, David Warrilow, David "Tony" Fan-            O'Neill, Kendall Hall, Kevin J. Daly B.E., Ph.D., Kevin Moreau, Kevin Peter, Kevin
+tone, Davin Brown, Dawn Sunrise, Dayne Svendsen, Declan Ora, Deepti Sharma, De-           Quesada, Khushi Lalit, Kieran Smith, Kieron Nate S. Presbitero, Kiersten Hoffman,
+nis Korostelevs, Denis Terskov, Deniz Ege Emre, Dennis Kuenzel, Dennis R. Patten,         Kievon Ferguson, Kiran Kumar, Kiran Nandkumar Suryarao, Kirill Sakharov, KK
+Sr., Dennis Stanescu, Dennis Ward, Dennis Werkes, Derek Blauth, Derek Jones, Derek        Maclean, Klajdi Qinami, Klaudia Solska, Klaus Rohrich, Kohsheen Kachru Naik,
+Sperry, Dereon Robertson, Devanandana Mohan, Dhananjay Singla, Diana Osipov,              Kommal Tariq, Korbin Spencer, Kostula Papandrianu, Kristen Ess, Kristie Yorkston,
+Diego A. Díaz, Diego Ivan Reynolds Fernandez, Diego Lorenzo de los Ríos, Diego            Kristiina Rimpeläinen, Ksenia Nikonova, Ksenia Smirnova, Kumar Utukuri, Kyara
+Pirrami, Dieter Haile, Dillan Hayes, Dina Guttmann, Dinesh Patel, Djoulane Bentar-        Haffane, Kyle Hartman, Kyle Nelson, L. Van Warren, La Wun Eain, Laetitia Martel,
+cha, Dmitriy Emelyanov, Dmitry Babin, Dmitry Ivanov, Doha Bedda, Domenico                 Laila Gregory, Lamberto Veraldi, Lara Ertaul, Lara Maia, Lara Nelson, Laura Diony-
+Avino, Dominic Savard, Dominikus Koelbl, Don J Vavasseur, Don T. Beakunt, Don-            sius, Laura J. Martin, Laura Phillips, Laura Turiano, Lauren Li, Lauren Murphy, Lau-
+ald K. Lorenzo, Donna Charles, Donna Frostick, Dr Richard Nitzsche, Dr. Gundolf           rie B. Gaines, Laëtitia Renard, Le Garrec Jean-François, Leah Sun, Leah Yang, Leen
+Lange, Duncan Jones, Durando Nathan, Dylan Jennings, E Chillington, E.V. Valen-           Rawad Hilal, Leighton Yanity, Leila Billingham, Leishangthem Debajit Singh, Lena
+tine, Edith Freundl, Eduardo da Costa Valadão, Edward Silvia, Edward Zhou, Eka            Blomeyer, Leon Roman Ecker, Leona Kleinemeier, Leonardo Rodrigues, Leonie van
+Thea Sharma, Elad Ben-Ezra, Eleanor Aalders, Eleanor Cox, Eleni Hope, Elina Litvi-        Vliet, Leslie Ruiz, Leslie Tolentino, Lev Gribakin, Leyna Bajaj, Li Gu, Liam Buki,
+nova, Elisa Casale, Elisa Cipriani, Elisa Goni, Elisabeth Baeten, Elizabeth Beckwith,     Liana Greyber, Liana Pavlovica, Lianne Louise Manalili, Liew En Quan, Lily Mastin,
+Ella Cowan, Elmar Delvos, Elmar Pohl, Elspeth Edwards, Elwood Downey, Emese               Lincoln Hamilton, Linda Saffer, Linh Nguyen, Lino Thomas, Lioba Elisabeth Happel,
+Kocsis, Emily A Caffarel, Emily Bollich, Emily Jayne Bean, Emily Lutterloh, Emily         Lisa Daxer, Logann Ibarra-Ortiz, Lohit Basavaraju, loic Divay, Lois Holmes, Lorenzo
+Sharo, Emma Bazemore, Emma Cucca, Emma Eloise Thompson, Emma Gerntke,                     Garza, Lorin Monck, Lottiee Haslam-Simmons, Louis Howarth, Louisa Kupke, Loïc
+Emma Short, Emma Taylor, Eoin Neylon, Eric Balestra, Eric Cooper, Eric Fabrigat,          Baert, Luan Bermudez, Luca Andreula, Lucas Babuk, Lucas Eilola, Lucas Lévêque,
+Eric Henrique Marques da Silva, Eric Le, Eric Petersen, Erick F. Del Cid Borja, Erik      Lucia Hecht, Lucia Maria Ferreira Lima, Luciana Navarrete Gualteros, Lucie Golding,
+Bowman, Erik Gasteiger, Erik Martinez, Erjon Buzo, Ernest Courtois, Ernest Jude           Ludovic Toucheau, Luigi Guzzo, Luka Layton, Luke Carreras, Luke Hanson, Luke
+P. Tiu, Esraa samy Saad, Essi Kultanen, Ethan Hernandez, Ethan Jeffris, Ethelinda         Scanlan, Luminita Georgescu, Lynnette Kiluwe, Lyra Glass, Lysandros Wasilopou-
+McCall, Etienne Sevrin, Eva Gimenez Jelic, Evan Thompson, Eve England, Evelyn             los, M. Anderson, M. Zizlsperger, M.S. Batukov, Maciej Woloszka, Madeleine Tuck,
+Kelley, Evelyne Stanton, Eyser Choquet, Fabio Rollo, Fabrice Bongiardini, Fabrizio        Madeline Oxley, Maeve O'Brien, Magdalena Maszewska, Maggie Jardine, Mahmoud
+Trara Genoino, Faiz Qamar, Fan Baoyi, Farha Ahmed Morsy, Federico Desii, Fe-              Elmagrby, Mai Tanaka, Maia G. Mohsen, Maisie Pattison, Maja Bergmann, Maksym
+licia Vinciguerra, Felix S. Firmbach, Fermor Baird, Fernanda Freitas, Fernando A.         Savenko, Malek Zeidieh, Malia Bouvard Jourde, Mallory Thomsen, Manahil, Man-
+Alfaro, Filip Vdovic´, Fintan Sargent, Fiona Barbolak, Floortje van Santen, Florent       nat Lamba, Manuel Leister, Mara Ioana S, neapota, Marc Hanset, Marc Raff, Marcela
+Perrin, Florian Arina, Florian Busch, Florian Mansion, Flávia Nathalia da Silva San-      Sepulveda, Marcelino Alvarez, Marcelo Gomes Viana Lopes, Marco Bacchi, Marco
+tos, Fox James, Frances and Stuart Holloway, Francesca Cottone, Francesco Sime-           Callegari, Marcus Schulz, Margaret Weeks, Maria Eduarda Alves de Araújo, Maria
+oni, Franck Pochet, Frank Falor, Franziska Bauer, Fred Linley, Freddie Jr. O. Cabre-      Fragoso, Maria Isabella Mesina Mendoza, Maria Martin, Maria Smirnova, Maria
+jas, Frederick Wilner, Freya Isaksson, Fruzsina Jelen, G. Greene, Gabriel Taylor,         Tubol, Maria Wicher, Maria-Olivia Torcea, Marialena Pouliou, Mariasole Melara,
+Gabriela Madera Pena, Gabriele Pavan, Gael Lubin, Gail Gibson-Smith, Gaivoronskiy         Mariella Gozzi, Marika Jandrey, Marikaitlynn VanZandt, Mario Henrique, Mario
+Stanislav Vadimovich, Galini Michaela Chronaki, Gary Buss, Gary Rowland, Gaurav           Keller, Marion Moffatt, Marius Agafitei, Marius Theissen, Mark A. Fortuna, Mark
+Kumar, Gavin Rider, Gayathri Manoj, Geoff Kirby, George Deng, Gerald W. Nash              S Fletcher, Mark Stypczynski, Marlene Schulz, Marsha Speevak, Martha Murray
+Jr., Gerhard Petz, Gina Grogg, Giro Neil C. Generao, Giulia Despali, Gordon Eldon,        Zinn, Martin Belles, Martin Bergmann, Martin Hall, Martin Miller, Martin Soto,
+Grace Scura, Grady Fitzpatrick, Graham Darlington, Graham Dungworth, Greg Bal-            Martin Ungless, Martina Cucchi, Martín Orlando Gil Cardona, Martín Zamora Ro-
+nis, Greg Jenkins, Greg Roth, Gregory Avramenko, Gregory Drzymkowski, Gregory             dríguez, Mary Vance, Maryceline Espanol, Masi Steele, Mason Gay, Mason Shawe,
+Kaptcov, Griffin Cook, Guido Bucchi, Guido Lauer, Guilherme Pereira Brandão, Guil-        Massimo Tonioli, Matayah G, Mathias Bergmann, Mathis Noizet, Matilda Wag-
+laume Penaud, Guillaume Quenouille, Gunnar Russell, Guoyou Sun, Gy-                       ner, Matt Romriell, Matteo Cianfaglione, Matteo Pedani, Matthew Alexander White,
+ongyi Plank, Génesis Pimentel, Gérault Nikita, Günter Steinbach, H. A. Güler, H. W.       Matthew Allis, Matthew Given, Matthew Helms, Matthew Loomis, Matthew Moon,
+Riley, Haley Willits, Hams Gadalla, Hanna Lebedzevich, Hannah Kempken, Hannes             Matthew Quiroz, Matthew Rhys George, Matthew Seth Marcus, Matthew Thomas
+Lundvall, Haotian Yang, Haoxuan Zhang, Harold Price, Harry Moreland, Harshitha            Bates, Matthias Kohl-Himmelseher, Matti Sironen, Mauri Simon, Maurizio Man-
+Vijayakumar, Haruka Yanagisawa, Haseeba Zia, Hassan Namwar, Hau Rava, Hay-                darino, Maxence Chaminade, Maxence Delmotte, Maxime Fouris, Maxime Guarino,
+oon Kang, Heather Bassett, Heiko Gericke, Helen Wetherbee, Helena Yeung, Helga            Maximus LaBrunda, Maxine Lamont, Maya Sandberg-Smith, McKenzie Hall, Meera
+Haase, Hendrik Teixeira, Henry Clark, Henry Williams, Henryk Krawczyk, Heraldo            Desai, Meera Zaki, Megan Cooper, Mehmed Emin, Melanie A. Downes, Melanie
+Henrique Felix de Moraes, Hiago Jorge Silva, Hibah Arshad, Hiroki Fukuyama, Hiya          Whitehouse, Melisa Díaz Rivero, Melissa Arsaut, Melissa Reed, Melissa Wyrostek,
+Singh, Hrvoje Krizic, Huang Rui Guo, Hudson Fu, Hudson Varkony Cook, Hugo                 Meredith Navin, Meriel McManemy, Merle Mia Drews, Meyra Sert, Mia Hanert, Mia
+Mazer, Hugo Mendes, Hugo Podsieldik, Huub Mooren, Ian Carley, Ian Russo, Iaroslav         Holcombe, Michael A. Capraro, Michael B Williams, Michael Beckham, Michael
+Mokroguz, Icaro Melo Ferreira, Igor Alvise Justo, Ilhan Abdul Rahim, Ilja Dotsar, Ina     J. Brodnicki, Michael Krol, Michael Laughton, Michael Mulhern, Michael Redfield,
+Thamke, Ingo Holetzek, Ingrid Nurminen, Inika Sridhar, Ioana-Alexandra Nedela,            Michael Tepen, Michal Sivak, Michaël Crevoisier, Michal Biesiada, Michal Smólka,
+Irina Aerith, Irina Stocker, Iris Ham, Isabella Ana Cuan, Isabella Eva Bigatti, Is-       Michel Cavayé, Michela Pallaver, Michele T. Mazzucato, Michelle Zolina, Migachev
+abella Roberts, Isabella Skaggs, Isabella Wang, Isabelle Brander, Isabelle Graves, Isa-   Dmitry, Miguel Buzzega Mira, Mikaela Birdsong, Mike Barrett, Mike Beer, Milhann
+iah Thomas Varghese, Ishana Parmar, Ishita Mukherjea, Isla Gray, Isobel Frew, Ivan        Chodorowski, Milot Sélène, Mina Harker, Mina Nedeva, Minal Bhosale, Mirza Ad-
+A. Terentev, Ivana Varsányiová, Irem Ilhan, J. Rocco, J.J. Carrol, J.T. Magee, Jaana      nan Mohtashim, Mitchell Rogers, Mittapelly Krishna Reddy, Mohamed Ahmed, Mo-
+Kemppainen, Jace Spence, Jackie Branc, Jackson Daniel Griffith, Jackson Keener,           hamed Altawel, Molly Scott, Molly Zhang, Monica Backes, Monika Seniut, Moran
+Jackson VanHall, Jacob Amato, Jacob Andrusyszyn, Jacob Brown, Jacob Fielding,             Thebault, Morijah Stutz, Mostafa Arafat, Mrunalini Prasad, Muditmayank Mishra,
+Jacob Reed, Jacqueline Elliston, Jacqueline Hirschfeld, Jacquelyn Higinbotham, Ja-        Muhammad Hadi Jawad, Muhammad Muzammil Anwar, Muhammad Ridha Akhsanu
+far Hasanjee, Jaiden Lopez, Jakub Jarý, Jakub Michalak, James Auld, James Betts,          Sujiono, Munira Azzout, Murat Calikoglu, Murray Leslie, Mustafa Fayyaz, Myat
+James C Mullikin, James Edmunds Mace, James Lambourne, James Pearson, James               Thura, Myra Gbesso, Myranda Keightley, Nabhya Gandhi, Nadia Buza, Nadir Chet-
+Perdue, Jan Sjoerd de Vries, Janae Anderson, Jane Sloan, Janya Singh, Jared Thomp-        tah, Nadya Neklioudova, Nainpreet Uppal, Nash Gilbert, Nasser Lavaud, Natalie Fre-
+son, Jari Taavitsainen, Jarne Loos, Jason Linke, Jason MacDonald, Jason Spencer,          und, Natalie Lines, Natalie Savelyeva, Natalie Sebastian, Nathan Corey Bell, Nathan
+Jasper Buan, Jaxon Sowder, Jay Alexander, Jay Maleev, Jay Rexroad, Jay Valdes,            Dales, Nathaniel Hammon, Nathália Pichinin de Oliveira Martins, Nazar Silko, Neeti
+Jean Nimes, Jean Rheault, Jean-Francois Peyron, Jean-Noel Terry, Jeff Taggart, Jeffrey    N Patil, Neil Winterbauer, Nerea Ruiz Martín, Nevena Niagolova, Nicholas Tay-
+Sgrignoli, Jehu Campos, Jelly Penalosa, Jen Cotrone, Jennifer D Mesa, Jennifer Rose-      lor, Nicola Denti, Nicolas Belhoste, Nicolas Denand, Nicolas Prevot, Nicolas Royer,
+brock, Jennifer Saar, Jens Mario Schmidt, Jeremiah Obinna Odaba, Jeremias Peltola,        Nicole Humphries, Nicolò Spigariol, Nik Cain, Nikita Kuzminykh, Nikolas Kon-
+Jeremie Muller, Jeremy Maniago, Jerried Ramon, Jerry Nguyen, Jesse Prenatt, Jes-          taxakis, Nikolaus Hermanspahn, Niladri S Kar, Nimal Kumar, Nina Grkovic, Nina
+sica Hallberg, Jessica Hevia, Jessica Keane, Jessica L Esteves, Jessie Huang, Jessie R.   Trubanova, Ninad Muley, Nino Otto, Nithyasri Senthilkumar, Nitika Verma, Noah
+Hayes, Jesús Pasten Arvizu, Jetro Ketola, Jett Amsden, Jhoanna Jimena Chanta Flores,      Hansler, Noah R, Nolan Reket, Nolann Barbeau, Norah Simdon, Notarpietro Sabrina,
+Jiashuo Zhang, Jieun Bok, Jim Locke, Jimmy Simpson, Jo Hofmann, Joanna Maria              Océane Rege Nero, Oleksandr Fil, Oliver Rawding, Olivia Lindahl, Olivia Park, Olivia
+Dulowska, Joanne Villani, Joanne-Denise Nickel, Joceline Castrejon, Jocelyn Huang,        Steger, Olivier Gaytán, Olivier Lecrenier, Olivier Marty, Oussama Guarraz, Ovalle
+Joe Mertes, Joe Reape, Joe Schmidt, Joey Serber, Johan Bertrand, Johan Le Menn,           Pérez Paloma, Owen Butler, Oxana Schmidt, P A Gwatkin, P Gopalan, P Tilbury, P.
+                                                                                          Seal, P.A. Labud, Paige Charman, Pamela Allen, Paola Bungaro, Paola Coves Puelma,
+
+                                                                                          Article number, page 27
+                                                               A&A proofs: manuscript no. main_paper
+
+Paramita Mohanty, Parizel­Montardi Mickaël, Parker Stasak, Pascal Dicop, Patrick
+Dorp, Patrick Mahaffey, Patrick Ngo, Patrick Veyssière, Paul Drye, Paul Henry, Paul
+Niermaréchal, Paula Pascua García, Pavel Atanasov, Pavel Fedyaev, Pedro Augusto
+Schimidt Leao, Pedro Bergevoet, Peggy Lehmann, Peter Ansorge, Peter Carr, Peter
+Csitkovics, Peter Dzwig, Peter Everett, Peter Haveland, Peter O'Toole, Phil Andri-
+ole, Philip Downey, Philip Holloway, Philippe Laferriere, Pierre Astor, Pietro Guil-
+lén Ferreira, Pietro Maiorana, Pilar Fife, Piotr Konecki, Piper Stafford, Prasad Ven-
+gurlekar, Preetha Pushkarini B N, Pritam Raikar, Przemyslaw Kowalski, Pásztor
+Benedek, Qi Liu, Quentin Guelle, Rachel Alice Ford, Rachel Binnie, Rachel Matt,
+Raeanne Nichol, Ragushin Aleksandr, Raimo Michaelis, Rainer Gorissen, Rainer Tö-
+pler, Rajshekhar Gupta, Rajwa Khansa Dzakirah, Ralf Lengers, Ralf Stephan, Ralitza
+Radoukanova, Ramita Kemavit, Random Howard, Rapaka Raja Ratnam, Raphael Eck-
+ersley, Raphaël Jimenez, Raul Torres, Ravshan Asatov, Raymond Gardocki, Raymond
+Wilkinson, Razvan Tanase, Rebecca Brown, Rebecca Denae, Rebecca Eid, Rebecca
+S. Warren, Rebekah F, Renat Saifullin, Renata Pataki, Renato Raduka, Rene-Michel
+Paquet, Renos Anastasi, René Eichelbaum, Reta Nissan, Retaj Atef Elsobky, Rhi-
+anna Cohen, Rhiannon Ford, Rhys Morris, Richard Allen, Richard Goodwin, Richard
+Huziak, Richard J. Acton, Richard Knijnenburg, Richard Renner, Richard S Blasi,
+Richard Scott, Richard Trubshaw, Rick Barnwell, Rida Islam, Riley Keppel, Rishaan
+Akula, Rishi Tangirala, Rob Garrison, Robert Desmond Maher, Robert E. Wheat,
+Robert J. Adamson, Robert J Heyden, Robert Neil Haeuser, Robert Schwartz, Roberto
+Aretxaga-Burgos, Roberto Bonamico, Roberto Gorelli, Roberto Haver, Robyn Keats,
+Robyne Major, Rodolphe DI MAIO, Roger Bowden, Roger Long, Roger Marrotte,
+Rohan Krishna, Roland Heringhaus, Roman Rakityanskiy, Ron Usry, Ronan Badel,
+Ronan Hughes, Rosa Bermejo, Rosemary Billington, Roshini Gade, Rowan Tekampe,
+Ruby Cline, Rudra Protap Nandi, Ruslan Migranov, Russell Parman, Russell Reed,
+Ruth Kevess-Cohen, Ruth Tucker, Ryan Chen, Ryan Craft, Ryan Fick, Ryan Li, Ryan
+Mavis, Ryan Ross, Rylee Funseth, S THILAK, S. Ominami, Saadet Polat, Saber
+Williamson, Sadewo Abdi Panuntun, Sai Likhith Poreddy, Sajeev T Prabhakaran,
+Sakari Vedenpää, Sallyann Chesson, Sam A. Fazelinia, Sam Deen, Sam Dulys, Sam
+Lee, Samanta Holdaway, Samantha Henry, Samantha Schenk, Samuele Meschini,
+Sana Farhat Abdul Qayyum, Sandra Lee Harris, Sandro José de Souza, Sandro Mon-
+tagner, Sandupa Sanudaya, Sanjit Kolluru, Santi Ranjan Atta, Santiago Clements-
+Rodriguez, Santino Giacometti, Sara Capacchione, Sara I. Estrada, Sara Kurdy, Sara
+Vardanyan, Sarah Grissett, Sarah Hünermund, Sarah Musumeci, Sarah Sayer, Sarah
+Szita, Sarah White, Sarp Akar, Satanay Makhmud, Sauro Gaudenzi, Scott Grant, Scott
+Joseph Sokalski, Scott Richards, Sean Miller, Sebastian Lefebvre, Sebastian Opper-
+mann, Sehr Almas Noordin, Serge Robert, Sergio Borrás Pardo, Seth Smithey, Shan-
+nen Chovanec, Sharlotte Phifer, Sharon Dinh, Shaunie Beswick, Shay Shalit, Sherie
+Kuek, Shirley Xie, Shivani Hancock, Shneor Gubits, Shogo Noma, Shrestha Sarkar,
+Shrihaan Sindhushri, Shrujal H. Nandurkar, Shuming Wang, Shuning Bian, Siddharth
+Mehrotra, Silke Jonda, Silke Wachholz, Simon Basler, Simon Nicholson, Simon Tarin,
+Simon Vincent Götz, Simone Glau, Siqi Yao, Siya Singh, Siyona Das, Skye Grimm,
+Sofia Yaroshenko, Sofiia Gudkova, Sophia Berinski, Sophia Ottner, Sophie Markman,
+Sovan Acharya, Soveros Arctos, Spriha Pudasaini, Sreeja Pal, Srujanika Rudra, Stacey
+Cornell, Stacey Cornell, Stacey E. Farr, Stacey Lewis, Stan Smallman, Stefanie Sei-
+del, Stefanos Drakoulis, Stephana Bregovich, Stephanie Ferguson, Stephanie Garcia,
+Stephanie Potter, Stephen Halston, Stephen Lowcock, Stephen Morris, Steve Mealy,
+Steve Saunders, Steven Tan, Sudhakar Subramaniam, Sue Sivonen, Sung Kei Li, Su-
+san Feder, Susan Magyarody, Susannah Stubbs, Sushant Pandit, Svetoslav Alexan-
+drov, Swapnasish Ghorui, Sydney Saha, Sydney Saltzman, Syeda Sukaina, Sylvain
+Martineau, Sylvain Paszkowski, Sylwia Plenzner, Tada Wang, Takshil Doshi, Tammy
+Checketts, Tamás Gyurka, Tanja Kuusela, Tanusha Subramaniam, Taos Medjoub,
+Taryn Allie, Tashfin Shifan, Taylor Thornton, Teemu Oinasvirta, Teresa Israels, Ter-
+rance P Felegie, Sr, Terry Berryhill, Thanvi Gorla, Thibault Adam, Thijn Kriesels,
+Thomas Brindle, Thomas E Collett, Thomas Gravekamp, Thomas Rosa, Thomas Wig-
+bels, Thorben Ruthke, Thorsten Eschweiler, Théo Janvier, Théo Neveu, Tiffany Lloyd,
+Tim Albrecht, Tim Pilz, Timur Podornicov, Tina Mathews, Tirthankar De, Titiksha
+Pandit, Tobias Elsner, Tom Bickle, Tom Gilde, Tom Udding, Tommy Reynolds, Tone
+Iversen, Tony Frost, Tora Frankic, Tora Frankic, Trace Jeffries-Ortiz, Tristan Marc-
+hand, Tyler Atkinson, Udaiveer Singh, Ushakov Rostislav Konstantinovich, Uswa
+Fatima, Vaishnavi Shinde, Vajda János, Valasia Anna Valavosiki, Valentino Dalla
+Verde, Valeria Bondarenko, Valerie Sousa, Vanisha Thiyyagura, Vansh Bahety, Veda
+Vishal, Veronica Couñago Vidal, Veronica Motta, Veronika Sivayeva, Victor Alteirac,
+Victor Gabriel Bibé, Victor Juan Garcia Porcel, Victor Teodor Cozea, Victor Yu,
+Victor-Francois Ros, Victoria Alicja Machnik, Viera Holik, Vika Manjgaladze, Ville
+Mänttäri, Ville Tissari, Vincent Decker, Vincent Parmentier, Vincenzo Manto, Vir-
+gilio Gonano, Vishakha Jingar, Vivian Jin, Vlad Andrei Manolescu, Vladimir Ezhe-
+
+lyy, Vladimir Komarov, Vladimir Tishkin, Vladimír Sintaj, Walter Feichtinger, Walter
+MacDonald, Wania Latif, Warren Kinninger, Wasif Amin, Wayne Stripe III, Wendy
+Hawkins, Wesley Webb, Wieslaw Feduniewicz, Wihan van Heerden, William Balmer,
+William Beaudoin, William Hawkesworth, William MacLennan, William Russell,
+Winfried Schoberth, Wolfgang G. Kurtz, Xi Liao, Xiangyu Huang, Xincheng Zhu,
+Xingping Lin, Xuanlin Jiang, Yamil A. Montañez Díaz, Yang Feichi, Yann Lelievre,
+Yannick Facolle, Yaroslava Brilli, Yassen Mahmoud, Yevheniia Furutina, Yi Ying
+Mok, Yi-Wen Lasure, Yurii Andryshin, Zachary Benfield, Zachary Kronlage, Zachary
+Swift, Zachary Wood, Zain R.-Schill, Zainab Ahmad, Zainah Imran Waheed, Zakariya
+El Jilali, Zhao Long Dong, Zharov Dmitriy, Zipora Morgan, Ziyi Zhou, Zoe Pos-
+nette, Zoe Spasaro, Zoltán Huszár, Zoran Von Orel Bronte, Ðoàn Khánh Hng, Lukasz
+
+Hyrchel-Sakowicz, Simon Urbaník,  ,  ,
+  ,  ,  ,
+  ,  ,   -
+,   ,  , -
+ ,  , (Ying Yat,Yu),  Yoshifumi
+Katayama
+
+Article number, page 28
+
