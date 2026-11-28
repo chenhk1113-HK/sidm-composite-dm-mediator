@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-11-18T08:11:12Z",
-  "git_tree_sha": "c7811b2e9a694bafdc836371accc6f67b41144e4",
+  "generated_at": "2026-11-28T14:28:02Z",
+  "git_tree_sha": "0fed3e6801ebc751730c0aa258ad87dd6e9b2821",
   "selection": {
     "target": "v0.3-prelim/tests/",
     "k_filter": "not T132 and not T131 and not T133 and not T134 and not T135 and not T220"
   },
   "collect_only": {
     "without_k": {
-      "nodeids": 3871,
+      "nodeids": 3883,
       "collection_level_skips": 3,
-      "summary_line": "3871 tests collected"
+      "summary_line": "3883 tests collected"
     },
     "with_gate_k": {
-      "nodeids_selected": 3831,
-      "nodeids_total": 3871,
+      "nodeids_selected": 3843,
+      "nodeids_total": 3883,
       "deselected": 40,
       "collection_level_skips": 3,
       "collection_skip_sites": [
@@ -30,7 +30,7 @@
           "where": "v0.3-prelim\\tests\\test_phase47_50.py:6:"
         }
       ],
-      "summary_line": "3831/3871 tests collected (40 deselected)"
+      "summary_line": "3843/3883 tests collected (40 deselected)"
     }
   },
   "deselection_attribution": {
@@ -63,19 +63,19 @@
     "all_ok": true
   },
   "gate_run_cross_check": {
-    "log_path": "docs\\evidence\\gate_run_f49_hash_guard_20261118.txt",
-    "passed": 3810,
-    "skipped": 24,
+    "log_path": "docs\\evidence\\gate_run_euclid_lens_census_20261128.txt",
+    "passed": 3821,
+    "skipped": 25,
     "failed": 0,
     "deselected": 40,
-    "log_commit": "4849b6feeb08b37637d0b19a4c72fee7d9224155",
-    "log_tree_sha": "c7811b2e9a694bafdc836371accc6f67b41144e4",
+    "log_commit": "f5c5966ecab25245ec93cd302bc9d77e80f841a3",
+    "log_tree_sha": "0fed3e6801ebc751730c0aa258ad87dd6e9b2821",
     "log_verdict": "green"
   },
   "reconciliation": {
-    "run_summary_items": 3834,
-    "expected_run_items": 3834,
-    "expected_from": "3831 selected nodeids + 3 module-level collection skips",
+    "run_summary_items": 3846,
+    "expected_run_items": 3846,
+    "expected_from": "3843 selected nodeids + 3 module-level collection skips",
     "module_level_skips": 3,
     "residual": 0,
     "deselected_matches_log": true,

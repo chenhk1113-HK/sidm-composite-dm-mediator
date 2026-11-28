@@ -1,3 +1,54 @@
+## [v40.65-EuclidLensCensusRound-FrontPageRefresh-2026-11-28] - The canonical migration and the Euclid ECLIPSE lens round land in the versioned record; front pages re-issued (VERSION advanced)
+
+**VERSION advanced** `...+v40.64-LSBChannelRound5-FrontPageRefresh-2026-11-15` -> `+v40.65-EuclidLensCensusRound-FrontPageRefresh-2026-11-28`.
+Save tag `v40.65-EuclidLensCensusRound-FrontPageRefresh-2026-11-28` -> commit `f5c5966` (tree `0fed3e68`), cut on the bump commit; the full
+15-layer gate then ran on that commit and passed 15/15: pytest **3821 passed / 25 skipped /
+40 deselected** in 1459.54 s, drift **120/120 ALL CLEAR**, no leniency flag set
+(`docs/evidence/gate_run_euclid_lens_census_20261128.txt`). The README badge moved 3810 -> 3821 for the 12 selected test
+items added by the migration guard re-pinning since `4849b6f`; the census reconciles with residual
+0 (3883 collected, 3843 selected, 40 deselected, predicting 3846
+against 3846 measured).
+
+**1. Canonical migration 4.4 -> 1.2 km/s (owner decision D15, 2026-11-27; registry section 7.20).**
+The live canonical pairing is now the v19.2-E A.2 five-parameter DE fit: f_H 0.7501856343179664,
+sigma_0 0.0041536 cm2/g, sigma_peak 317.4846 cm2/g, sigma_1 1.2 km/s, v_target 28.47 km/s,
+a_slope 1.198. The Phase-44 (v19.2-D) fit is archived as superseded with its original
+live/archived labels intact. Pairing invariant sigma_eff_peak 178.6735 cm2/g unchanged (import-time
+asserted across the live pair and its archived v19.2-E twin); all eight channel verdicts unchanged;
+the standing T88.CE MAP (log Z -165.32 +- 0.081, m_chi 383 GeV, m_phi 513 MeV, g_chi 0.886,
+tension 0.74) untouched. Guards re-pinned to the three-pair structure; migration-day unfiltered
+battery 3,858 passed / 26 skipped / 0 failed.
+
+**2. Dwarf-core / convention round recorded (registry section 7.19).** v192 dsph sweep JSON carries
+particle-level input documentation plus additive halo-level keys (collapse 6/8 velocity-matched
+halo-level reading; 0/8 CB-calibrated reading); dwarf core inversion t41_v11: Fornax's ~1 kpc core
+would need 4,000-46,000 cm2/g - thousands of times above every project ceiling; the parametric core
+channel is silent on dwarf cores; the Fornax-vs-Horigome conflict stays open and stated.
+
+**3. Euclid ECLIPSE DR1 lens round recorded (registry sections 7.21-7.23).** ECLIPSE A/C full-body
+KB read (arXiv:2611.15883/2611.15888, moved to verified/); lens channels re-run under the 1.2 km/s
+curve - verdicts invariant (GGSL ratio 0.83-0.86, no k* up to 10,000x; LSB cores 0.246-0.272 kpc vs
+observed 0.42-0.95). Real-data census t41_v12: 7,980 success-consensus mass models x ECLIPSE-D
+hosts; Einstein radii 0.848" (0.605-1.285) vs paper 0.85" (0.61-1.29); photometry magnification
+8.21 (4.2-17.2) vs paper 8.1 (4.2-16.8), flux-ratio consistency 1.000 - definition matched to the
+paper exactly. Channel-24-style subhalo deficit forecast t41_v13: at canonical amplitude the
+28.47 km/s resonance lands on 3e9-1.2e10 Msun subhalos at subhalo-internal velocities and predicts
+~57% deficit of detectable subhalos against the CDM census (21% orbital-velocity reading; 97% at a
+hypothetical 10x boost). Record-only: not wired into channels.json or the ladder; zero new model
+parameters; the n_params-vs-n_channels gate intact.
+
+**4. Registry housekeeping, disclosed.** Two sections had been added under heading `7.20` on
+2026-11-27/28 (duplicate numbering). Renumbered: ECLIPSE full-body read -> 7.21, real-Euclid census
+-> 7.22, subhalo forecast -> 7.23; cross-references updated (including `see §7.20` on the Einstein
+radii row -> §7.21 and the t41_v12/v13 script docstrings).
+
+**5. Held local commits pushed this round.** `67cca7d` (level annotation + fit promotion +
+t41_v11), `dc295c4` (canonical migration), `876cf2d`/`661c3f9` (ECLIPSE full-body read +
+extractions), `cbde816` (census t41_v12), `4a369ff` (t41_v13 + photometry match), `55ea030`
+(front-page bump) and `f5c5966` (paper anchor-convention fix, the save-tag tree) - branch and
+tag pushed to `origin` 2026-11-28. ECLIPSE data directories stay gitignored (owner decision:
+stay with the CSV tables; the ~80 GB pixel-map bundles not downloaded).
+
 ## [InelasticContext-2026-11-21] - Inelastic two-state SIDM recorded as cited literature context; owner decision D14 (option 1): the elastic backbone stands, no mass splitting adopted (no VERSION change)
 
 **No VERSION change, no physics change, no channel re-run, no refit.** The version of record stays `v40.64-LSBChannelRound5-FrontPageRefresh-2026-11-15`; every headline number in `canonical_numbers.json` is untouched. The owner's `siidm.docx` intake asked whether incorporating inelastic SIDM would raise scientific plausibility; the owner chose option 1 from the tiered options offered (context-only recording), rejecting (2) adopting the inelastic extension and (3) chasing the LZ 248 keV event.

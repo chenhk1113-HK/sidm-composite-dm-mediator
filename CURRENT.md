@@ -46,8 +46,7 @@ channels. Zero new model parameters entered; the n_params-vs-n_channels gate is 
 executed; dwarf round and lens rounds kept record-only; versioned round opened 2026-11-28 with this
 VERSION advance, front-page refresh, 15-layer gate and save tag.
 
-**Certification:** (filled when this round's gate log is filed; see the filing commit's CURRENT.md
-edit and docs/evidence/).
+**Certification:** the full 15-layer gate PASSED 15/15 on the bump commit `f5c5966` (tree `0fed3e68`): pytest 3821 passed / 25 skipped / 40 deselected in 1459.54 s, drift 120/120 ALL CLEAR, no leniency flag set (`docs/evidence/gate_run_euclid_lens_census_20261128.txt`); the save tag `v40.65-EuclidLensCensusRound-FrontPageRefresh-2026-11-28` points at the bump commit; this filing commit records the raw log, the census inventory and the README badge.
 
 ---
 ## Standing: `InelasticContext-2026-11-21` — inelastic two-state SIDM recorded as literature context (owner decision D14, option 1); no VERSION change
