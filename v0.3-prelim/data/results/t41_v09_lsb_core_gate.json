@@ -381,5 +381,5 @@
     "age arms 10/12/13 Gyr; tau capped at 0.4 (parametric model validity)",
     "gamma_sigma = order1 (log first derivative) convention pinned by t41_v08 Validation E"
   ],
-  "wall_time_s": 2.7
+  "wall_time_s": 3.2
 }

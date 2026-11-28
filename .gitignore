@@ -110,3 +110,6 @@ _n24_*
 # Local tool-generated code-intelligence notes (GitNexus); host-local, not part of the record
 AGENTS.md
 CLAUDE.md
+
+# Euclid ECLIPSE Zenodo data (local only, 86 GB release; keep zips out of git)
+data/reference/eclipse/*.zip

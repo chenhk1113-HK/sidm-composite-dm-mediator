@@ -313,110 +313,110 @@
   },
   "our_model_scenarios": {
     "canonical_live": {
-      "R_GGSL": 0.8378642275123079,
+      "R_GGSL": 0.8324253852446473,
       "R_boot_16_84": [
-        0.7974,
-        0.8989
+        0.79,
+        0.897
       ],
       "n_selected_SIDM": 12,
       "sigma_eff_lens_band_cm2g_p16_p50_p84": [
-        0.000283,
-        0.000987,
-        0.001788
+        0.0004,
+        0.000892,
+        0.001474
       ],
-      "tau_ours_median": 3.6e-05
+      "tau_ours_median": 3.3e-05
     },
     "t88ce_MAP_bg": {
-      "R_GGSL": 0.8374987654637637,
+      "R_GGSL": 0.8302959101109445,
       "R_boot_16_84": [
-        0.7947,
-        0.9017
+        0.7825,
+        0.9014
       ],
       "n_selected_SIDM": 12,
       "sigma_eff_lens_band_cm2g_p16_p50_p84": [
-        0.000298,
-        0.001038,
-        0.001874
+        0.000826,
+        0.001806,
+        0.002736
       ],
-      "tau_ours_median": 3.8e-05
+      "tau_ours_median": 6.5e-05
     },
     "t88ce_p16_bg": {
-      "R_GGSL": 0.836698461494528,
+      "R_GGSL": 0.830029750029247,
       "R_boot_16_84": [
-        0.7924,
-        0.8927
+        0.7814,
+        0.8932
       ],
       "n_selected_SIDM": 12,
       "sigma_eff_lens_band_cm2g_p16_p50_p84": [
-        0.000336,
-        0.001167,
-        0.002091
+        0.000931,
+        0.00203,
+        0.003045
       ],
-      "tau_ours_median": 4.3e-05
+      "tau_ours_median": 7.3e-05
     },
     "t88ce_median_bg": {
-      "R_GGSL": 0.8316009377091397,
+      "R_GGSL": 0.8433469537630307,
       "R_boot_16_84": [
-        0.7858,
-        0.8904
-      ],
-      "n_selected_SIDM": 12,
-      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
-        0.001232,
-        0.004231,
-        0.007242
-      ],
-      "tau_ours_median": 0.000153
-    },
-    "t88ce_p84_bg": {
-      "R_GGSL": 0.8313187159775884,
-      "R_boot_16_84": [
-        0.7889,
-        0.8916
-      ],
-      "n_selected_SIDM": 12,
-      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
-        0.00153,
-        0.005248,
-        0.008952
-      ],
-      "tau_ours_median": 0.000189
-    },
-    "no_peak_nuisance": {
-      "R_GGSL": 0.8378642350486731,
-      "R_boot_16_84": [
-        0.7955,
-        0.8941
-      ],
-      "n_selected_SIDM": 12,
-      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
-        0.000283,
-        0.000967,
-        0.001625
-      ],
-      "tau_ours_median": 3.5e-05
-    },
-    "flat_peak_047_floor": {
-      "R_GGSL": 0.8476404926303871,
-      "R_boot_16_84": [
-        0.7979,
-        0.93
+        0.7914,
+        0.915
       ],
       "n_selected_SIDM": 13,
       "sigma_eff_lens_band_cm2g_p16_p50_p84": [
-        0.002556,
-        0.008757,
-        0.014849
+        0.003417,
+        0.007363,
+        0.010406
       ],
-      "tau_ours_median": 0.000316
+      "tau_ours_median": 0.000255
+    },
+    "t88ce_p84_bg": {
+      "R_GGSL": 0.8603757838848759,
+      "R_boot_16_84": [
+        0.8103,
+        0.9472
+      ],
+      "n_selected_SIDM": 14,
+      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
+        0.004243,
+        0.009133,
+        0.01285
+      ],
+      "tau_ours_median": 0.000315
+    },
+    "no_peak_nuisance": {
+      "R_GGSL": 0.8324253870409943,
+      "R_boot_16_84": [
+        0.7892,
+        0.893
+      ],
+      "n_selected_SIDM": 12,
+      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
+        0.0004,
+        0.000857,
+        0.001183
+      ],
+      "tau_ours_median": 2.9e-05
+    },
+    "flat_peak_047_floor": {
+      "R_GGSL": 0.857887453759636,
+      "R_boot_16_84": [
+        0.7977,
+        0.9573
+      ],
+      "n_selected_SIDM": 14,
+      "sigma_eff_lens_band_cm2g_p16_p50_p84": [
+        0.00709,
+        0.015238,
+        0.021277
+      ],
+      "tau_ours_median": 0.000524
     }
   },
   "required_boost_scan": {
     "k_vs_R": {
-      "10": 0.8475660848223247,
-      "100": 0.854865138250871,
-      "1000": 0.8729338681339532,
-      "10000": 0.8181340940961523
+      "10": 0.8606090919627746,
+      "100": 0.8507639417937294,
+      "1000": 0.9917999080634099,
+      "10000": 0.8036003520942069
     },
     "k_star_for_R_ge_1.43": null,
     "note": "k multiplies the whole canonical sigma_eff curve"
@@ -437,5 +437,5 @@
     "our sigma(v) treated as angle-integrated transport cross section in the v^5-f average",
     "posterior scenarios vary background amplitude only; peak amplitude held canonical"
   ],
-  "wall_time_s": 232.1
+  "wall_time_s": 252.3
 }
