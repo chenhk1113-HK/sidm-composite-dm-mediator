@@ -1,0 +1,659 @@
+{
+  "script": "t41_v14_individual_subhalo_referee",
+  "deterministic_note": "deterministic: analytic single-halo evaluation over declared arms, no RNG (no seed key per the deterministic t41 scan-family convention)",
+  "pairing": "CANONICAL PAIR (v19.2-E live) via canonical_numbers.sigma_eff_canonical",
+  "machinery": "identical Channel-24 survival form as t41_v13 (registry 7.23); internal reading = Vmax(M) (Bareyrolis+2000), orbital reading reported alongside",
+  "v_target_kms": 28.47,
+  "declared_arms": {
+    "host_M200_msun": [
+      1000000000000.0,
+      10000000000000.0,
+      100000000000000.0
+    ],
+    "r_sub_kpc": [
+      0.3,
+      0.7,
+      1.5
+    ],
+    "boost": 1.0
+  },
+  "systems": {
+    "B1938+666": {
+      "measured": {
+        "core_radius_kpc": 0.5,
+        "central_density_msun_kpc3": 25000000.0,
+        "dchi2_nfw_vs_psidm": 190.4,
+        "dchi2_sidm_vs_psidm": -2.67,
+        "bayes_factor_sidm_over_psidm": 14.44,
+        "inner_slope_gnfw_limit": "gamma < 1.6 (gNFW, Vegetti/Lagattuta); conflicting steeper estimates in literature"
+      },
+      "citation": "arXiv:2509.07808 (ApJL 991, L27), subhalo from Vegetti+2013 / Lagattuta+2017",
+      "internal_Vmax_kms": 8.83240945726964,
+      "sigma_eff_at_internal_Vmax_cm2g": 0.04279134113591936,
+      "grid": [
+        {
+          "z_sub": 0.13,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 14205230683.75288,
+          "t_evap_yr": 872057742.8856694,
+          "survival": 9.702366649626005e-07
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "orbital",
+          "v_kms": 151.7836204755219,
+          "sigma_eff_cm2g": 0.001417918709369576,
+          "host_density_msun_kpc3": 14205230683.75288,
+          "t_evap_yr": 1531454484.094925,
+          "survival": 0.0003766529850152136
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 2609124003.138284,
+          "t_evap_yr": 4747869933.488644,
+          "survival": 0.07862288250918849
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "orbital",
+          "v_kms": 151.7836204755219,
+          "sigma_eff_cm2g": 0.001417918709369576,
+          "host_density_msun_kpc3": 2609124003.138284,
+          "t_evap_yr": 8337918857.850145,
+          "survival": 0.23501267187770686
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 568209227.3501152,
+          "t_evap_yr": 21801443572.141735,
+          "survival": 0.5747448749256102
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "orbital",
+          "v_kms": 151.78362047552187,
+          "sigma_eff_cm2g": 0.0014179187093695768,
+          "host_density_msun_kpc3": 568209227.3501152,
+          "t_evap_yr": 38286362102.373116,
+          "survival": 0.7295207623594208
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 65934840120.60098,
+          "t_evap_yr": 187879145.29837915,
+          "survival": 1.2290189967872227e-28
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "orbital",
+          "v_kms": 327.0078973310981,
+          "sigma_eff_cm2g": 0.0005653507852335593,
+          "host_density_msun_kpc3": 65934840120.60098,
+          "t_evap_yr": 384093915.1873715,
+          "survival": 2.2265690485187072e-14
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 12110480838.477736,
+          "t_evap_yr": 1022897568.8467305,
+          "survival": 7.474676392798945e-06
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "orbital",
+          "v_kms": 327.0078973310981,
+          "sigma_eff_cm2g": 0.0005653507852335593,
+          "host_density_msun_kpc3": 12110480838.477736,
+          "t_evap_yr": 2091177982.6867993,
+          "survival": 0.0031075846642961017
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 2637393604.8240395,
+          "t_evap_yr": 4696978632.459478,
+          "survival": 0.07648606950920417
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "orbital",
+          "v_kms": 327.0078973310981,
+          "sigma_eff_cm2g": 0.0005653507852335593,
+          "host_density_msun_kpc3": 2637393604.8240395,
+          "t_evap_yr": 9602347879.684286,
+          "survival": 0.2843841887305825
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 306042417649.82544,
+          "t_evap_yr": 40477334.816436864,
+          "survival": 2.8262256716413958e-130
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "orbital",
+          "v_kms": 704.5171579245023,
+          "sigma_eff_cm2g": 0.00022541596232008944,
+          "host_density_msun_kpc3": 306042417649.82544,
+          "t_evap_yr": 96332040.694733,
+          "survival": 3.676754524755062e-55
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 56211872629.55978,
+          "t_evap_yr": 220376600.66726738,
+          "survival": 1.6044408274685663e-24
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "orbital",
+          "v_kms": 704.5171579245024,
+          "sigma_eff_cm2g": 0.0002254159623200894,
+          "host_density_msun_kpc3": 56211872629.55978,
+          "t_evap_yr": 524474443.78243524,
+          "survival": 1.0041995793153235e-10
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 12241696705.993015,
+          "t_evap_yr": 1011933370.4109216,
+          "survival": 6.577309425788244e-06
+        },
+        {
+          "z_sub": 0.13,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "orbital",
+          "v_kms": 704.5171579245023,
+          "sigma_eff_cm2g": 0.00022541596232008944,
+          "host_density_msun_kpc3": 12241696705.993015,
+          "t_evap_yr": 2408301017.3683257,
+          "survival": 0.006646891435125106
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 23646052138.17625,
+          "t_evap_yr": 523883705.1891582,
+          "survival": 5.2733504399110065e-06
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "orbital",
+          "v_kms": 195.83038774426984,
+          "sigma_eff_cm2g": 0.0010449281574078228,
+          "host_density_msun_kpc3": 23646052138.17625,
+          "t_evap_yr": 967616948.1675675,
+          "survival": 0.0013881967825008436
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 4343152433.542578,
+          "t_evap_yr": 2852255728.252083,
+          "survival": 0.10729694106304531
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "orbital",
+          "v_kms": 195.83038774426984,
+          "sigma_eff_cm2g": 0.0010449281574078228,
+          "host_density_msun_kpc3": 4343152433.542578,
+          "t_evap_yr": 5268136717.801199,
+          "survival": 0.2986373116372698
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 945842085.52705,
+          "t_evap_yr": 13097092629.728954,
+          "survival": 0.6150118238347916
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "orbital",
+          "v_kms": 195.83038774426984,
+          "sigma_eff_cm2g": 0.0010449281574078228,
+          "host_density_msun_kpc3": 945842085.52705,
+          "t_evap_yr": 24190423704.189182,
+          "survival": 0.7685958608995209
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 109755251563.58447,
+          "t_evap_yr": 112867322.8001959,
+          "survival": 3.1775782361897154e-25
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "orbital",
+          "v_kms": 421.9037807186496,
+          "sigma_eff_cm2g": 0.0004166324560071741,
+          "host_density_msun_kpc3": 109755251563.58447,
+          "t_evap_yr": 242681572.24599576,
+          "survival": 4.04032482456632e-12
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 20159127838.209396,
+          "t_evap_yr": 614499868.5788441,
+          "survival": 3.165082436215627e-05
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "orbital",
+          "v_kms": 421.9037807186496,
+          "sigma_eff_cm2g": 0.0004166324560071741,
+          "host_density_msun_kpc3": 20159127838.209396,
+          "t_evap_yr": 1321266337.7837543,
+          "survival": 0.008077946076166912
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 4390210062.543379,
+          "t_evap_yr": 2821683070.004897,
+          "survival": 0.10473307387390383
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "orbital",
+          "v_kms": 421.9037807186496,
+          "sigma_eff_cm2g": 0.0004166324560071741,
+          "host_density_msun_kpc3": 4390210062.543379,
+          "t_evap_yr": 6067039306.149895,
+          "survival": 0.3501520322337521
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 509438750087.89526,
+          "t_evap_yr": 24316527.56117685,
+          "survival": 1.9534554784296097e-114
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "orbital",
+          "v_kms": 908.9641410358638,
+          "sigma_eff_cm2g": 0.00016611917495761635,
+          "host_density_msun_kpc3": 509438750087.89526,
+          "t_evap_yr": 60865351.33486464,
+          "survival": 3.729448625385387e-46
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 93570382669.20526,
+          "t_evap_yr": 132389983.3886295,
+          "survival": 1.302079138355985e-21
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "orbital",
+          "v_kms": 908.9641410358638,
+          "sigma_eff_cm2g": 0.00016611917495761635,
+          "host_density_msun_kpc3": 93570382669.20526,
+          "t_evap_yr": 331378023.93426293,
+          "survival": 4.529146414469812e-09
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "internal",
+          "v_kms": 8.83240945726964,
+          "sigma_eff_cm2g": 0.04279134113591936,
+          "host_density_msun_kpc3": 20377550003.51581,
+          "t_evap_yr": 607913189.0294213,
+          "survival": 2.828994744801729e-05
+        },
+        {
+          "z_sub": 0.881,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "orbital",
+          "v_kms": 908.9641410358637,
+          "sigma_eff_cm2g": 0.00016611917495761637,
+          "host_density_msun_kpc3": 20377550003.51581,
+          "t_evap_yr": 1521633783.3716161,
+          "survival": 0.01523581831637536
+        }
+      ],
+      "survival_summary_internal": {
+        "min": 2.8262256716413958e-130,
+        "max": 0.6150118238347916
+      }
+    },
+    "PJ011646": {
+      "measured": {
+        "c200": 30.0,
+        "detection_sigma": 5.8,
+        "enclosed_mass_lt_2kpc_msun": 3570000000.0,
+        "sensitivity_floor_m200_msun": 800000000.0,
+        "profile_favored": "cuspy NFW (c200=30 consistent with stripped NFW)"
+      },
+      "citation": "arXiv:2605.21212 (Amvrosiadis+ 2026, ALMA)",
+      "internal_Vmax_kms": 46.54177322684849,
+      "sigma_eff_at_internal_Vmax_cm2g": 0.005843633196105952,
+      "grid": [
+        {
+          "z_sub": 0.555,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "internal",
+          "v_kms": 46.54177322684849,
+          "sigma_eff_cm2g": 0.005843633196105952,
+          "host_density_msun_kpc3": 19547905940.916576,
+          "t_evap_yr": 880648321.0891727,
+          "survival": 9.014037711130972e-05
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "orbital",
+          "v_kms": 178.0536507503397,
+          "sigma_eff_cm2g": 0.001171113035473521,
+          "host_density_msun_kpc3": 19547905940.916576,
+          "t_evap_yr": 1148626117.2226994,
+          "survival": 0.0007918599605374471
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "internal",
+          "v_kms": 46.54177322684849,
+          "sigma_eff_cm2g": 0.005843633196105952,
+          "host_density_msun_kpc3": 3590431703.433657,
+          "t_evap_yr": 4794640859.263274,
+          "survival": 0.18072823482520367
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "orbital",
+          "v_kms": 178.05365075033967,
+          "sigma_eff_cm2g": 0.001171113035473521,
+          "host_density_msun_kpc3": 3590431703.433657,
+          "t_evap_yr": 6253631082.656919,
+          "survival": 0.2693791566229956
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "internal",
+          "v_kms": 46.54177322684849,
+          "sigma_eff_cm2g": 0.005843633196105952,
+          "host_density_msun_kpc3": 781916237.636663,
+          "t_evap_yr": 22016208027.229324,
+          "survival": 0.6889643890491141
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 1000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "orbital",
+          "v_kms": 178.05365075033967,
+          "sigma_eff_cm2g": 0.001171113035473521,
+          "host_density_msun_kpc3": 781916237.636663,
+          "t_evap_yr": 28715652930.5675,
+          "survival": 0.7515293314803411
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "internal",
+          "v_kms": 46.54177322684849,
+          "sigma_eff_cm2g": 0.005843633196105952,
+          "host_density_msun_kpc3": 90733341935.87129,
+          "t_evap_yr": 189729929.26728502,
+          "survival": 1.676482096083827e-19
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "orbital",
+          "v_kms": 383.60496186335337,
+          "sigma_eff_cm2g": 0.0004669447337334206,
+          "host_density_msun_kpc3": 90733341935.87129,
+          "t_evap_yr": 288079278.24983245,
+          "survival": 4.3085326489176845e-13
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "internal",
+          "v_kms": 46.54177322684849,
+          "sigma_eff_cm2g": 0.005843633196105952,
+          "host_density_msun_kpc3": 16665307702.506973,
+          "t_evap_yr": 1032974059.3441074,
+          "survival": 0.00035597558282825817
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "orbital",
+          "v_kms": 383.60496186335337,
+          "sigma_eff_cm2g": 0.0004669447337334206,
+          "host_density_msun_kpc3": 16665307702.506973,
+          "t_evap_yr": 1568431626.0268652,
+          "survival": 0.00535493714358501
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "internal",
+          "v_kms": 46.54177322684849,
+          "sigma_eff_cm2g": 0.005843633196105952,
+          "host_density_msun_kpc3": 3629333677.434851,
+          "t_evap_yr": 4743248231.682127,
+          "survival": 0.1774091261754289
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 10000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "orbital",
+          "v_kms": 383.60496186335337,
+          "sigma_eff_cm2g": 0.0004669447337334206,
+          "host_density_msun_kpc3": 3629333677.434851,
+          "t_evap_yr": 7201981956.245811,
+          "survival": 0.32016450004955194
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "internal",
+          "v_kms": 46.54177322684849,
+          "sigma_eff_cm2g": 0.005843633196105952,
+          "host_density_msun_kpc3": 421146866765.9102,
+          "t_evap_yr": 40876074.13507345,
+          "survival": 7.101983869930778e-88
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 0.3,
+          "reading": "orbital",
+          "v_kms": 826.4518371067663,
+          "sigma_eff_cm2g": 0.00018617962379115279,
+          "host_density_msun_kpc3": 421146866765.9102,
+          "t_evap_yr": 72251248.0889846,
+          "survival": 4.963086567032145e-50
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "internal",
+          "v_kms": 46.54177322684849,
+          "sigma_eff_cm2g": 0.005843633196105952,
+          "host_density_msun_kpc3": 77353506140.6774,
+          "t_evap_yr": 222547514.7353999,
+          "survival": 9.842616269669222e-17
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 0.7,
+          "reading": "orbital",
+          "v_kms": 826.4518371067663,
+          "sigma_eff_cm2g": 0.00018617962379115279,
+          "host_density_msun_kpc3": 77353506140.6774,
+          "t_evap_yr": 393367906.26224935,
+          "survival": 8.792607500136761e-10
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "internal",
+          "v_kms": 46.54177322684849,
+          "sigma_eff_cm2g": 0.005843633196105952,
+          "host_density_msun_kpc3": 16845874670.636408,
+          "t_evap_yr": 1021901853.3768365,
+          "survival": 0.0003266293354259877
+        },
+        {
+          "z_sub": 0.555,
+          "host_M200": 100000000000000.0,
+          "r_sub_kpc": 1.5,
+          "reading": "orbital",
+          "v_kms": 826.4518371067663,
+          "sigma_eff_cm2g": 0.00018617962379115279,
+          "host_density_msun_kpc3": 16845874670.636408,
+          "t_evap_yr": 1806281202.224615,
+          "survival": 0.010661788768156674
+        }
+      ],
+      "survival_summary_internal": {
+        "min": 7.101983869930778e-88,
+        "max": 0.6889643890491141
+      }
+    }
+  },
+  "verdict_notes": [
+    "Core physics face (B1938+666): an independent team's non-parametric reconstruction of a 1.9e8 Msun subhalo finds a kpc-scale core and prefers SIDM over CDM (NFW disfavored by dchi2 ~ 190); the canonical internal-velocity sigma_eff at this mass sits on the resonance plateau, i.e. the model predicts a cored subhalo -- consistent with the measurement.",
+    "Survival face (both systems): under the Channel-24 form at canonical amplitude, subhalos held at sub-kpc radii in galaxy-mass hosts evaporate on << age-of-universe timescales across all declared arms -- the two real detections (1.9e8 at B1938, 2.78e10 at PJ011646, 5.8 sigma) sit in tension with the crude lens-plane survival estimate.",
+    "Escape routes, all declared, none adjudicated: (1) the Channel-24 form ignores subhalo self-binding (mass enters only through sigma_eff(v)); (2) isothermal host extrapolation to sub-kpc radii overstates rho_host; (3) B1938 subhalo redshift is open (z=0.13 foreground line-of-sight candidate removes the dense-host environment entirely); (4) PJ011646 host mass is unmodelled in the paper.",
+    "This pilot is record-only: it identifies where the model must be sharpened before any likelihood wiring (n_params-vs-n_channels gate: these two systems would be genuine new independent channels, but the survival estimator must be fixed first)."
+  ]
+}
