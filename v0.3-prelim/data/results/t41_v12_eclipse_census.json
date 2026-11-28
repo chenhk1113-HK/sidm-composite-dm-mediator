@@ -91,7 +91,29 @@
       "mu_gt60_count": 92
     },
     "magnification_gt_60_count": 2,
-    "magnification_note": "mass_magnification here is the lens_mass.csv derived-summary value, NOT the paper Fig.14 total source magnification (ratio of lensed to intrinsic VIS flux); median 3.3 vs paper 8.1 and mu>60 count 2 vs 92 are definition differences, not contradictions -- definition match would require the pixelised source flux summaries (photometry.csv, not loaded here)"
+    "magnification_note": "mass_magnification here is the lens_mass.csv derived-summary value, NOT the paper Fig.14 total source magnification; the paper definition is computed separately in sc_photometry_vis from photometry.csv (VIS band)"
+  },
+  "sc_photometry_vis": {
+    "n_systems": 7976,
+    "magnification_definition": "per-system median over modelling runs of magnification_max_lh (lensed/unlensed VIS source flux ratio), the paper's Fig.14 definition",
+    "magnification": {
+      "n": 7976,
+      "median": 8.2065,
+      "p16": 4.2476,
+      "p84": 17.2446,
+      "p1": 1.7049,
+      "p99": 74.8581
+    },
+    "magnification_gt_60_count": 105,
+    "paper_reference": {
+      "mu_median": 8.1,
+      "mu_16_84": [
+        4.2,
+        16.8
+      ],
+      "mu_gt60_count": 92
+    },
+    "flux_ratio_column_consistency_median": 7.015
   },
   "eclipse_d_matched_sc": 7980,
   "sc_host_distributions": {

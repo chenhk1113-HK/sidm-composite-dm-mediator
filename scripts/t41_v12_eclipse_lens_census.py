@@ -28,6 +28,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 ECL = REPO / "data" / "reference" / "eclipse"
 MASTER = ECL / "ECLIPSE_lens_models/csv_release/dr1_catalogue_v5_full/csv/dr1_catalogue_15072_master.csv"
+PHOTOMETRY = ECL / "ECLIPSE_lens_models/csv_release/dr1_catalogue_v5_full/csv/photometry.csv"
 OBJCAT = ECL / "ECLIPSE_object_catalogue/ECLIPSE_object_catalogue.csv"
 ECLD_KEY = ECL / "eclipse_dr1_catalogue_key_v20261103.csv"
 OUT_JSON = REPO / "v0.3-prelim" / "data" / "results" / "t41_v12_eclipse_census.json"
@@ -141,13 +142,40 @@ def main():
                             "mu_gt60_count": 92},
         "magnification_gt_60_count": sum(1 for x in mu if x is not None and x > 60),
         "magnification_note": ("mass_magnification here is the lens_mass.csv derived-summary value, NOT the "
-                               "paper Fig.14 total source magnification (ratio of lensed to intrinsic VIS flux); "
-                               "median 3.3 vs paper 8.1 and mu>60 count 2 vs 92 are definition differences, "
-                               "not contradictions -- definition match would require the pixelised source flux "
-                               "summaries (photometry.csv, not loaded here)"),
+                               "paper Fig.14 total source magnification; the paper definition is computed "
+                               "separately in sc_photometry_vis from photometry.csv (VIS band)"),
     }
 
-    # ------------------------------------------------------------------ ECLIPSE-D
+    # ---------------------------------------------------------------- ECLIPSE photometry (paper magnification definition)
+    # photometry.csv rows: unique_identifier, waveband, lensed_source_flux,
+    # source_flux (unlensed), magnification. Paper Fig.14 uses the VIS band.
+    vis_mag = {}          # uid -> list of max-lh magnifications across runs
+    vis_ratio = []        # consistency: lensed/unlensed flux ratio vs magnification column
+    with open(PHOTOMETRY, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if (r.get("waveband") or "").strip() != "vis":
+                continue
+            uid = (r.get("unique_identifier") or "").strip()
+            m = fnum(r, "magnification_max_lh")
+            if uid and m is not None and m > 0:
+                vis_mag.setdefault(uid, []).append(m)
+            ls, us = fnum(r, "lensed_source_flux_max_lh"), fnum(r, "source_flux_max_lh")
+            if ls and us and us > 0:
+                vis_ratio.append(ls / us)
+    sc_uids = {(r.get("unique_identifier") or "").strip() for r in sc_rows}
+    vis_sc = [statistics.median(v) for uid, v in vis_mag.items() if uid in sc_uids]
+    out["sc_photometry_vis"] = {
+        "n_systems": len(vis_sc),
+        "magnification_definition": "per-system median over modelling runs of magnification_max_lh "
+                                    "(lensed/unlensed VIS source flux ratio), the paper's Fig.14 definition",
+        "magnification": dist(vis_sc),
+        "magnification_gt_60_count": sum(1 for x in vis_sc if x > 60),
+        "paper_reference": {"mu_median": 8.1, "mu_16_84": [4.2, 16.8], "mu_gt60_count": 92},
+        "flux_ratio_column_consistency_median": round(pct([x for x in vis_ratio if x > 0], 50), 3)
+                                                if vis_ratio else None,
+    }
+
+    # ---------------------------------------------------------------- ECLIPSE-D
     ecl_d = {}
     with open(ECLD_KEY, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
