@@ -5,7 +5,7 @@
 > 2026-10-01 (tag `v19.2-C-milestone-R71`, commit `c486782`): DD section finalized after **12 review rounds** (R60 → R71).
 > Hierarchy constraint **g_N/g_χ < 3 × 10⁻¹¹** (R57) + **α_χ ~ 6.8 × 10⁻⁷** (R58) + **5 UV no-go theorems** (1 general theorem from Chu+ 2019 p-wave literature + 4 ruled-out completions) + **§2.7 Ohana+ consistency at 0.16 dex** + **Mace+ ~7× deficit** at v=28 (R39) + **standing_numbers.json infrastructure**.
 
-> **Current version of record (2026-11-15): `v40.64-LSBChannelRound5-FrontPageRefresh-2026-11-15`.** This page
+> **Current version of record (2026-11-28): `v40.65-EuclidLensCensusRound-FrontPageRefresh-2026-11-28`.** This page
 > explains the v19.2-C milestone below; the standing record has moved on by three rounds. In plain words, what
 > changed since: **(1)** a faint disk galaxy, NGC 5963, caps how strongly dark matter may interact — that cap
 > (Channel 14) is now part of the production constraint ladder, and it pulls the favoured interaction strength
@@ -15,7 +15,7 @@
 > sampler seeds; **(3)** a published paper claiming faint galaxies *require* ~0.1 cm²/g was audited and found to
 > print core-formation times 10³ below what its own equations give, so it is cited only as a caution about how
 > such timings are done; **(4)** the old 0.68 cm²/g figure some older documents quoted is retired — it came from
-> a run with no recorded seed and a superseded dSph channel. See [`CURRENT.md`](../CURRENT.md) and the repo front
+> a run with no recorded seed and a superseded dSph channel; **(5)** the model's resonance was tightened — the narrow 1.2 km/s-wide peak at 28.47 km/s became the live canonical and the 4.4 km/s description was archived (nothing measured changed: both descriptions imply the same effective physics); and **(6)** a first check against real Euclid strong-lensing data was recorded — in the mass range Euclid can see around heavy galaxies, the model predicts roughly half the small dark clumps standard physics expects, a testable shortfall recorded as a forecast only. See [`CURRENT.md`](../CURRENT.md) and the repo front
 > page [`README.md`](../README.md) for the live record.
 
 **Pairing declaration (findings F26/F33; canonical migration 2026-11-27):** this document quotes amplitudes in two pairings. The LIVE canonical pair is f_H = 0.7501856343179664 with σ_0 = 0.004153567626359954 cm²/g and σ_peak = 317.4846029028654 cm²/g (v19.2-E A.2 5-parameter DE fit: σ_1 = 1.2 km/s, v_target = 28.47 km/s, a_slope = 1.198). The ARCHIVED pair is f_H = 0.297 with σ_0 = 0.0265 cm²/g and σ_peak = 2025.57 cm²/g. Both pairs give the same halo-level σ_eff = f_H² × (σ/m) = 178.6735 cm²/g at the 28.47 km/s resonance, so no effective prediction changes under the pairing. Unless a sentence says otherwise, unlabelled amplitudes in this document default to the LIVE canonical pairing. The Phase-44 (v19.2-D) amplitudes σ_0 = 0.052 / σ_peak = 174.0 (archived pairing) and 0.008150396851725193 / 27.272481773080454 (live pairing), with σ_1 = 4.4 km/s and v_target = 29.4 km/s, were canonical until 2026-11-27 and are ARCHIVED as superseded by owner decision (registry §7.20); D-era amplitude quotes still standing in body text below refer to that superseded fit pending the versioned-round rewrite. Sources: scripts/constants.py, v0.3-prelim/data/results/canonical_numbers.json, v0.3-prelim/data/results/fH_pairing_registry.json.

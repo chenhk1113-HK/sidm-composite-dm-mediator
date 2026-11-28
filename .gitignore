@@ -112,4 +112,4 @@ AGENTS.md
 CLAUDE.md
 
 # Euclid ECLIPSE Zenodo data (local only, 86 GB release; keep zips out of git)
-data/reference/eclipse/*.zip
+data/reference/eclipse/

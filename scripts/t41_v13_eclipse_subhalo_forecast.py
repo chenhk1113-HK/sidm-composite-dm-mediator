@@ -6,7 +6,7 @@
 
 Record-only forecast; NOT wired into the ladder, channels.json, or any paper claim
 (n_params-vs-n_channels gate: zero new model parameters; all census assumptions are
-declared arms, not fits). Builds on t41_v12 (registry 7.21).
+declared arms, not fits). Builds on t41_v12 (registry 7.22).
 
 What is REAL data here (all from the released ECLIPSE-C model tables + ECLIPSE-D):
   - per-lens effective Einstein radius theta_E (7,980 SC systems)

@@ -63,13 +63,13 @@ message: >-
   (R7 closure: nlive=2000 (Nc,Nf) scan via 7-way parallel background
   runner, scan converged); T71.2 (R16 closure: ksfr_mask_max_at_runtime
   field + config_hash field, 575/0/6 tests); T71.1 (R15 closure:
-  inelastic + nlive=2000 + KSFR mask extension confound found). The KIV
+  inelastic + nlive=2000 + KSFR mask extension confound found). v40.65 round (2026-11-28): live canonical pairing migrated to the v19.2-E A.2 fit (sigma_1 1.2 km/s at v_target 28.47 km/s, a_slope 1.198; sigma_peak 317.48 cm2/g; sigma_eff_peak 178.6735 cm2/g pairing-invariant; Phase-44 fit archived; registry section 7.20); Euclid ECLIPSE DR1 lens round recorded - ECLIPSE A/C full-body KB read (arXiv:2611.15883/2611.15888), real 7980-lens census t41_v12 with the magnification definition matched to the paper, Channel-24-style subhalo deficit forecast t41_v13 (canonical 28.47 km/s resonance predicts ~57% deficit of detectable subhalos in the 3e9-1.2e10 Msun band; record-only, not a likelihood channel). The KIV
   cron 080d2f590251 (registered 2026-09-02) re-checks the LZ paper on
   2026-11-01 (60 days after the LZ announcement).
 title: "sidm-composite-dm-mediator"
 type: software
-version: 0.4-prelim+v40.64-LSBChannelRound5-FrontPageRefresh-2026-11-15
-date-released: 2026-11-15
+version: 0.4-prelim+v40.65-EuclidLensCensusRound-FrontPageRefresh-2026-11-28
+date-released: 2026-11-28
 authors:
   - family-names: Lam
     given-names: K.

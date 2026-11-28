@@ -1,20 +1,20 @@
 {
   "generated_by": "scripts/seed_interval_audit.py",
-  "generated_at": "2026-11-27T15:56:58+00:00",
+  "generated_at": "2026-11-28T10:38:30+00:00",
   "conduct_date": "2026-11-11",
   "counts": {
-    "total": 490,
-    "stochastic": 191,
-    "seed": 15,
-    "interval": 146,
-    "both": 13,
+    "total": 493,
+    "stochastic": 192,
+    "seed": 16,
+    "interval": 147,
+    "both": 14,
     "legacy_gap": 178,
     "forward_violation": 0,
     "allowlisted_nonresult": 2,
     "corrupt": 1,
     "corrupt_allowlisted": 1,
     "date_from_artifact": 89,
-    "date_from_git": 398,
+    "date_from_git": 401,
     "date_from_mtime": 3
   },
   "forward_rule_violations": [],
@@ -1316,7 +1316,14 @@
       "file": "t41_v08_lensggsl_channel_draft.json",
       "seed": true,
       "interval": true,
-      "run_date": "2026-11-27",
+      "run_date": "2026-11-28",
+      "date_basis": "git commit date"
+    },
+    {
+      "file": "t41_v08_lensggsl_channel_draft_pre_canon12.json",
+      "seed": true,
+      "interval": true,
+      "run_date": "2026-11-28",
       "date_basis": "git commit date"
     },
     {

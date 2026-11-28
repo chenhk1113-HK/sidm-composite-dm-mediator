@@ -894,7 +894,7 @@ KB entry: `docs/papers/to_verify/2305.13358_lim_2025_normalizing_flows_gaia_dr3.
 |---|---|---|
 | DR1-Foundation released 2026-11-12, 20 accompanying papers | VERIFIED | ESA release page; DR1 coverage (techtimes); arXiv submission dates 2026-11-11/12 |
 | "~15,000 strong-lens candidates" | VERIFIED, exact: **15,072** (6073 grade A + 8999 grade B; +9010 grade C published) | arXiv:2611.15883 abstract |
-| Grades A/B/C; automated models; Einstein radii | VERIFIED (body-verified 2026-11-28, see §7.20) | arXiv:2611.15883 / 2611.15888 full bodies |
+| Grades A/B/C; automated models; Einstein radii | VERIFIED (body-verified 2026-11-28, see §7.21) | arXiv:2611.15883 / 2611.15888 full bodies |
 | "~84 double-source-plane candidates" | VERIFIED, exact: **84 candidate double-source-plane lenses**; also >1000 candidate disc lenses | arXiv:2611.15883 abstract |
 | "No DR1 paper yet reports SIDM sigma/m limits or sigma(v) constraints" | NO COUNTEREXAMPLE FOUND (searched astro-ph.CO Euclid-lens titles through 2026-11-24); stated as searched-and-not-found, not proven absent | arXiv API search 2026-11-26 |
 | "15 low-surface-brightness / resolved stellar systems" | **UNVERIFIED** — not checked this round (marginal relevance) | — |
@@ -1004,7 +1004,7 @@ Known numbers for drift-guard purposes: sigma_eff live-pair at sweep V_max_nfw �
 
 **Held for the versioned round (per owner decision a):** paper body numbers still quote D-era amplitudes under explicit superseded/ARCHIVED labels (e.g. the fenced v19.2-F formula and its 27.27... live-pair equivalent); ladder re-pinning; 4,098-lens and Channel 24/25 re-reads under the E curve. Half-paired states (live f_H x archived amplitudes across fits) are import-time and test-time failures by construction.
 
-## 7.20 ECLIPSE A/C FULL-BODY READ + LENS-CHANNEL RE-RUN UNDER 1.2 km/s CANONICAL (2026-11-28 — owner: "Do these two steps")
+## 7.21 ECLIPSE A/C FULL-BODY READ + LENS-CHANNEL RE-RUN UNDER 1.2 km/s CANONICAL (2026-11-28 — owner: "Do these two steps")
 
 **Step 1 — full-body read of the two Euclid papers (done).** `pdftotext -layout` extractions in `docs/papers/to_verify/_extracted_text_20261126/` (2611.15883: 196 KB/1877 lines; 2611.15888: 223 KB/2022 lines); read end-to-end (§1-§10 A; §1-§9 + App. A-B incl. prior tables C). KB summaries rewritten with body-verified facts and **moved to `docs/papers/verified/` with their PDFs** — §7.15's "abstract-level only" caveat is retired.
 
@@ -1019,7 +1019,7 @@ Known numbers for drift-guard purposes: sigma_eff live-pair at sweep V_max_nfw �
 
 **Consequence for a real Euclid lens test (body-verified, replaces the earlier speculation):** the released ECLIPSE-C models are fixed-isothermal, so the catalogue **as released cannot perform a SIDM core-vs-cusp test**; it CAN supply (i) the 7980-system Einstein-radius/arc census as the observable base for a Channel 24/25-style subhalo forecast on real Euclid data, and (ii) <kappa>/deflection maps for map-level proxies. A core-vs-cusp or free-slope test would require remodelling individual lenses — explicitly future work per the paper, with a PSF caveat and a request to contact SL-SWG first. Both lens channels remain **record-only negative** at canonical amplitude; the 1.2 km/s migration did not open them.
 
-## 7.21 REAL-EUCLID LENS CENSUS t41_v12 (2026-11-28 — owner: "1. do it, 2 stay csv, 3 hold for now")
+## 7.22 REAL-EUCLID LENS CENSUS t41_v12 (2026-11-28 — owner: "1. do it, 2 stay csv, 3 hold for now")
 
 **Data pipeline.** Zenodo lens-model release `dr1_catalogue_v5_full` (snapshot cutoff 2026-10-29) unpacked: `catalogue_csvs.zip` sha256 verified against SHA256SUMS (93bd2f94...61665); 11 CSV tables extracted to `data/reference/eclipse/ECLIPSE_lens_models/csv_release/` (master 15,072 rows; lens_mass 14,984; source_sersic 14,968). Object catalogue + ECLIPSE-D physical-properties zips also unpacked (ECLIPSE-D read via its key CSV; FITS present for later). Parts zips (per-lens FITS incl. kappa maps) NOT downloaded per owner decision — CSVs only.
 
@@ -1033,7 +1033,7 @@ Known numbers for drift-guard purposes: sigma_eff live-pair at sweep V_max_nfw �
 
 **Guards:** seed_interval_audit PASS (determinism declared; no sampler-evidence keys — first draft's `"seed": None` key was itself flagged as sampler evidence; removed per the deterministic t41 scan-family convention); drift_guard clean; targeted pairing/repro/taxonomy tests 48 passed; full pytest rerun in progress same day. Data dirs gitignored (zips), extracted CSVs local-only pending a decision on committing tables.
 
-## 7.22 CHANNEL-24-STYLE SUBHALO FORECAST ON THE REAL ECLIPSE CENSUS t41_v13 (2026-11-28 — owner: "do 1 and 2")
+## 7.23 CHANNEL-24-STYLE SUBHALO FORECAST ON THE REAL ECLIPSE CENSUS t41_v13 (2026-11-28 — owner: "do 1 and 2")
 
 **Script:** `scripts/t41_v13_eclipse_subhalo_forecast.py` (PAIRING: CANONICAL PAIR header; binds canonical pair ONLY through `canonical_numbers.sigma_eff_canonical`; registry classifier by design does not list function imports, only amplitude constant names — consistent with t41_v12). **Output:** `v0.3-prelim/data/results/t41_v13_eclipse_subhalo_forecast.json` (deterministic; `deterministic_note` present, no seed/sampler keys). Record-only; zero new model parameters; not wired into the ladder (n_params-vs-n_channels gate intact).
 

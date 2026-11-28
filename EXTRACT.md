@@ -1,13 +1,13 @@
 # EXTRACT — sidm-composite-dm-mediator
 
-**Snapshot: physics record as audited 2026-09-06 (v0.4-prelim + T89) · project state refreshed 2026-11-15 (v40.64) · ~2,550 words**
+**Snapshot: physics record as audited 2026-09-06 (v0.4-prelim + T89) · project state refreshed 2026-11-28 (v40.65) · ~2,550 words**
 
 **Pairing declaration (findings F26/F33; canonical migration 2026-11-27):** this document quotes amplitudes in two pairings. The LIVE canonical pair is f_H = 0.7501856343179664 with σ_0 = 0.004153567626359954 cm²/g and σ_peak = 317.4846029028654 cm²/g (v19.2-E A.2 5-parameter DE fit: σ_1 = 1.2 km/s, v_target = 28.47 km/s, a_slope = 1.198). The ARCHIVED pair is f_H = 0.297 with σ_0 = 0.0265 cm²/g and σ_peak = 2025.57 cm²/g. Both pairs give the same halo-level σ_eff = f_H² × (σ/m) = 178.6735 cm²/g at the 28.47 km/s resonance, so no effective prediction changes under the pairing. Unless a sentence says otherwise, unlabelled amplitudes in this document default to the LIVE canonical pairing. The Phase-44 (v19.2-D) amplitudes σ_0 = 0.052 / σ_peak = 174.0 (archived pairing) and 0.008150396851725193 / 27.272481773080454 (live pairing), with σ_1 = 4.4 km/s and v_target = 29.4 km/s, were canonical until 2026-11-27 and are ARCHIVED as superseded by owner decision (registry §7.20); D-era amplitude quotes still standing in body text below refer to that superseded fit pending the versioned-round rewrite. Sources: scripts/constants.py, v0.3-prelim/data/results/canonical_numbers.json, v0.3-prelim/data/results/fH_pairing_registry.json.
 
-## Project state — 2026-11-15
+## Project state — 2026-11-28
 
-**Active branch:** `wip/v19.2-F-init`, pushed to `origin` 2026-11-15 (version of record
-`v40.64-LSBChannelRound5-FrontPageRefresh-2026-11-15`; save tags `v19.2-F-RecordSave-2026-11-15` → `c0adf38`,
+**Active branch:** `wip/v19.2-F-init`, pushed to `origin` 2026-11-28 (version of record
+`v40.65-EuclidLensCensusRound-FrontPageRefresh-2026-11-28`; save tags `v19.2-F-RecordSave-2026-11-21` → `309cf21` and `v19.2-F-RecordSave-2026-11-15` → `c0adf38`,
 previously `-2026-11-11` → `dffbf11`, `-2026-11-10` → `4098d01`, numeric `v19.2-F-RecordSave-v1.18`).
 **Verification:** 15-layer pre-tag gate, **15/15 PASS** — on `4849b6f` (tree `c7811b2`, the F49 certification-hash-guard round) pytest 3810 passed / 24 skipped / 40 deselected in 1290.99 s, drift 120/120 ALL CLEAR, no leniency flag set (`docs/evidence/gate_run_f49_hash_guard_20261118.txt`); previous certification on `cbcdba1` (tree `f4d4584`, T215 wall-time measurement round) 3789 / 24 / 40 in 1358.85 s (`docs/evidence/gate_run_t215_measurement_20261117.txt`); earlier certification on `d9dd729` (tree `ac8b6be`, data-vendoring and census round) 3787 / 24 / 40 in 1304.03 s (`docs/evidence/gate_run_vendoring_census_final_20261116.txt`); the badge re-derivation run (`ce7ce4a`, 3781 / 25 / 40 in 1558.05 s, `T82_README_DRIFT_LENIENT=1` recorded) is `docs/evidence/gate_run_vendoring_census_transition_20261116.txt`, and the round's two red runs (`6b9c603`, 3 guard defects; `d8f1845`, 2 failures inside the census guard, finding F44) are `docs/evidence/gate_run_vendoring_census_20261116.txt` and `docs/evidence/gate_run_vendoring_census_strict_red_20261116.txt`; the certification before that is `docs/evidence/gate_run_f39_bootstrap_20261116.txt`;
 previous certification on `37a00f7` (badge-guard repair round) 3709 / 25 / 40 (`gate_run_repair_final_20261115.txt`);

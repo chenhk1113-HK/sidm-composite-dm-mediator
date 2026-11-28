@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """t41_v12 — Euclid ECLIPSE real-sample lens census (record-only).
 
-Consumes the locally downloaded ECLIPSE DR1 releases (see registry 7.20):
+Consumes the locally downloaded ECLIPSE DR1 releases (see registry section 7.21):
   - ECLIPSE object catalogue  (26,662 objects, grades, DESI spec-z column)
   - ECLIPSE-C model snapshot  dr1_catalogue_v5_full/csv/ (15,072 modelled rows)
   - ECLIPSE-D lens photometry (lens photo-z, stellar mass, consensus labels)
