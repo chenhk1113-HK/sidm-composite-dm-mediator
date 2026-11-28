@@ -1,0 +1,194 @@
+{
+  "script": "t41_v12_eclipse_lens_census",
+  "deterministic_note": "deterministic: pure table statistics, no RNG (no seed key per the deterministic t41 scan-family convention)",
+  "snapshot": "dr1_catalogue_v5_full (cutoff 2026-10-29T13:31:28Z)",
+  "cosmology": "Planck18 (astropy)",
+  "master_rows": 15072,
+  "grade_counts_master": {
+    "A": 6073,
+    "B": 8999
+  },
+  "inspection_consensus75_counts": {
+    "No Consensus": 4417,
+    "Unsure If Lens": 130,
+    "Multi Galaxy Lens": 702,
+    "Failure": 1741,
+    "Success": 7980,
+    "": 83,
+    "Double Source Plane Lens": 19
+  },
+  "paper_comparison_counts": {
+    "master_rows_vs_paper_AB": [
+      15072,
+      15072
+    ],
+    "gradeA_master_vs_paper": [
+      6073,
+      6073
+    ],
+    "gradeB_master_vs_paper": [
+      8999,
+      8999
+    ],
+    "sc_total_vs_paper": [
+      7980,
+      7980
+    ],
+    "sc_A_vs_paper": [
+      4098,
+      4098
+    ],
+    "sc_B_vs_paper": [
+      3882,
+      3882
+    ],
+    "note": "snapshot cutoff 2026-10-29 predates the paper's final classification round; small offsets expected"
+  },
+  "sc_distributions": {
+    "effective_einstein_radius_arcsec": {
+      "n": 7980,
+      "median": 0.8479,
+      "p16": 0.6052,
+      "p84": 1.285,
+      "p1": 0.4217,
+      "p99": 2.3162
+    },
+    "sie_einstein_radius_arcsec": {
+      "n": 7980,
+      "median": 0.8747,
+      "p16": 0.6247,
+      "p84": 1.3066,
+      "p1": 0.4325,
+      "p99": 2.3273
+    },
+    "magnification": {
+      "n": 7980,
+      "median": 3.2777,
+      "p16": 2.487,
+      "p84": 4.5197,
+      "p1": 1.8236,
+      "p99": 7.6511
+    },
+    "external_shear_magnitude": {
+      "n": 7980,
+      "median": 0.1038,
+      "p16": 0.0474,
+      "p84": 0.1886,
+      "p1": 0.0106,
+      "p99": 0.3099
+    },
+    "paper_reference": {
+      "theta_eff_median": 0.85,
+      "theta_eff_16_84": [
+        0.61,
+        1.29
+      ],
+      "mu_median": 8.1,
+      "mu_16_84": [
+        4.2,
+        16.8
+      ],
+      "mu_gt60_count": 92
+    },
+    "magnification_gt_60_count": 2,
+    "magnification_note": "mass_magnification here is the lens_mass.csv derived-summary value, NOT the paper Fig.14 total source magnification (ratio of lensed to intrinsic VIS flux); median 3.3 vs paper 8.1 and mu>60 count 2 vs 92 are definition differences, not contradictions -- definition match would require the pixelised source flux summaries (photometry.csv, not loaded here)"
+  },
+  "eclipse_d_matched_sc": 7980,
+  "sc_host_distributions": {
+    "lens_photometric_z": {
+      "n": 7678,
+      "median": 0.71,
+      "p16": 0.39,
+      "p84": 1.05,
+      "p1": 0.18,
+      "p99": 1.5123
+    },
+    "log10_stellar_mass": {
+      "n": 7678,
+      "median": 11.3857,
+      "p16": 11.052,
+      "p84": 11.6714,
+      "p1": 9.9206,
+      "p99": 11.96
+    },
+    "paper_reference": {
+      "z_median": 0.68,
+      "log_mstar_median": 11.39,
+      "log_mstar_16_84": [
+        11.1,
+        11.71
+      ]
+    },
+    "spearman_zl_vs_logmstar": 0.322
+  },
+  "physical_census_zs_arms": {
+    "1.0": {
+      "n": 5692,
+      "theta_E_kpc": {
+        "n": 5692,
+        "median": 5.8384,
+        "p16": 4.0815,
+        "p84": 8.5178,
+        "p1": 2.1534,
+        "p99": 15.3255
+      },
+      "M_enclosed_thetaE_msun": {
+        "n": 5692,
+        "median": 229714834963.7333,
+        "p16": 102033494100.6487,
+        "p84": 546336244463.6077,
+        "p1": 32570397553.1074,
+        "p99": 1881389127705.1096
+      },
+      "one_percent_of_enclosed_mass_msun": 2297148349.64
+    },
+    "1.5": {
+      "n": 7558,
+      "theta_E_kpc": {
+        "n": 7558,
+        "median": 5.9092,
+        "p16": 4.2536,
+        "p84": 8.5287,
+        "p1": 2.28,
+        "p99": 15.727
+      },
+      "M_enclosed_thetaE_msun": {
+        "n": 7558,
+        "median": 157545499336.4128,
+        "p16": 81628970934.8715,
+        "p84": 333726420553.3898,
+        "p1": 32620511437.3963,
+        "p99": 1093094502983.6176
+      },
+      "one_percent_of_enclosed_mass_msun": 1575454993.36
+    },
+    "2.0": {
+      "n": 7676,
+      "theta_E_kpc": {
+        "n": 7676,
+        "median": 5.898,
+        "p16": 4.2502,
+        "p84": 8.5097,
+        "p1": 2.2804,
+        "p99": 15.6753
+      },
+      "M_enclosed_thetaE_msun": {
+        "n": 7676,
+        "median": 129824282377.8089,
+        "p16": 68466163459.9352,
+        "p84": 271679100679.0104,
+        "p1": 30883770112.6329,
+        "p99": 897575290118.176
+      },
+      "one_percent_of_enclosed_mass_msun": 1298242823.78
+    }
+  },
+  "physical_census_limits_declared": [
+    "z_source per system is NOT released in these CSVs: fixed arms 1.0/1.5/2.0 (arms with z_s <= z_l + 0.05 skipped per system)",
+    "M(<theta_E) = pi R_E^2 Sigma_cr is exact for a singular isothermal sphere; released models are SIE+shear (good at population level, not per-lens precision)",
+    "lens z is photometric (ECLIPSE-D median phz), not spectroscopic",
+    "snapshot 2026-10-29 predates the paper's final classification (paper 7980 SC vs snapshot label counts)",
+    "no SIDM quantity is computed here; census is the observable base only"
+  ],
+  "object_catalogue_desi_specz_rows": 371
+}
