@@ -351,5 +351,5 @@
   },
   "pairing_k_legacy_to_canonical": 0.15673840099471523,
   "pairing_rule": "Every module publishes exactly one pairing through what it imports. An archived-pair module binds archived-looking names and carries the '# PAIRING: ARCHIVED PAIR' declaration; a canonical-pair module imports the live amplitudes with f_H = 0.7501856343179664. sigma_eff = f_H^2 * sigma/m is identical between the pairs, so the choice decides which number is the particle-level cross section, not any halo-level prediction.",
-  "generated_utc": "2026-11-28T17:23:38+00:00"
+  "generated_utc": "2026-11-29T02:21:58+00:00"
 }
