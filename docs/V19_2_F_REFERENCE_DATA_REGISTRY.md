@@ -1128,4 +1128,26 @@ Known numbers for drift-guard purposes: sigma_eff live-pair at sweep V_max_nfw â
 
 **Track C started (ALMA PJ011646):** Band 6 ASDM (2019.1.01197.S, uid A002 Xec0d12 Xaf95, 2.85 GB) + Band 7 ASDM (2022.1.01311.S, uid A002 X1064920 X5d9f, 2.26 GB) + 3 auxiliary weblog tars downloaded to WSL /home/lamkuenai/alma/PJ011646; Band 3 ASDM (9.2 GB) recorded, deferred. CASA 6.7.4.12 installed in WSL from the official standalone tarball (md5 5cbe507339cfca2a84855647f3055c4b verified against published checksum; no pip dependency added to any environment). importasdm -> PJ011646_band7.ms in progress at commit time.
 
-**Guards (both rounds):** pairing registry regenerated (0 undeclared); seed_interval_audit PASS; drift_guard clean; targeted pytest pairing/canonical/registry battery green.
+## 7.30 FULL EPL POSITION-ONLY REFIT = NEGATIVE CONTROL t41_v19 (2026-11-30 - owner: "a.collect, also build, b test, c start")
+
+**What:** lenstronomy EPL+SHEAR forward-model refit (no flux modelling, no constants imported) on the t41_v17 126-system real-pixel pool. Free (theta_E, e1, e2) at each gamma on grid 1.05-2.95 (0.05 coarse, 0.01 fine); objective J = implied-source spread. Arms: A shear fixed to catalogue (itself a gamma=2 SIE fit - declared anchoring bias), B shear free (n_images >= 4, |g| <= 0.6).
+
+**Result (negative control as designed):** armA 117/126 minima PINNED at grid edges; only 9 unpinned with width <= 0.5 (tight median 1.33). armB (47 systems): 32 pinned; 1 system readmits gamma=2 when shear freed. Pinned systems are slope-UNINFORMATIVE, recorded as such.
+
+**Mechanism identified (why position-only cannot work):** the EPL family contains the member gamma -> 1, where alpha(theta) -> theta exactly (kappa -> 1/2 everywhere): the model becomes the identity map, every image configuration maps to the single source point, J_pos -> 0 regardless of the data. Position-only objectives therefore have a trivial escape hatch at the low grid edge. The v17 tight-pile at 1.20 and the v19 pile at 1.05 are this degeneracy, not slope measurements.
+
+**Shear-anchoring quantified:** arm A excludes gamma=2 in 125/126 but arm B (free shear) readmits it in exactly 1/47 - the catalogue-shear anchor is not what excluded 2. Artifact: v0.3-prelim/data/results/t41_v19_epl_free_slope_refit.json.
+
+## 7.31 ARC-SHAPE-RATIO TERM BREAKS THE IDENTITY DEGENERACY PARTIALLY t41_v20 (2026-11-30 - same round)
+
+**What:** shape data added from the catalogue's own segmentation: source_binary mask pixels within +-0.5 arcsec of each released image position -> flux-weighted second moments -> observed axis ratio; objective J_total = J_pos + W_A * J_shape, J_shape = sum [ln(mu_max/mu_min of reduced Jacobian at image position) - ln(observed axis ratio)]^2 / 0.7^2 (declared W_A = 1.0 primary, 20.0 sensitivity run; aspect cap 1e4; tangentiality gate <= 35 deg). 116/126 pool systems have usable shape pairs. Same A/B arms as v19.
+
+**Degeneracy partially broken:** unpinned internal minima rise from 9/126 (v19 position-only) to 43/116 (W_A=1) and 76/116 (W_A=20). Shape data is real: in 33/116 systems the shape term itself penalizes the best-fit low-gamma member (Jsh(2) - Jsh* > 0.5); in 82/116 gamma=2 is shape-compatible (Jsh(2) <= 0.5).
+
+**Position-vs-shape census (the headline record, no SIDM reading):** the position term prefers gamma < 2 in 101/116 systems (Jp(2) > Jp* + 0.1) and the shape term NEVER prefers 2 (0/116). An independent single-plane EPL refit of the released catalogue image positions rejects the catalogue's own SIE (gamma=2) solution in ~87% of the pool. Best-fit median 1.05-1.12 = near-identity escape hatch absorbing the position mismatch, NOT a physical core measurement. Four systems have narrow internal minima at gamma* = 2.35-2.71 (recorded outliers, widths 0.00-0.14).
+
+**Channel verdict (recorded):** ECLIPSE released stamps+positions cannot support a defensible single-plane slope measurement at segmentation precision - the position residual structure (cause NOT adjudicated: clump contamination in released positions vs real sub-SIE slope structure) is absorbed by model freedom. A clean slope measurement needs a single clean source plane with own-pipeline imaging: PJ011646 ALMA visibilities remain the designated channel. Artifacts: t41_v20_arc_shape_slope_refit.json (W_A=1), t41_v20_arc_shape_slope_refit_wa20.json (W_A=20).
+
+**Track C status (ALMA):** ASDMs Band 6/7/3 + CASA 6.7.4.12 + full ~/.casa/data staged in WSL; Band 7 importasdm re-launch HELD at the approval gate (no user response within window) - awaiting owner go.
+
+**Guards (this round):** pairing registry regenerated (0 undeclared); seed_interval_audit PASS; drift_guard clean; targeted pytest pairing/canonical/registry battery green.
