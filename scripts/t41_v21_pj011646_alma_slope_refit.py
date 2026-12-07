@@ -67,11 +67,19 @@ OUT = os.environ.get("T41_OUT") or REPO + "/v0.3-prelim/data/results/t41_v21_pj0
 from lenstronomy.LensModel.lens_model import LensModel
 
 GAMMA_COARSE = np.round(np.arange(1.05, 2.951, 0.05), 3)
+_GAMMA_ENV = os.environ.get("T41_GAMMA_LIST", "").strip()
+if _GAMMA_ENV:  # dev/smoke override only; the recorded runs use the full grid
+    GAMMA_COARSE = np.array(sorted({round(float(x), 3) for x in _GAMMA_ENV.split(",") if x.strip()}))
 GAMMA_FINE = 0.01
 GAMMA_LO, GAMMA_HI = float(GAMMA_COARSE.min()), float(GAMMA_COARSE.max())
 E_MAX = 0.6
 SHEAR_MAX = 0.3
-TH_E_LO, TH_E_HI = 1.5, 3.5
+# theta_E box. Defaults reproduce the recorded 2026-12-07 run exactly; the widened variant is run
+# with T41_TH_E_LO / T41_TH_E_HI so the recorded artifact stays reproducible from this file.
+TH_E_LO = float(os.environ.get("T41_TH_E_LO", "1.5"))
+TH_E_HI = float(os.environ.get("T41_TH_E_HI", "3.5"))
+TH_E_STARTS = [float(s) for s in os.environ.get("T41_TH_E_STARTS", "2.5").split(",") if s.strip()]
+PRED_MAX_R = float(os.environ.get("T41_PRED_MAX_R", "8.0"))
 PENALTY = 1e9
 W_A = float(os.environ.get("T41_WA", "1.0"))
 W_V = float(os.environ.get("T41_WV", "1.0"))
@@ -219,7 +227,7 @@ def predict_image(x0, y0, bx, by, kwargs):
         if nrm > 0.3:                       # trust region
             dxy = dxy * (0.3 / nrm)
         x -= dxy[0]; y -= dxy[1]
-        if not np.isfinite([x, y]).all() or math.hypot(x, y) > 8.0:
+        if not np.isfinite([x, y]).all() or math.hypot(x, y) > PRED_MAX_R:
             return x0, y0, False
     return x, y, False
 
@@ -306,9 +314,11 @@ def starts_for(free_shear):
     e = math.sqrt((1.0 - q_ax) / (1.0 + q_ax))
     phi = math.radians(90.0 - 120.0)
     extra = (0.0, 0.0) if free_shear else ()
-    starts = [(2.5, 0.0, 0.0) + extra]
-    for ee, ph in ((e, phi), (-e, phi), (e, phi + math.pi / 2), (-e, phi + math.pi / 2)):
-        starts.append((2.5, ee * math.cos(2 * ph), ee * math.sin(2 * ph)) + extra)
+    starts = []
+    for th0 in TH_E_STARTS:
+        starts.append((th0, 0.0, 0.0) + extra)
+        for ee, ph in ((e, phi), (-e, phi), (e, phi + math.pi / 2), (-e, phi + math.pi / 2)):
+            starts.append((th0, ee * math.cos(2 * ph), ee * math.sin(2 * ph)) + extra)
     return starts
 
 
@@ -360,7 +370,14 @@ def profile_gamma(free_shear):
         "gamma_ident_width": float(ident.max() - ident.min()),
         "gamma2_in_ident": bool(ident.min() <= 2.0 <= ident.max()),
         "gamma_pinned_lo": bool(g_best <= GAMMA_LO + 1e-9),
-        "gamma_pinned_hi": bool(g_best >= GAMMA_HI + 1e-9),
+        "gamma_pinned_hi": bool(g_best >= GAMMA_HI - 1e-9),
+        # theta_E edge flags: absent in the 2026-12-07 run, which is why its saturation had to be
+        # read off the printed value. A pinned flag means the channel does not constrain theta_E.
+        "theta_E_pinned_lo": bool(Pb[0] <= TH_E_LO + 1e-6),
+        "theta_E_pinned_hi": bool(Pb[0] >= TH_E_HI - 1e-6),
+        # ellipticity edge flags, added after the widened smoke run showed e1 sitting on E_MAX
+        "e1_pinned": bool(abs(Pb[1]) >= E_MAX - 1e-6),
+        "e2_pinned": bool(abs(Pb[2]) >= E_MAX - 1e-6),
         "gamma_profile": {
             str(float(g)): [prof[g][0], prof[g][1], prof[g][2], prof[g][3],
                             prof[g][4], prof[g][5], prof[g][6]] for g in gs},
@@ -385,6 +402,18 @@ def main():
         "export": EXPORT, "export_tag": ex.get("tag"),
         "weights": {"W_A": W_A, "W_V": W_V},
         "n_clumps": NCL, "n_vis_samples": int(len(VOBS)),
+        "bounds": {"theta_E": [TH_E_LO, TH_E_HI], "e_max": E_MAX,
+                   "shear_max": SHEAR_MAX, "gamma": [GAMMA_LO, GAMMA_HI]},
+        "search": {"theta_E_starts": TH_E_STARTS,
+                   "n_starts_at_seed_gamma": len(starts_for(False)),
+                   "n_warm_starts_per_gamma": 2,
+                   "pred_max_r_arcsec": PRED_MAX_R,
+                   "note": "theta_E multi-start applies at the seed gamma only; later gammas warm-start "
+                           "from the two best parameter vectors of the previous gamma, so a wall-pinned "
+                           "theta_E at the seed propagates along the gamma chain"},
+        "data_extent": {"clump_r_min_arcsec": float(min(c["r"] for c in CLUMPS)),
+                        "clump_r_max_arcsec": float(max(c["r"] for c in CLUMPS)),
+                        "ring": ex.get("ring")},
         "gate_note": "n_params=5 global; 12 complex fluxes are vis-channel nuisance only; "
                      "channels: 11 positions, 11 aspects, pair-colocation, 13k vis residuals",
         "declared": ["pairing re-derived per eval (mutual NN in beta, diametric>=90deg)",
@@ -395,6 +424,13 @@ def main():
         "arms": arms,
         "wall_s": time.time() - t0,
     }
+    ring = ex.get("ring") or {}
+    for _name, _d in arms.items():
+        _d["theta_E_vs_ring"] = {
+            "ring_a_arcsec": ring.get("a"), "ring_b_arcsec": ring.get("b"),
+            "theta_E_over_ring_a": (_d["theta_E_best"] / ring["a"]) if ring.get("a") else None,
+            "theta_E_over_ring_b": (_d["theta_E_best"] / ring["b"]) if ring.get("b") else None,
+        }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)
