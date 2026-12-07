@@ -1,7 +1,7 @@
 {
  "exp": "t41_v21_pj011646_alma_slope_refit",
  "registry_link": "7.31 clean-slope channel (ALMA own-channel analogue of t41_v20)",
- "export": "C:/Users/lamkuenai/AppData/Local/hermes/cache/scratch/t41_alma_export.json",
+ "export": "C:\\Users\\lamkuenai\\projects\\sidm-composite-dm-mediator\\v0.3-prelim\\data\\external_data\\pj011646_alma\\t41_alma_export_dualdeep.json",
  "export_tag": "dualdeep",
  "weights": {
   "W_A": 1.0,
@@ -3711,5 +3711,6 @@
    }
   }
  },
- "wall_s": 4124.07367682457
+ "wall_s": 4213.29011797905,
+ "export_note": "the recorded run read the vendored export; the file was moved from data/external/pj011646/ (gitignored) to data/external_data/pj011646_alma/ after the run, so this field is re-pointed to where the file actually lives. sha256 8f9e88896d7bf430093651492ee9bbdffb33f15bd3b560ae0d6e1b43a25b283d; no numeric field changed"
 }

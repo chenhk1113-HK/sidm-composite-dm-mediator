@@ -1844,6 +1844,10 @@
         "host_path_lines": 2
       },
       {
+        "path": "docs/evidence/gate_run_alma_channel_20261207.txt",
+        "host_path_lines": 3
+      },
+      {
         "path": "docs/evidence/gate_run_badge_fixed_20261115.txt",
         "host_path_lines": 3
       },
@@ -2222,6 +2226,10 @@
     ],
     "data_artifact": [
       {
+        "path": "v0.3-prelim/data/external_data/pj011646_alma/README.md",
+        "host_path_lines": 2
+      },
+      {
         "path": "v0.3-prelim/data/results/_chain_backup_20261111/chain_report_20261112_084745.json",
         "host_path_lines": 1
       },
@@ -2534,8 +2542,8 @@
     "pinned_source": 3,
     "pinned_exception": 3,
     "historical_frozen_code": 242,
-    "docs_prose": 178,
-    "data_artifact": 76,
+    "docs_prose": 179,
+    "data_artifact": 77,
     "other": 0
   },
   "patterns": [

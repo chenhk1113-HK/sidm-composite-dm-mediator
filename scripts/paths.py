@@ -40,6 +40,7 @@ DATA_DIR = V03 / "data"
 RESULTS_DIR = V03 / "data" / "results"
 REFERENCE_DIR = V03 / "data" / "reference"
 EXTERNAL_DIR = V03 / "data" / "external"
+EXTERNAL_DATA_DIR = V03 / "data" / "external_data"
 DOCS_DIR = V03 / "docs"
 PAPER_MD = DOCS_DIR / "PAPER_V1_DRAFT.md"
 CANONICAL_JSON = RESULTS_DIR / "canonical_numbers.json"
@@ -141,8 +142,10 @@ SCRATCH_DIR = Path(env_path("SIDM_SCRATCH_DIR", str(HERMES_HOME / "cache" / "scr
 # Vendored CASA export for the PJ011646 ALMA clean-slope channel (registry 7.32): clump catalog +
 # pair-sampled visibility rows. Vendored inside the repository (host-spelled provenance stripped, the
 # retained delivery MS named instead) so t41_v21 is re-runnable without the WSL measurement set.
+# Vendored inputs go under data/external_data/<source>/ - data/external/ is gitignored, so a file
+# placed there would silently never be committed (see data/external_data/pj011646_alma/README.md).
 ALMA_EXPORT_PJ011646 = Path(
-    env_path("ALMA_EXPORT", str(EXTERNAL_DIR / "pj011646" / "t41_alma_export_dualdeep.json"))
+    env_path("ALMA_EXPORT", str(EXTERNAL_DATA_DIR / "pj011646_alma" / "t41_alma_export_dualdeep.json"))
 )
 
 
