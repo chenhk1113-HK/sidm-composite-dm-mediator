@@ -1,3 +1,12 @@
+## [AlmaSlopeChannelClose-2026-12-07] - PJ011646 ALMA continuum campaign closed; own-pipeline free-slope refit t41_v21 recorded (record-only; no VERSION change)
+
+**What lands.** The ALMA Track C channel designated in registry section 7.31 (PJ011646.8-243702, the clean single-source-plane system) is finished and recorded in registry section 7.32: the band 6 / band 7 flux census with measured noise, the negative self-calibration verdict, the band-3 close as a genuine non-detection (with the QA2 "SNR 97" figure retracted), and the first own-pipeline EPL free-slope refit `t41_v21` on 11 clumps + 13,776 visibility samples.
+
+**Physics record (no SIDM reading taken).** Slope gamma_best 1.29 (identification 1.05-1.53) without shear and 1.15 (1.05-1.70) with free shear; **gamma = 2 falls outside the identification interval in both arms**. Open item recorded rather than fixed: theta_E saturates its declared upper bound (3.5 arcsec) in the shear-free arm, so the Einstein radius is not interior-constrained by these channels.
+
+**Nothing else moved.** No physics number, no canonical pairing, no channel verdict, no VERSION token changes in this round. The ALMA workspace was pruned to free space (**176 GB reclaimed**, verified against the cleanup run log: filesystem used 408 GB -> 232 GB); originals, reference images and clean models, ASDMs, delivery FITS and pipeline caltables are retained.
+
+**Tooling fix found while staging (CG-16).** The host-path guard `test_no_hardcoded_host_paths_cg16.py` was red on the committed tree: `scripts/t41_v17`, `t41_v19` and `t41_v20` each spelled the repository root as a host absolute path in live-scope code - a defect introduced by the 2026-11-29/30 record-only commits, which were pushed without a full-gate run. All three (plus the new `t41_v21`) are re-pointed through `scripts/paths.py` with behaviour unchanged, the host-path inventory is regenerated, and t41_v21's CASA export is vendored in the repository so the refit re-runs from repository contents alone.
 ## [v40.65-EuclidLensCensusRound-FrontPageRefresh-2026-11-28] - The canonical migration and the Euclid ECLIPSE lens round land in the versioned record; front pages re-issued (VERSION advanced)
 
 **VERSION advanced** `...+v40.64-LSBChannelRound5-FrontPageRefresh-2026-11-15` -> `+v40.65-EuclidLensCensusRound-FrontPageRefresh-2026-11-28`.

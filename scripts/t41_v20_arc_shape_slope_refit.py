@@ -35,6 +35,7 @@ import io
 import json
 import math
 import os
+from pathlib import Path
 import sys
 import time
 import zipfile
@@ -48,7 +49,10 @@ from astropy.io import fits
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-REPO = "C:/Users/lamkuenai/projects/sidm-composite-dm-mediator"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402  single source of host paths (CG-16)
+
+REPO = paths.REPO
 ZIP = REPO + "/data/reference/eclipse/catalogue_part_01.zip"
 IN17 = REPO + "/v0.3-prelim/data/results/t41_v17_euclid_arc_slope_refit.json"
 OUT = os.environ.get("T41_OUT") or REPO + "/v0.3-prelim/data/results/t41_v20_arc_shape_slope_refit.json"

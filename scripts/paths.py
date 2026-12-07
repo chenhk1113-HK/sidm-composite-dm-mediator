@@ -138,6 +138,13 @@ TNG_KEY_FILE = env_path("SIDM_TNG_KEY_FILE", str(Path.home() / ".tng_api_key"))
 # Scratch output for long-running probes.
 SCRATCH_DIR = Path(env_path("SIDM_SCRATCH_DIR", str(HERMES_HOME / "cache" / "scratch")))
 
+# Vendored CASA export for the PJ011646 ALMA clean-slope channel (registry 7.32): clump catalog +
+# pair-sampled visibility rows. Vendored inside the repository (host-spelled provenance stripped, the
+# retained delivery MS named instead) so t41_v21 is re-runnable without the WSL measurement set.
+ALMA_EXPORT_PJ011646 = Path(
+    env_path("ALMA_EXPORT", str(EXTERNAL_DIR / "pj011646" / "t41_alma_export_dualdeep.json"))
+)
+
 
 def describe() -> dict:
     """Machine-readable snapshot of every resolved path - used by the guard test's diagnostics."""

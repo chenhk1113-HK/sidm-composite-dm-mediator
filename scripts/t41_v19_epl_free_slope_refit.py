@@ -33,6 +33,7 @@ Record-only: no likelihood ladder wiring, no new model parameters.
 import json
 import math
 import os
+from pathlib import Path
 import sys
 import time
 
@@ -42,7 +43,10 @@ from scipy.optimize import minimize
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-REPO = "C:/Users/lamkuenai/projects/sidm-composite-dm-mediator"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402  single source of host paths (CG-16)
+
+REPO = paths.REPO
 IN17 = REPO + "/v0.3-prelim/data/results/t41_v17_euclid_arc_slope_refit.json"
 OUT = os.environ.get("T41_OUT") or REPO + "/v0.3-prelim/data/results/t41_v19_epl_free_slope_refit.json"
 

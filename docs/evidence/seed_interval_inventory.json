@@ -1,9 +1,9 @@
 {
   "generated_by": "scripts/seed_interval_audit.py",
-  "generated_at": "2026-11-29T20:54:55+00:00",
+  "generated_at": "2026-12-07T12:26:49+00:00",
   "conduct_date": "2026-11-11",
   "counts": {
-    "total": 501,
+    "total": 502,
     "stochastic": 192,
     "seed": 16,
     "interval": 149,
@@ -14,8 +14,8 @@
     "corrupt": 1,
     "corrupt_allowlisted": 1,
     "date_from_artifact": 89,
-    "date_from_git": 406,
-    "date_from_mtime": 6
+    "date_from_git": 409,
+    "date_from_mtime": 4
   },
   "forward_rule_violations": [],
   "corrupt_artifacts": [

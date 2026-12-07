@@ -141,6 +141,14 @@
       "scripts/t41_v11_dwarf_core_calibration.py",
       "scripts/t41_v12_eclipse_lens_census.py",
       "scripts/t41_v13_eclipse_subhalo_forecast.py",
+      "scripts/t41_v14_individual_subhalo_referee.py",
+      "scripts/t41_v15_survival_estimator_repair.py",
+      "scripts/t41_v16_eclipse_model_slope_census.py",
+      "scripts/t41_v17_euclid_arc_slope_refit.py",
+      "scripts/t41_v18_high_v_band_referee3.py",
+      "scripts/t41_v19_epl_free_slope_refit.py",
+      "scripts/t41_v20_arc_shape_slope_refit.py",
+      "scripts/t41_v21_pj011646_alma_slope_refit.py",
       "scripts/t73_build_telegram_bundle.py",
       "scripts/t73_smoke.py",
       "scripts/t74_smoke.py",
@@ -1644,6 +1652,10 @@
         "host_path_lines": 2
       },
       {
+        "path": "docs/V19_2_F_REFERENCE_DATA_REGISTRY.md",
+        "host_path_lines": 2
+      },
+      {
         "path": "docs/V19_2_F_V40_26_TO_31_DATA_DRIVEN_EXPLORATION.md",
         "host_path_lines": 6
       },
@@ -2270,6 +2282,10 @@
         "host_path_lines": 1
       },
       {
+        "path": "v0.3-prelim/data/results/t41_v21_pj011646_alma_slope_refit.json",
+        "host_path_lines": 1
+      },
+      {
         "path": "v0.3-prelim/data/results/t48_dark_confinement_survey.json",
         "host_path_lines": 1
       },
@@ -2513,13 +2529,13 @@
     "other": []
   },
   "counts": {
-    "live_clean": 454,
+    "live_clean": 462,
     "live_prose_only": 4,
     "pinned_source": 3,
     "pinned_exception": 3,
     "historical_frozen_code": 242,
-    "docs_prose": 177,
-    "data_artifact": 75,
+    "docs_prose": 178,
+    "data_artifact": 76,
     "other": 0
   },
   "patterns": [
