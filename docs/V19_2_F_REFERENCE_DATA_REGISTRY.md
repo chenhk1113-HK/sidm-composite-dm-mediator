@@ -1204,3 +1204,18 @@ Known numbers for drift-guard purposes: sigma_eff live-pair at sweep V_max_nfw â
 **Verification of the widened run.** Deterministic (no RNG in the pipeline; Nelder-Mead from declared fixed starts). Declared search limitation recorded in the artifact's `search.note`: the theta_E multi-start applies at the seed gamma only, and later gammas warm-start from the two best parameter vectors of the previous gamma, so a wall-pinned theta_E at the seed would propagate along the chain. A still-wider confirmation box (0.5-10.0 arcsec) was launched to test whether theta_E keeps drifting upward.
 
 **Guards (this round):** record-only - no likelihood wiring, no registry constant, no VERSION change, no channel verdict changed.
+
+**CONFIRMATION RUN (still-wider box, completed 2026-12-07): theta_E CONVERGES; it does not drift to the wall.** `T41_TH_E_LO=0.5 T41_TH_E_HI=10.0 T41_TH_E_STARTS="2.0,2.5,4.0,6.0,8.0" T41_PRED_MAX_R=20.0` -> `v0.3-prelim/data/results/t41_v21_pj011646_alma_slope_refit_thetaE_wide10.json`, wall 2889.2 s.
+
+| Run (theta_E box) | arm | gamma_best | ident interval | theta_E_best | pinned | theta_E / ring a | J_total |
+|---|---|---|---|---|---|---|---|
+| 1.5-3.5 (recorded) | A_shear0 | 1.290 | 1.05-1.53 | 3.5000 | HI (wall) | 1.40 | 4.640 |
+| 1.5-3.5 (recorded) | B_shear_free | 1.150 | 1.05-1.70 | 3.4985 | HI (wall) | 1.40 | 3.839 |
+| 1.0-6.0 (wide) | A_shear0 | 1.110 | 1.11-1.19 | 4.5539 | no | 1.82 | 2.989 |
+| 1.0-6.0 (wide) | B_shear_free | 1.080 | 1.06-1.39 | 5.0069 | no | 2.00 | 1.933 |
+| 0.5-10.0 (wide10) | A_shear0 | 1.080 | 1.08-1.16 | **4.3872** | no | 1.75 | 2.442 |
+| 0.5-10.0 (wide10) | B_shear_free | 1.100 | 1.10-1.33 | **4.0145** | no | 1.61 | 2.362 |
+
+**What the confirmation establishes.** (1) theta_E does NOT run to the new ceiling: against a 10.0 arcsec box the best fit sits at 4.387 (A) and 4.015 (B), i.e. LOWER than in the 6.0 box - the parameter has an interior optimum at roughly 4.0-4.5 arcsec and is not wall-driven any more. (2) gamma is stable across both widened boxes: 1.08-1.11 best, identification intervals 1.08-1.16 (A) and 1.06-1.39 (B). (3) gamma = 2 is outside the identification interval in all six run-arm combinations. (4) The degeneracy persists and is the reason no theta_E may be quoted: corr(gamma, theta_E) across the grid is -0.766 (A) and -0.929 (B) in the 10.0 box, against -0.751 / -0.833 in the 6.0 box and -0.711 / -0.728 in the original 3.5 box - the correlation is a property of the channels, not of the box. (5) The objective is broad rather than sharply minimised: J_total differs by only 2.442 vs 2.989 (A) and 2.362 vs 1.933 (B) between the two widened boxes, against a J range of 2-82 across the gamma grid.
+
+**Revised verdict for 7.33 (supersedes the interim wording above).** The 3.5-arcsec saturation WAS a box artefact, and after widening, theta_E is interior and converged at 4.0-4.5 arcsec. That value is nevertheless **1.6-1.8x the observed ring semi-major axis (2.5 arcsec) and larger than every clump radius (max 3.14 arcsec)**, so it is not the Einstein radius of the observed ring configuration and must not be quoted as one. The standing conclusion is therefore: the slope result is robust and strengthened (gamma = 2 excluded in every run and arm, exclusion sharper than in 7.32), while the Einstein radius is measurable in the fit's own terms but physically inconsistent with the ring geometry - which points at the model setup (EPL + shear on a fixed geometric pairing of 11 clumps) or at the counter-image identification, not at a missing bound. That is the next thing to investigate, and it is a modelling question, not a box question.

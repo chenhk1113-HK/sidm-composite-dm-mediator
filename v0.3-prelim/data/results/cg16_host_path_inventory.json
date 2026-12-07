@@ -2294,6 +2294,10 @@
         "host_path_lines": 1
       },
       {
+        "path": "v0.3-prelim/data/results/t41_v21_pj011646_alma_slope_refit_thetaE_wide.json",
+        "host_path_lines": 1
+      },
+      {
         "path": "v0.3-prelim/data/results/t48_dark_confinement_survey.json",
         "host_path_lines": 1
       },
@@ -2543,7 +2547,7 @@
     "pinned_exception": 3,
     "historical_frozen_code": 242,
     "docs_prose": 179,
-    "data_artifact": 77,
+    "data_artifact": 78,
     "other": 0
   },
   "patterns": [
