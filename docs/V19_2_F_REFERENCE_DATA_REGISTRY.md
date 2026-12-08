@@ -1245,3 +1245,36 @@ Known numbers for drift-guard purposes: sigma_eff live-pair at sweep V_max_nfw â
 **Verdict.** Option A succeeded: the centre was the dominant error, theta_E is now self-consistent with the observed ring, and the gamma = 2 exclusion survives and strengthens. No theta_E is quoted as a measurement of this lens - it is consistent, not confirmed - and the arm-B degeneracy is on the record.
 
 **Guards (this round):** record-only - no likelihood wiring, no registry constant, no VERSION change, no channel verdict changed.
+## 7.35 t41_v21 MULTIPOLES m=3,4 (option B) - fit quality improves but theta_E degrades because amplitude bound is active (2026-12-08 - record-only)
+
+**Why this ran.** 7.34 showed the free-centre fix: theta_E moved from 4.55 -> 2.62 arcsec (1.82x -> 1.05x ring), J 2.989 -> 0.771. The published macromodel (Amvrosiadis+ 2026, verified KB) adds m=3,4 multipoles worth dlnZ = 52.1 over a pure EPL+shear, and quotes k3 = 1.54 per cent for the m=3 amplitude as a fraction of the convergence. t41_v21 had no multipole term.
+
+**Script change.** Opt-in multipoles via `T41_MULTIPOLE=1`, `T41_MULTIPOLE_M="3,4"`, `T41_A_M_MAX=0.1` (default OFF so prior runs reproduce). Lens list becomes EPL+SHEAR+MULTIPOLE x len(M). Parameter vector gains 2*m slots; `unpack()`, `terms()`, `starts_for()`, and output all updated. Arm A = 9 params, Arm B = 11 params.
+
+**Run.** `T41_MULTIPOLE=1 T41_FREE_CENTER=1 T41_TH_E_LO=1.0 T41_TH_E_HI=6.0 T41_TH_E_STARTS="2.5,4.0" T41_CEN_STARTS="0.0,0.0|-0.75,-0.67" T41_MAXITER=600` -> `v0.3-prelim/data/results/t41_v21_pj011646_alma_slope_refit_centerfree_multipole.json`, wall 13599 s.
+
+| config | arm | gamma_best | ident | theta_E | thE/ringA | J_total | n_params | pins |
+|---|---|---|---|---|---|---|---|---|
+| free centre (7.34) | A_shear0 | 1.060 | 1.06-1.20 | 2.620 | 1.05 | 0.771 | 7 | none |
+| free + multipole | A_shear0 | 1.140 | 1.05-1.23 | **3.258** | **1.30** | **0.497** | 9 | **mp** |
+| free + multipole | B_shear_free | 1.110 | 1.10-1.24 | 3.711 | 1.48 | 0.692 | 11 | mp |
+
+**Result: the multipoles IMPROVE the fit (J 0.771 -> 0.497, 36% better) but theta_E DEGRADES (2.62 -> 3.26 arcsec, 1.05x -> 1.30x ring).**
+
+**Why theta_E got worse: the multipole amplitude bound is active.** At the best fit, m=3 a_m = -0.0999, m=4 a_m = -0.0857 - both at the -A_M_MAX = -0.1 boundary (`multipole_pinned = [True, True]` in the artifact, reported as "mp" in the table). The model wants more multipole amplitude than the bound allows. The published paper quotes k3 = 1.54 per cent as a *fraction of the convergence*, while lenstronomy's MULTIPOLE uses the Xu+2013 circular convention where a_m is an absolute potential perturbation at r_E. The bound 0.1 was an arbitrary placeholder and is too tight for this normalization.
+
+**Gamma = 2 is still excluded, but weaker.** J(2.0) = 2.936 against best 0.497 (factor 5.9), carried by J_pair (2.046 vs 0.135) and J_shape (0.699 vs 0.170). The exclusion survives but is no longer a factor 9.5 as in 7.34.
+
+**The gamma profile is bumpy and the ident interval is broad [1.05, 1.23].** The grid shows multiple local minima (a sawtooth pattern around 1.08-1.18) - the Nelder-Mead warm-start chain is finding different basins at different gamma values. The gamma_best = 1.14 sits in one of several comparable minima; the ident interval correctly reflects the broadness.
+
+**Arm B (shear free + multipoles + centre free, 11 params) is NOT usable.** Ident interval [1.10, 1.24] excludes the lower grid edge, but 11 parameters against these channels is over-parameterized. Recorded as measured, not used.
+
+**Honest verdict on the multipole result.**
+- The fit quality improvement (J 0.77 -> 0.50) shows the multipoles are real and demanded by the data.
+- The theta_E degradation is an artefact of the amplitude ceiling: the model is forced to inflate theta_E to compensate for the capped multipoles.
+- The gamma = 2 exclusion survives but is weaker and should be re-evaluated with an un-capped multipole run.
+- The low gamma corner (1.05-1.06) caveat from 7.34 remains: gamma_best = 1.14 is near the gamma->1 identity escape route, and the multipole ceiling makes the true minimum uncertain.
+
+**Next step (not in this round).** Re-run with a wider `T41_A_M_MAX` (e.g. 0.5) or with the amplitude normalized to the convergence fraction as the paper uses. That is a follow-up record-only run.
+
+**Guards (this round):** record-only - no VERSION change, no registry constant, no channel verdict changed.
