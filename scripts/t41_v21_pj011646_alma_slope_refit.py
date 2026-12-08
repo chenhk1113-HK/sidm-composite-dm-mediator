@@ -80,6 +80,26 @@ TH_E_LO = float(os.environ.get("T41_TH_E_LO", "1.5"))
 TH_E_HI = float(os.environ.get("T41_TH_E_HI", "3.5"))
 TH_E_STARTS = [float(s) for s in os.environ.get("T41_TH_E_STARTS", "2.5").split(",") if s.strip()]
 PRED_MAX_R = float(os.environ.get("T41_PRED_MAX_R", "8.0"))
+# Lens-centre freedom (registry 7.34, option A). OFF by default so the recorded runs reproduce
+# exactly; the published macromodel of this system (Amvrosiadis+ 2026) fits the centroid (x_c, y_c)
+# as free parameters, while t41_v21 pinned it to the image centre.
+FREE_CENTER = os.environ.get("T41_FREE_CENTER", "0") == "1"
+CEN_MAX = float(os.environ.get("T41_CEN_MAX", "2.0"))
+CEN_STARTS = []
+for _part in os.environ.get("T41_CEN_STARTS", "0.0,0.0").split("|"):
+    if _part.strip():
+        _xy = [float(v) for v in _part.split(",")]
+        CEN_STARTS.append((_xy[0], _xy[1]))
+MAXITER = int(os.environ.get("T41_MAXITER", "140"))
+# Multipoles (registry 7.35, option B). OFF by default. The published macromodel of this system
+# (Amvrosiadis+ 2026) is EPL + m=3,4 multipoles + external shear, with the multipoles worth
+# dlnZ = 52.1 over a pure power law; t41_v21 had no multipole term at all.
+# NORMALISATION CAVEAT: lenstronomy's MULTIPOLE uses the Xu+2013 circular convention with r_E as the
+# reference radius (tied here to the fitted theta_E). The paper quotes amplitudes as per cent of the
+# convergence, so fitted a_m values are NOT numerically comparable to its k3 = 1.54 per cent.
+MULTIPOLE_ON = os.environ.get("T41_MULTIPOLE", "0") == "1"
+MULTIPOLE_M = [int(v) for v in os.environ.get("T41_MULTIPOLE_M", "3,4").split(",") if v.strip()]
+A_M_MAX = float(os.environ.get("T41_A_M_MAX", "0.1"))
 PENALTY = 1e9
 W_A = float(os.environ.get("T41_WA", "1.0"))
 W_V = float(os.environ.get("T41_WV", "1.0"))
@@ -90,7 +110,8 @@ VIS_REL_TOL = 0.4
 VIS_FLOOR_JY = 1e-4
 C_KMS = 299792.458
 
-lens = LensModel(lens_model_list=["EPL", "SHEAR"])
+lens = LensModel(lens_model_list=["EPL", "SHEAR"] + (["MULTIPOLE"] * len(MULTIPOLE_M)
+                                                    if MULTIPOLE_ON else []))
 
 ex = json.load(open(EXPORT, encoding="utf-8"))
 CLUMPS = ex["clumps"]
@@ -112,9 +133,15 @@ NCL = len(CLUMPS)
 print("clumps:", NCL, "vis samples:", len(VOBS), "export tag:", ex.get("tag"))
 
 
-def kwargs_of(thE, e1, e2, gamma, sh):
-    return [{"theta_E": float(thE), "gamma": float(gamma), "e1": float(e1), "e2": float(e2)},
-            {"gamma1": float(sh[0]), "gamma2": float(sh[1])}]
+def kwargs_of(thE, e1, e2, gamma, sh, cx=0.0, cy=0.0, mparams=()):
+    kw = [{"theta_E": float(thE), "gamma": float(gamma), "e1": float(e1), "e2": float(e2),
+           "center_x": float(cx), "center_y": float(cy)},
+          {"gamma1": float(sh[0]), "gamma2": float(sh[1])}]
+    for _m, (_a, _phi) in zip(MULTIPOLE_M, mparams):
+        _p = math.atan2(math.sin(_phi), math.cos(_phi))   # wrap orientation into (-pi, pi]
+        kw.append({"m": int(_m), "a_m": float(_a), "phi_m": float(_p),
+                   "center_x": float(cx), "center_y": float(cy), "r_E": float(thE)})
+    return kw
 
 
 def aspect_model(x, y, kwargs):
@@ -260,13 +287,17 @@ def vis_term(pairs, bmat, kwargs):
     return jv, nconv
 
 
-def terms(thE, e1, e2, gamma, sh):
-    if not np.isfinite([thE, e1, e2, gamma, sh[0], sh[1]]).all():
+def terms(thE, e1, e2, gamma, sh, cx=0.0, cy=0.0, mparams=()):
+    _flat = [thE, e1, e2, gamma, sh[0], sh[1], cx, cy] + [v for pair in mparams for v in pair]
+    if not np.isfinite(_flat).all():
         return None
     if thE <= TH_E_LO or thE >= TH_E_HI or abs(e1) > E_MAX or abs(e2) > E_MAX \
-       or abs(sh[0]) > SHEAR_MAX or abs(sh[1]) > SHEAR_MAX:
+       or abs(sh[0]) > SHEAR_MAX or abs(sh[1]) > SHEAR_MAX \
+       or abs(cx) > CEN_MAX or abs(cy) > CEN_MAX:
         return None
-    kwargs = kwargs_of(thE, e1, e2, gamma, sh)
+    if any(abs(_a) > A_M_MAX for _a, _ in mparams):
+        return None
+    kwargs = kwargs_of(thE, e1, e2, gamma, sh, cx, cy, mparams)
     try:
         bmat = beta_all(kwargs)
     except Exception:
@@ -292,17 +323,44 @@ def terms(thE, e1, e2, gamma, sh):
     return J_pair, J_shape, J_vis, len(pairs), nconv
 
 
+def unpack(q, free_shear):
+    """parameter vector -> (thE, e1, e2, g1, g2, cx, cy, [(a_m, phi_m), ...]).
+    Slot order: theta_E, e1, e2, [g1, g2], [cx, cy], [a_m, phi_m] per multipole."""
+    thE, e1, e2 = q[0], q[1], q[2]
+    i = 3
+    if free_shear:
+        g1, g2 = q[i], q[i + 1]
+        i += 2
+    else:
+        g1, g2 = None, None
+    if FREE_CENTER and len(q) >= i + 2:
+        cx, cy = q[i], q[i + 1]
+        i += 2
+    else:
+        cx, cy = 0.0, 0.0
+    mparams = []
+    if MULTIPOLE_ON:
+        for _ in MULTIPOLE_M:
+            if len(q) >= i + 2:
+                mparams.append((q[i], q[i + 1]))
+                i += 2
+            else:
+                mparams.append((0.0, 0.0))
+    return thE, e1, e2, g1, g2, cx, cy, mparams
+
+
 def optimize_at(gamma, starts, sh0, free_shear):
     out = []
     for st in starts:
         def f(q):
-            sh = (q[3], q[4]) if free_shear else sh0
-            t = terms(q[0], q[1], q[2], gamma, sh)
+            thE, e1, e2, g1, g2, cx, cy, mparams = unpack(q, free_shear)
+            sh = (g1, g2) if free_shear else sh0
+            t = terms(thE, e1, e2, gamma, sh, cx, cy, mparams)
             if t is None:
                 return PENALTY
             return t[0] + W_A * t[1] + W_V * t[2]
         r = minimize(f, np.array(st), method="Nelder-Mead",
-                     options={"maxiter": 140, "xatol": 2e-4, "fatol": 1e-8})
+                     options={"maxiter": MAXITER, "xatol": 2e-4, "fatol": 1e-8})
         J = float(r.fun) if np.isfinite(r.fun) else PENALTY
         out.append((J, [float(x) for x in r.x]))
     out.sort(key=lambda t: t[0])
@@ -313,12 +371,19 @@ def starts_for(free_shear):
     q_ax = 1.55 / 2.50
     e = math.sqrt((1.0 - q_ax) / (1.0 + q_ax))
     phi = math.radians(90.0 - 120.0)
-    extra = (0.0, 0.0) if free_shear else ()
+    extra_shear = (0.0, 0.0) if free_shear else ()
+    extra_cen = tuple(v for xy in (CEN_STARTS if FREE_CENTER else [(0.0, 0.0)]) for v in xy) \
+        if FREE_CENTER else ()
+    extra_mp = tuple(v for _ in MULTIPOLE_M for v in (0.0, 0.0)) if MULTIPOLE_ON else ()
+    extra = extra_shear + extra_cen + extra_mp
+    cen_list = CEN_STARTS if FREE_CENTER else [(0.0, 0.0)]
     starts = []
     for th0 in TH_E_STARTS:
-        starts.append((th0, 0.0, 0.0) + extra)
-        for ee, ph in ((e, phi), (-e, phi), (e, phi + math.pi / 2), (-e, phi + math.pi / 2)):
-            starts.append((th0, ee * math.cos(2 * ph), ee * math.sin(2 * ph)) + extra)
+        for (cx0, cy0) in cen_list:
+            ex = extra_shear + (((cx0, cy0) + extra_mp) if FREE_CENTER else extra_mp)
+            starts.append((th0, 0.0, 0.0) + ex)
+            for ee, ph in ((e, phi), (-e, phi), (e, phi + math.pi / 2), (-e, phi + math.pi / 2)):
+                starts.append((th0, ee * math.cos(2 * ph), ee * math.sin(2 * ph)) + ex)
     return starts
 
 
@@ -331,7 +396,9 @@ def profile_gamma(free_shear):
     def add(g, warm_in):
         res = optimize_at(float(g), warm_in, sh0, free_shear)
         Jtot, P = res[0]
-        t = terms(P[0], P[1], P[2], float(g), (P[3], P[4]) if free_shear else sh0)
+        _thE, _e1, _e2, _g1, _g2, _cx, _cy, _mp = unpack(P, free_shear)
+        _sh = (_g1, _g2) if free_shear else sh0
+        t = terms(_thE, _e1, _e2, float(g), _sh, _cx, _cy, _mp)
         if t is None:
             prof[round(float(g), 4)] = (Jtot, PENALTY, PENALTY, PENALTY, 0, 0, P)
         else:
@@ -359,11 +426,18 @@ def profile_gamma(free_shear):
     ident = gs[Jt <= 2.0 * jmin]
     g_best = float(gs[i_best])
     Jb, Jpb, Jshb, Jvb, npairb, nconvb, Pb = prof[g_best]
+    _bthE, _be1, _be2, _bg1, _bg2, _bcx, _bcy, _bmp = unpack(Pb, free_shear)
     J2 = prof.get(2.0)
     derived = {
         "gamma_best": g_best,
-        "theta_E_best": Pb[0], "e1_best": Pb[1], "e2_best": Pb[2],
-        "shear_best": [Pb[3], Pb[4]] if free_shear else [0.0, 0.0],
+        "theta_E_best": _bthE, "e1_best": _be1, "e2_best": _be2,
+        "shear_best": [_bg1, _bg2] if free_shear else [0.0, 0.0],
+        "center_best": [_bcx, _bcy],
+        "center_free": bool(FREE_CENTER),
+        "multipole_best": [{"m": int(_m), "a_m": float(_a), "phi_m": float(_phi)}
+                           for _m, (_a, _phi) in zip(MULTIPOLE_M, _bmp)] if MULTIPOLE_ON else None,
+        "n_params_arm": 3 + (2 if free_shear else 0) + (2 if FREE_CENTER else 0)
+                        + (2 * len(MULTIPOLE_M) if MULTIPOLE_ON else 0),
         "Jtot_min": jmin, "Jpair_min": Jpb, "Jshape_min": Jshb, "Jvis_min": Jvb,
         "npairs_best": npairb, "nconv_best": nconvb,
         "gamma_ident_lo": float(ident.min()), "gamma_ident_hi": float(ident.max()),
@@ -376,8 +450,12 @@ def profile_gamma(free_shear):
         "theta_E_pinned_lo": bool(Pb[0] <= TH_E_LO + 1e-6),
         "theta_E_pinned_hi": bool(Pb[0] >= TH_E_HI - 1e-6),
         # ellipticity edge flags, added after the widened smoke run showed e1 sitting on E_MAX
-        "e1_pinned": bool(abs(Pb[1]) >= E_MAX - 1e-6),
-        "e2_pinned": bool(abs(Pb[2]) >= E_MAX - 1e-6),
+        "e1_pinned": bool(abs(_be1) >= E_MAX - 1e-6),
+        "e2_pinned": bool(abs(_be2) >= E_MAX - 1e-6),
+        "center_pinned": bool(FREE_CENTER and (abs(_bcx) >= CEN_MAX - 1e-6
+                                               or abs(_bcy) >= CEN_MAX - 1e-6)),
+        "multipole_pinned": ([bool(abs(_a) >= A_M_MAX - 1e-6) for _a, _ in _bmp]
+                             if MULTIPOLE_ON else None),
         "gamma_profile": {
             str(float(g)): [prof[g][0], prof[g][1], prof[g][2], prof[g][3],
                             prof[g][4], prof[g][5], prof[g][6]] for g in gs},
@@ -403,8 +481,15 @@ def main():
         "weights": {"W_A": W_A, "W_V": W_V},
         "n_clumps": NCL, "n_vis_samples": int(len(VOBS)),
         "bounds": {"theta_E": [TH_E_LO, TH_E_HI], "e_max": E_MAX,
-                   "shear_max": SHEAR_MAX, "gamma": [GAMMA_LO, GAMMA_HI]},
+                   "shear_max": SHEAR_MAX, "gamma": [GAMMA_LO, GAMMA_HI],
+                   "center_max": CEN_MAX if FREE_CENTER else None,
+                   "a_m_max": A_M_MAX if MULTIPOLE_ON else None,
+                   "multipole_m": MULTIPOLE_M if MULTIPOLE_ON else None},
         "search": {"theta_E_starts": TH_E_STARTS,
+                   "center_starts": CEN_STARTS if FREE_CENTER else None,
+                   "free_center": bool(FREE_CENTER),
+                   "multipole": bool(MULTIPOLE_ON),
+                   "maxiter": MAXITER,
                    "n_starts_at_seed_gamma": len(starts_for(False)),
                    "n_warm_starts_per_gamma": 2,
                    "pred_max_r_arcsec": PRED_MAX_R,
@@ -414,8 +499,9 @@ def main():
         "data_extent": {"clump_r_min_arcsec": float(min(c["r"] for c in CLUMPS)),
                         "clump_r_max_arcsec": float(max(c["r"] for c in CLUMPS)),
                         "ring": ex.get("ring")},
-        "gate_note": "n_params=5 global; 12 complex fluxes are vis-channel nuisance only; "
-                     "channels: 11 positions, 11 aspects, pair-colocation, 13k vis residuals",
+        "gate_note": ("n_params=%d global; 12 complex fluxes are vis-channel nuisance only; "
+                      "channels: 11 positions, 11 aspects, pair-colocation, 13k vis residuals"
+                      % (5 + (2 if FREE_CENTER else 0))),
         "declared": ["pairing re-derived per eval (mutual NN in beta, diametric>=90deg)",
                      "aspect_obs beam-limited lower-bound style sigma_ln=0.7",
                      "vis absolute-calibration tolerance 40% residual floor 1e-4 Jy",
@@ -425,11 +511,20 @@ def main():
         "wall_s": time.time() - t0,
     }
     ring = ex.get("ring") or {}
+    _wsum = sum(c["peak_mJy"] for c in CLUMPS)
+    _clump_cen = (sum(c["dra"] * c["peak_mJy"] for c in CLUMPS) / _wsum,
+                  sum(c["ddec"] * c["peak_mJy"] for c in CLUMPS) / _wsum)
     for _name, _d in arms.items():
         _d["theta_E_vs_ring"] = {
             "ring_a_arcsec": ring.get("a"), "ring_b_arcsec": ring.get("b"),
             "theta_E_over_ring_a": (_d["theta_E_best"] / ring["a"]) if ring.get("a") else None,
             "theta_E_over_ring_b": (_d["theta_E_best"] / ring["b"]) if ring.get("b") else None,
+        }
+        _d["center_vs_clump_centroid"] = {
+            "clump_centroid_arcsec": [float(_clump_cen[0]), float(_clump_cen[1])],
+            "fitted_center_arcsec": _d["center_best"],
+            "offset_from_centroid_arcsec": float(math.hypot(_d["center_best"][0] - _clump_cen[0],
+                                                            _d["center_best"][1] - _clump_cen[1])),
         }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
