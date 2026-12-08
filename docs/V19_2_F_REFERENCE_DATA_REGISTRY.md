@@ -1309,3 +1309,38 @@ Arm A: J_total went UP from 0.497 to 1.218 (2.4x worse), theta_E went UP from 3.
 **Recommended next step (not run).** The multipole sector needs a prior or a fixed amplitude, not a wider box. Either (a) fix a3, a4 at the published k3 = 1.54 per cent conversion and free only phi3, phi4, or (b) drop the multipoles and report the 7.34 free-centre result, which is the cleanest and only self-consistent configuration measured (theta_E on the ring, interior gamma minimum, J 0.77).
 
 **Guards (this round):** record-only - no VERSION change, no registry constant, no channel verdict changed.
+## 7.37 t41_v21 MULTIPOLES FIXED AT PUBLISHED AMPLITUDES (k3=1.54%, k4=1.47%) - fixed amplitudes are INCOMPATIBLE with the free-centre fit; fit degrades, centre pins at boundary, gamma=2 exclusion collapses (2026-12-08 - record-only)
+
+**Why this ran.** 7.35/7.36 showed free multipole amplitudes are unconstrained (optimiser runs to ceiling). The paper quotes k3 = 1.54 (+0.21/-0.17) and k4 = 1.47 (+0.24/-0.23) per cent of the EPL convergence for the PL+MP model. Fixing the amplitudes at these published values and freeing only the phases is the natural prior.
+
+**Script change.** Opt-in via `T41_MP_FIXED="0.0154,0.0147"`. Uses `EPL_MULTIPOLE_M3M4` (spherical multipole formalism, matching the paper's eq. 4-6). Calibration at import maps k_m -> a3_a/a4_a numerically at the published EPL reference point (Table 1: R_E=2.215, alpha=1.627, e1=-0.176, e2=+0.162), so the frozen amplitudes are an operational definition: multipole convergence amplitude at r = R_E equals k_m * kappa_EPL(R_E). Verified 1.000× at reference; drifts ~6% at gamma=2.
+
+**Run.** `T41_MP_FIXED="0.0154,0.0147" T41_FREE_CENTER=1 T41_TH_E_LO=1.0 T41_TH_E_HI=6.0 T41_TH_E_STARTS="2.5,4.0" T41_CEN_STARTS="0.0,0.0|-0.75,-0.67" T41_MAXITER=600` -> `v0.3-prelim/data/results/t41_v21_pj011646_alma_slope_refit_centerfree_mpfixed.json`, wall 13814 s, arm A = 7 params, arm B = 9 params.
+
+| config | arm | gamma_best | ident | theta_E | thE/ringA | J_total | J_pair | J_shape | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| free centre (7.34) | A_shear0 | 1.060 | 1.06-1.20 | 2.620 | 1.05 | 0.7707 | 0.2390 | 0.340 | none |
+| +mp free a_max=0.1 (7.35) | A_shear0 | 1.140 | 1.05-1.23 | 3.258 | 1.30 | 0.4970 | 0.1353 | 0.170 | none |
+| +mp free a_max=0.5 (7.36) | A_shear0 | 1.150 | 1.07-1.25 | 3.929 | 1.57 | 1.2179 | 0.4841 | 0.542 | none |
+| **+mp fixed (new)** | **A_shear0** | **1.140** | **1.06-2.15** | **2.665** | **1.07** | **1.2721** | **0.1592** | **0.859** | **cen** |
+| free centre (7.34) | B_shear_free | 1.050 | 1.05-1.05 | 1.727 | 0.69 | 1.7891 | 0.8540 | 0.743 | g_lo |
+| +mp fixed (new) | B_shear_free | 1.050 | 1.05-1.05 | 1.195 | 0.48 | 3.7715 | 1.6450 | 1.934 | g_lo |
+
+**Result: the published fixed amplitudes DEGRADE the fit and are INCOMPATIBLE with the free-centre solution.**
+
+Arm A (the usable arm): J_total goes UP from 0.771 -> 1.272 (1.65x worse). The center_x pins at +2.000 (the hard bound CEN_MAX). The gamma=2 exclusion collapses from factor 9.5 to **1.3** (J(2.0) = 1.689 vs best 1.272). The ident interval broadens to [1.06, 2.15]. Theta_E = 2.665 arcsec (1.07x ring) is only "on the ring" BECAUSE the centre is pinned at the boundary.
+
+Arm B: gamma_best = 1.050 pinned at lower edge (ident [1.05, 1.05]), theta_E = 1.195 arcsec (0.48x ring), J = 3.77, gamma=2 exclusion factor 7.6 but the gamma minimum is on the grid edge.
+
+**Why it fails.** The fixed multipoles demand a specific angular structure that conflicts with the lens centre that the data prefers (free-centre result: center ≈ (-0.75, -0.67), matching the clump light centroid at (-0.06, -0.67) arcsec). The optimiser cannot satisfy both the fixed multipole phases and a free centre, so it drives the centre to the boundary to absorb the mismatch.
+
+**Three possible interpretations (not mutually exclusive):**
+1. The published amplitudes (k3=1.54%, k4=1.47%) are correct for the real lens, but our ALMA data + simplified model (no source reconstruction, no external shear in arm A) recovers a different effective centre.
+2. The spherical multipole formalism (the paper's eq. 4-6) is biased for this lens's axis ratio q≃0.6 (the paper sec 4.1 explicitly notes this: "the commonly used spherical multipole formalism can introduce inaccuracies when applied to highly flattened lenses... an alternative elliptical multipole model has been proposed... however, it is currently limited to SIE profiles").
+3. Our data's effective resolution and uv-coverage do not constrain the multipole sector the same way the paper's full PyAutoLens analysis does (they model the source with pixelated reconstruction; we use a point-source clump model).
+
+**Honest verdict.** The published amplitudes cannot be imposed as a hard prior on this dataset with this model. The free-centre result without multipoles (7.34) remains the ONLY self-consistent configuration measured: theta_E on the ring (1.05x), interior gamma minimum with sharp J profile, gamma=2 excluded at factor 9.5, centre matching the clump light centroid (-0.75,-0.67 vs -0.06,-0.67), no parameters pinned.
+
+**Recommended next step (not run).** Test the elliptical multipole `EPL_MULTIPOLE_M3M4_ELL` with fixed amplitudes (same calibration pipeline, just swap the lens model) to see if the elliptical formalism resolves the bias the paper warned about. Alternatively, drop the multipoles entirely and report 7.34.
+
+**Guards (this round):** record-only - no VERSION change, no registry constant, no channel verdict changed.

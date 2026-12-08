@@ -100,6 +100,32 @@ MAXITER = int(os.environ.get("T41_MAXITER", "140"))
 MULTIPOLE_ON = os.environ.get("T41_MULTIPOLE", "0") == "1"
 MULTIPOLE_M = [int(v) for v in os.environ.get("T41_MULTIPOLE_M", "3,4").split(",") if v.strip()]
 A_M_MAX = float(os.environ.get("T41_A_M_MAX", "0.1"))
+# Fixed-amplitude multipoles (registry 7.37). 7.35/7.36 showed that FREE multipole amplitudes are
+# unconstrained by these channels (the optimiser runs to whatever ceiling it is given), so the
+# multipole sector needs a prior, not a wider box. Here the amplitudes are FROZEN at the published
+# values and only the two phases are free.
+#   T41_MP_FIXED="0.0154,0.0147"  -> k3, k4 as a FRACTION of the EPL convergence
+# Amvrosiadis+ 2026 sec 4.1: "k3 = 1.54 (+0.21/-0.17) and k4 = 1.47 (+0.24/-0.23) per cent of the
+# convergence", with the multipole sharing the EPL's radial scaling (their eq. 4).
+# The mapping from that convention to lenstronomy's a3_a / a4_a is calibrated NUMERICALLY at import
+# (see _calibrate_fixed_amplitudes) at the published EPL reference point below, so the frozen
+# amplitudes are an OPERATIONAL definition ("multipole convergence amplitude at r = R_E equals
+# k_m * kappa_EPL(R_E)"), not a byte-for-byte reproduction of the paper's parameterisation.
+# The paper uses the SPHERICAL multipole formalism (their sec 4.1 notes Paugnat & Gilman 2025 on
+# flattened lenses and says the elliptical alternative is limited to SIE profiles), so
+# EPL_MULTIPOLE_M3M4 is the matching choice here; EPL_MULTIPOLE_M3M4_ELL is the follow-up.
+MP_FIXED = [float(v) for v in os.environ.get("T41_MP_FIXED", "").split(",") if v.strip()]
+MP_FIXED_ON = len(MP_FIXED) == 2
+MP_CALIB_TH_E = float(os.environ.get("T41_MP_CALIB_TH_E", "2.215"))     # paper Table 1, PL+MP
+MP_CALIB_GAMMA = float(os.environ.get("T41_MP_CALIB_GAMMA", "1.627"))   # paper Table 1, alpha
+MP_CALIB_E1 = float(os.environ.get("T41_MP_CALIB_E1", "-0.176"))        # paper Table 1
+MP_CALIB_E2 = float(os.environ.get("T41_MP_CALIB_E2", "0.162"))         # paper Table 1
+A3_FIXED = A4_FIXED = None
+MP_PHASE_STARTS = []
+for _part in os.environ.get("T41_MP_PHASE_STARTS", "0.0,0.0").split("|"):
+    if _part.strip():
+        _pp = [float(v) for v in _part.split(",")]
+        MP_PHASE_STARTS.append((_pp[0], _pp[1]))
 PENALTY = 1e9
 W_A = float(os.environ.get("T41_WA", "1.0"))
 W_V = float(os.environ.get("T41_WV", "1.0"))
@@ -110,8 +136,46 @@ VIS_REL_TOL = 0.4
 VIS_FLOOR_JY = 1e-4
 C_KMS = 299792.458
 
-lens = LensModel(lens_model_list=["EPL", "SHEAR"] + (["MULTIPOLE"] * len(MULTIPOLE_M)
-                                                    if MULTIPOLE_ON else []))
+if MP_FIXED_ON:
+    lens = LensModel(lens_model_list=["EPL_MULTIPOLE_M3M4", "SHEAR"])
+else:
+    lens = LensModel(lens_model_list=["EPL", "SHEAR"] + (["MULTIPOLE"] * len(MULTIPOLE_M)
+                                                        if MULTIPOLE_ON else []))
+
+
+def _calibrate_fixed_amplitudes():
+    """Map the paper's k_m (fraction of the EPL convergence) onto lenstronomy's a3_a / a4_a.
+
+    Operational definition, measured numerically at the published EPL reference point: choose a_m
+    so that the multipole's convergence amplitude at r = R_E equals k_m * kappa_EPL(R_E).
+    The response is linear in a_m (verified), so one probe per order is enough."""
+    global A3_FIXED, A4_FIXED
+    _r = np.array([MP_CALIB_TH_E] * 16)
+    _p = np.linspace(0, 2 * np.pi, 16, endpoint=False)
+    _x, _y = _r * np.cos(_p), _r * np.sin(_p)
+    _epl = LensModel(lens_model_list=["EPL"])
+    _calib = LensModel(lens_model_list=["EPL_MULTIPOLE_M3M4"])
+    _k_epl = float(np.mean(_epl.kappa(_x, _y, [{"theta_E": MP_CALIB_TH_E, "gamma": MP_CALIB_GAMMA,
+                                               "e1": MP_CALIB_E1, "e2": MP_CALIB_E2,
+                                               "center_x": 0.0, "center_y": 0.0}])))
+
+    def _kw(a3, a4):
+        return [{"theta_E": MP_CALIB_TH_E, "gamma": MP_CALIB_GAMMA, "e1": MP_CALIB_E1,
+                 "e2": MP_CALIB_E2, "center_x": 0.0, "center_y": 0.0,
+                 "a3_a": a3, "delta_phi_m3": 0.0, "a4_a": a4, "delta_phi_m4": 0.0}]
+    _k0 = np.asarray(_calib.kappa(_x, _y, _kw(0.0, 0.0)), float)
+    _probe = 0.01
+    _r3 = float(np.max(np.abs(np.asarray(_calib.kappa(_x, _y, _kw(_probe, 0.0)), float) - _k0))) / _probe
+    _r4 = float(np.max(np.abs(np.asarray(_calib.kappa(_x, _y, _kw(0.0, _probe)), float) - _k0))) / _probe
+    A3_FIXED = MP_FIXED[0] * _k_epl / _r3
+    A4_FIXED = MP_FIXED[1] * _k_epl / _r4
+    print("mp_fixed calibration: kappa_EPL(R_E)=%.4f  dkappa/da3=%.4f  dkappa/da4=%.4f  "
+          "-> a3_a=%.5f (k3=%.4f)  a4_a=%.5f (k4=%.4f)"
+          % (_k_epl, _r3, _r4, A3_FIXED, MP_FIXED[0], A4_FIXED, MP_FIXED[1]))
+
+
+if MP_FIXED_ON:
+    _calibrate_fixed_amplitudes()
 
 ex = json.load(open(EXPORT, encoding="utf-8"))
 CLUMPS = ex["clumps"]
@@ -133,7 +197,21 @@ NCL = len(CLUMPS)
 print("clumps:", NCL, "vis samples:", len(VOBS), "export tag:", ex.get("tag"))
 
 
+def _wrap_phase(phi, m):
+    """The multipole phase enters as cos(m*phi)/sin(m*phi), so it is periodic with period 2*pi/m.
+    Wrapping keeps the optimiser free of boundary artefacts (the paper's eq. 7 avoids the same
+    discontinuity by fitting (k_m cos m*phi, k_m sin m*phi) instead)."""
+    per = 2.0 * math.pi / float(m)
+    return math.atan2(math.sin(phi * m), math.cos(phi * m)) / float(m)
+
+
 def kwargs_of(thE, e1, e2, gamma, sh, cx=0.0, cy=0.0, mparams=()):
+    if MP_FIXED_ON:
+        return [{"theta_E": float(thE), "gamma": float(gamma), "e1": float(e1), "e2": float(e2),
+                 "center_x": float(cx), "center_y": float(cy),
+                 "a3_a": float(A3_FIXED), "delta_phi_m3": float(_wrap_phase(mparams[0][0], 3)),
+                 "a4_a": float(A4_FIXED), "delta_phi_m4": float(_wrap_phase(mparams[1][0], 4))},
+                {"gamma1": float(sh[0]), "gamma2": float(sh[1])}]
     kw = [{"theta_E": float(thE), "gamma": float(gamma), "e1": float(e1), "e2": float(e2),
            "center_x": float(cx), "center_y": float(cy)},
           {"gamma1": float(sh[0]), "gamma2": float(sh[1])}]
@@ -295,7 +373,7 @@ def terms(thE, e1, e2, gamma, sh, cx=0.0, cy=0.0, mparams=()):
        or abs(sh[0]) > SHEAR_MAX or abs(sh[1]) > SHEAR_MAX \
        or abs(cx) > CEN_MAX or abs(cy) > CEN_MAX:
         return None
-    if any(abs(_a) > A_M_MAX for _a, _ in mparams):
+    if any(len(_t) > 1 and abs(_t[0]) > A_M_MAX for _t in mparams):
         return None
     kwargs = kwargs_of(thE, e1, e2, gamma, sh, cx, cy, mparams)
     try:
@@ -339,7 +417,12 @@ def unpack(q, free_shear):
     else:
         cx, cy = 0.0, 0.0
     mparams = []
-    if MULTIPOLE_ON:
+    if MP_FIXED_ON:
+        # frozen amplitudes: only the two phases are free, one slot each
+        for _ in (3, 4):
+            mparams.append((q[i],) if len(q) > i else (0.0,))
+            i += 1
+    elif MULTIPOLE_ON:
         for _ in MULTIPOLE_M:
             if len(q) >= i + 2:
                 mparams.append((q[i], q[i + 1]))
@@ -372,18 +455,23 @@ def starts_for(free_shear):
     e = math.sqrt((1.0 - q_ax) / (1.0 + q_ax))
     phi = math.radians(90.0 - 120.0)
     extra_shear = (0.0, 0.0) if free_shear else ()
-    extra_cen = tuple(v for xy in (CEN_STARTS if FREE_CENTER else [(0.0, 0.0)]) for v in xy) \
-        if FREE_CENTER else ()
-    extra_mp = tuple(v for _ in MULTIPOLE_M for v in (0.0, 0.0)) if MULTIPOLE_ON else ()
-    extra = extra_shear + extra_cen + extra_mp
+    if MP_FIXED_ON:
+        extra_mp = (0.0, 0.0)                      # delta_phi_m3, delta_phi_m4
+    elif MULTIPOLE_ON:
+        extra_mp = tuple(v for _ in MULTIPOLE_M for v in (0.0, 0.0))
+    else:
+        extra_mp = ()
     cen_list = CEN_STARTS if FREE_CENTER else [(0.0, 0.0)]
+    phase_list = MP_PHASE_STARTS if MP_FIXED_ON else [(0.0, 0.0)]
     starts = []
     for th0 in TH_E_STARTS:
         for (cx0, cy0) in cen_list:
-            ex = extra_shear + (((cx0, cy0) + extra_mp) if FREE_CENTER else extra_mp)
-            starts.append((th0, 0.0, 0.0) + ex)
-            for ee, ph in ((e, phi), (-e, phi), (e, phi + math.pi / 2), (-e, phi + math.pi / 2)):
-                starts.append((th0, ee * math.cos(2 * ph), ee * math.sin(2 * ph)) + ex)
+            for (ph3, ph4) in phase_list:
+                mp_part = (ph3, ph4) if MP_FIXED_ON else extra_mp
+                ex = extra_shear + (((cx0, cy0) + mp_part) if FREE_CENTER else mp_part)
+                starts.append((th0, 0.0, 0.0) + ex)
+                for ee, ph in ((e, phi), (-e, phi), (e, phi + math.pi / 2), (-e, phi + math.pi / 2)):
+                    starts.append((th0, ee * math.cos(2 * ph), ee * math.sin(2 * ph)) + ex)
     return starts
 
 
@@ -434,10 +522,17 @@ def profile_gamma(free_shear):
         "shear_best": [_bg1, _bg2] if free_shear else [0.0, 0.0],
         "center_best": [_bcx, _bcy],
         "center_free": bool(FREE_CENTER),
-        "multipole_best": [{"m": int(_m), "a_m": float(_a), "phi_m": float(_phi)}
-                           for _m, (_a, _phi) in zip(MULTIPOLE_M, _bmp)] if MULTIPOLE_ON else None,
+        "multipole_best": ([{"m": int(_m), "a_m": float(_a), "phi_m": float(_phi)}
+                           for _m, (_a, _phi) in zip(MULTIPOLE_M, _bmp)] if MULTIPOLE_ON else None),
+        "multipole_fixed": ({"k3_frac": MP_FIXED[0], "k4_frac": MP_FIXED[1],
+                             "a3_a": float(A3_FIXED), "a4_a": float(A4_FIXED),
+                             "delta_phi_m3": float(_wrap_phase(_bmp[0][0], 3)),
+                             "delta_phi_m4": float(_wrap_phase(_bmp[1][0], 4)),
+                             "calibration": {"theta_E": MP_CALIB_TH_E, "gamma": MP_CALIB_GAMMA,
+                                             "e1": MP_CALIB_E1, "e2": MP_CALIB_E2},
+                             "lens_model": "EPL_MULTIPOLE_M3M4"} if MP_FIXED_ON else None),
         "n_params_arm": 3 + (2 if free_shear else 0) + (2 if FREE_CENTER else 0)
-                        + (2 * len(MULTIPOLE_M) if MULTIPOLE_ON else 0),
+                        + (2 if MP_FIXED_ON else (2 * len(MULTIPOLE_M) if MULTIPOLE_ON else 0)),
         "Jtot_min": jmin, "Jpair_min": Jpb, "Jshape_min": Jshb, "Jvis_min": Jvb,
         "npairs_best": npairb, "nconv_best": nconvb,
         "gamma_ident_lo": float(ident.min()), "gamma_ident_hi": float(ident.max()),
@@ -456,6 +551,7 @@ def profile_gamma(free_shear):
                                                or abs(_bcy) >= CEN_MAX - 1e-6)),
         "multipole_pinned": ([bool(abs(_a) >= A_M_MAX - 1e-6) for _a, _ in _bmp]
                              if MULTIPOLE_ON else None),
+        "multipole_fixed_pinned": None,
         "gamma_profile": {
             str(float(g)): [prof[g][0], prof[g][1], prof[g][2], prof[g][3],
                             prof[g][4], prof[g][5], prof[g][6]] for g in gs},
@@ -489,6 +585,10 @@ def main():
                    "center_starts": CEN_STARTS if FREE_CENTER else None,
                    "free_center": bool(FREE_CENTER),
                    "multipole": bool(MULTIPOLE_ON),
+                   "multipole_fixed": ({"k3_frac": MP_FIXED[0], "k4_frac": MP_FIXED[1],
+                                        "a3_a": float(A3_FIXED), "a4_a": float(A4_FIXED),
+                                        "phase_starts": MP_PHASE_STARTS}
+                                       if MP_FIXED_ON else None),
                    "maxiter": MAXITER,
                    "n_starts_at_seed_gamma": len(starts_for(False)),
                    "n_warm_starts_per_gamma": 2,
