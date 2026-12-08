@@ -1,0 +1,45 @@
+# Shared State Bus (SOP.md v0.3)
+sop_id: experiment-cycle
+run_id: 2026-12-08_seed-20261208
+stage: 04_writeup
+status: awaiting_signoff
+created_at: "2026-12-08T07:49:22Z"
+updated_at: "2026-12-08T08:12:00Z"
+
+artifacts:
+  hypothesis: "T207 SPARC verification reproduces paper section 9.11 per-channel log L values within 0.05 log-units under the f_H_int = 0.5*(f_H_cf+f_H_cc) convention."
+  config_overrides: null
+  results_summary: "outputs/trial_results_summary.md"
+  metrics_json: "outputs/trial_metrics.json"
+  repro_manifest: "outputs/trial_repro_manifest.json"
+  next_actions: "outputs/trial_next_actions.json"
+
+units:
+  data-integrity:
+    status: completed
+    gate: auto
+    notes: "PASS. 5 inputs checksummed (sha256), both JSON files parse. Report: outputs/trial_integrity_report.json"
+  repro-check:
+    status: completed
+    gate: auto
+    notes: "PASS. commit 2c7fbec, branch wip/v19.2-F-init, Python 3.14.5, numpy 2.5.3 / scipy 1.18.0 / emcee 3.1.6 / dynesty 3.0.0 / astropy 8.0.1. Manifest: outputs/trial_repro_manifest.json"
+  writeup:
+    status: awaiting_signoff
+    gate: checkpoint
+    notes: "metrics.json + results_summary.md + next_actions.json written. HALTED at checkpoint gate for human review per SOP.md governance. Resume by setting status=completed after review."
+
+blockers: []
+
+trial_metrics:
+  phase3_experiment:
+    script: "scripts/t207_sparc_verification.py"
+    interpreter: "C:/Python314/python.exe"
+    exit_code: 0
+    output: "v0.3-prelim/data/results/t207_sparc_verification_subset.json"
+    max_delta_log_L: 0.004615085325042401
+    tolerance: 0.05
+    verifies_paper: true
+  arithmetic_checks:
+    sum_of_parts: PASS
+    logL_rederivation: PASS
+    physics_bounds: PASS

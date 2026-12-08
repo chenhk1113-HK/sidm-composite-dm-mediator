@@ -1,0 +1,60 @@
+# Shared State Bus (SOP.md v0.3)
+sop_id: experiment-cycle
+run_id: 2026-12-08_seed-20261208-sampled
+stage: 04_writeup
+status: blocked
+created_at: "2026-12-08T08:55:47Z"
+updated_at: "2026-12-08T10:55:00Z"
+
+artifacts:
+  hypothesis: "A recorded seed makes a sampled dynesty run repeatable, and a different seed changes the draw - so the seed is load-bearing, not decoration."
+  config_overrides: "nlive=150, dlogz=1.0, maxcall=120000 (raised from the 12000 that truncated)"
+  results_summary: null
+  metrics_json: "outputs/trial_dynesty_t207.json"
+  repro_manifest: null
+  next_actions: null
+
+units:
+  data-integrity:
+    status: skipped
+    gate: auto
+    notes: "Same inputs as the deterministic run 2026-12-08_seed-20261208; checksums already recorded there. Not re-run."
+  repro-check:
+    status: completed
+    gate: auto
+    notes: "Seed discipline EXERCISED this time (the deterministic run could not test it). rstate=np.random.default_rng(20261208) pinned; global numpy seed deliberately scrambled per run to prove rstate is the pinning point."
+  writeup:
+    status: pending
+    gate: checkpoint
+    notes: "Blocked on the sampled run completing."
+
+blockers:
+  - "No converged T207 posterior exists from this trial. Both budgets truncated: maxcall=12000 -> ESS 1.07; maxcall=120000 -> ESS 1.023. Intervals correctly withheld (null / NOT_EARNED). Do NOT quote log Z -17.66 or any posterior median from this run."
+  - "Convergence cost is unknown and higher than measured: neither budget converged, so 1633-1887 s/run is a LOWER bound, not the cost of a converged posterior."
+
+seed_contract:
+  status: PASS
+  same_seed_reproduces_evidence: true
+  same_seed_reproduces_samples: true
+  different_seed_changes_draw: true
+  evidence:
+    log_Z_run1_seed_20261208: -60.654610021805
+    log_Z_run2_seed_20261208: -60.654610021805
+    log_Z_run3_seed_20261209: -25.140569
+  global_numpy_seed_scrambled_per_run: [999, 12345, 999]
+
+convergence_gate:
+  status: FAILED_ON_FIRST_ATTEMPT
+  finding: "maxcall=12000 truncated the run; ESS was 1.07 (one sample carried 96.4% of the weight), so the weighted 16/84 percentile collapsed to a point. A fake interval."
+  fix: "Added a convergence gate: ncall < maxcall AND ESS >= 30 before publishing any interval, else null + NOT_EARNED."
+  backpropagated_to: "sop://shared/repro-check"
+  trail: "x on dynesty-budget-12000"
+
+negative_memory_exercised:
+  status: PASS
+  symbols_verified:
+    x: "dynesty-budget-12000 -> HARD INHIBITED strength=-2.500"
+    tilde_cooldown: "dynesty-long-run -> COOLDOWN until 2026-12-09, precondition req:background_budget_ok preserved"
+    bang_blip: "huggingface-hub -> neutral strength=0.000, zero penalty as documented"
+    minus_friction: "python314-windows -> strength decayed +1.000 to +0.400"
+

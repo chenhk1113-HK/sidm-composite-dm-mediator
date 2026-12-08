@@ -1278,3 +1278,34 @@ Known numbers for drift-guard purposes: sigma_eff live-pair at sweep V_max_nfw â
 **Next step (not in this round).** Re-run with a wider `T41_A_M_MAX` (e.g. 0.5) or with the amplitude normalized to the convergence fraction as the paper uses. That is a follow-up record-only run.
 
 **Guards (this round):** record-only - no VERSION change, no registry constant, no channel verdict changed.
+## 7.36 t41_v21 MULTIPOLE AMPLITUDE BOUND WIDENED (a_max 0.1 -> 0.5) - the bound was NOT the cause; the multipole preference for large theta_E is real and the low-J fit at a_max=0.1 was a bound artefact (2026-12-08 - record-only)
+
+**Why this ran.** 7.35 left the multipole amplitudes pinned at the arbitrary `A_M_MAX = 0.1` ceiling and hypothesised that the theta_E degradation (2.62 -> 3.26 arcsec) was caused by that ceiling forcing the fit to inflate theta_E. One env-var change tests it.
+
+**Run.** Same as 7.35 with `T41_A_M_MAX=0.5` -> `v0.3-prelim/data/results/t41_v21_pj011646_alma_slope_refit_centerfree_multipole_amax05.json`, wall 17997 s.
+
+| config | arm | gamma_best | ident | theta_E | thE/ringA | J_total | J_pair | J_shape | pins |
+|---|---|---|---|---|---|---|---|---|---|
+| free centre (7.34) | A_shear0 | 1.060 | 1.06-1.20 | 2.620 | 1.05 | 0.7707 | 0.2390 | 0.340 | none |
+| +mp a_max=0.1 (7.35) | A_shear0 | 1.140 | 1.05-1.23 | 3.258 | 1.30 | **0.4970** | 0.1353 | 0.170 | none |
+| +mp a_max=0.5 | A_shear0 | 1.150 | 1.07-1.25 | **3.929** | **1.57** | 1.2179 | 0.4841 | 0.542 | none |
+| +mp a_max=0.1 (7.35) | B_shear_free | 1.110 | 1.10-1.24 | 3.711 | 1.48 | 0.6918 | 0.2538 | 0.246 | none |
+| +mp a_max=0.5 | B_shear_free | 1.120 | 1.11-1.30 | 3.505 | 1.40 | 0.7651 | 0.2487 | 0.325 | none |
+
+**Result: the hypothesis is REFUTED. Widening the bound made the fit WORSE, not better.**
+
+Arm A: J_total went UP from 0.497 to 1.218 (2.4x worse), theta_E went UP from 3.258 to 3.929 arcsec (1.30x -> 1.57x ring). The multipole amplitudes at the best fit are a3 = +0.117, a4 = -0.189 - interior, not pinned. So the 0.1 ceiling was NOT what inflated theta_E.
+
+**But the new bound is ALSO being hit, by a different mechanism.** Across the 63-point gamma grid, max |a3| = max |a4| = 0.5000 exactly, and 31 of 63 grid points (arm A) / 48 of 63 (arm B) have |a_m| >= 0.45. The optimizer runs away to the ceiling at many gamma values, then finds a much lower-J basin (J = 1.22 at gamma 1.15 vs neighbours 2.36-2.47) only at one point. The arm-A J profile is jagged: 1.13: 2.42, 1.14: 2.39, **1.15: 1.22**, 1.16: 2.36. That is not a smooth likelihood - it is the optimizer failing to find the same basin across neighbouring gamma values.
+
+**Arm B is the better-behaved of the two at a_max=0.5.** J profile is smooth (1.11: 0.80, 1.12: 0.77, 1.13: 0.77, 1.14: 0.78, 1.15: 0.92, rising steadily), ident [1.11, 1.30], theta_E 3.505. gamma = 2 excluded by factor 14.1 (J 10.77 vs 0.765) - the strongest exclusion measured in any run so far. But 11 free parameters against these channels is over-parameterized (the 7.34 arm-B degeneracy at 7 params was already borderline), and the 48/63 bound-hitting shows the multipoles are absorbing whatever the channels cannot constrain.
+
+**Honest verdict.**
+1. The multipoles are demanded by the data (J improves 0.77 -> 0.50 when added at a_max=0.1), but the multipole sector of this fit is NOT well constrained. The optimizer repeatedly runs to the amplitude ceiling at a range of gamma values and only finds the low-J basin at isolated points. The arm-A J profile is jagged enough that the gamma_best = 1.15 is not a trustworthy minimum.
+2. theta_E gets WORSE as multipole freedom grows: 2.62 (no mp) -> 3.26 (a_max 0.1) -> 3.93 (a_max 0.5). The trend is monotonic in multipole freedom, which suggests the multipoles are trading against theta_E rather than resolving it. Do NOT quote any theta_E from a multipole run.
+3. The only robust statement that survives every configuration: **gamma = 2 is excluded**, at factor 5.3 (arm A) to 14.1 (arm B) in this run, and never below factor 5 in any run to date.
+4. The multipole runs are over-parameterized for these channels (9-11 params vs ~37 effective dof, and the visibility channel contributes zero discrimination). Record the runs, do not use the theta_E or gamma_best values.
+
+**Recommended next step (not run).** The multipole sector needs a prior or a fixed amplitude, not a wider box. Either (a) fix a3, a4 at the published k3 = 1.54 per cent conversion and free only phi3, phi4, or (b) drop the multipoles and report the 7.34 free-centre result, which is the cleanest and only self-consistent configuration measured (theta_E on the ring, interior gamma minimum, J 0.77).
+
+**Guards (this round):** record-only - no VERSION change, no registry constant, no channel verdict changed.
