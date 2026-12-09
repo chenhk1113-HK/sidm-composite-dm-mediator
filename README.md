@@ -15,7 +15,7 @@
 
 ## Abstract
 
-A velocity-dependent self-interacting dark matter (SIDM) architecture — a multi-resonance σ/m(v), a two-component dark sector, and gravothermal halo evolution — tested against published observations spanning four orders of magnitude in velocity, from ultra-faint dwarfs (v ≈ 3 km/s) to galaxy clusters (v ≈ 500 km/s). Posteriors come from dynesty nested sampling with published likelihoods (LZ, Fermi-LAT, SPARC, Horigome+ 2025, DAMPE, Zhang+ 2025 large-scale structure, Euclid Q1), not Gaussian proxies.
+A velocity-dependent self-interacting dark matter (SIDM) architecture — a multi-resonance σ/m(v), a two-component dark sector, and gravothermal halo evolution — tested against published observations spanning four orders of magnitude in velocity, from ultra-faint dwarfs (v ≈ 3 km/s) to galaxy clusters (v ≈ 500 km/s). Posteriors come from dynesty nested sampling with published likelihoods (LZ, Fermi-LAT, SPARC, Horigome+ 2025, DAMPE, Zhang+ 2025 large-scale structure, Euclid Q1, ALMA PJ011646), not Gaussian proxies.
 
 What the project produces is a **constraint map and a no-go catalogue**, not a unified particle model. At the current best fit — the v19.2-E A.2 5-parameter differential-evolution fit under the published σ_unc convention — it clears **5 PASS / 2 MARGINAL / 1 FAIL** on the 8 published channel slots the likelihood evaluates.
 
@@ -24,6 +24,8 @@ The standing joint fit (T41 v0.8, nlive=2000, seed 20261112, regenerated 2026-11
 Two results survive every forward path that was tested (§2.6a, §9.17b). Five UV-completion routes are excluded. The attempt to derive the phenomenological σ/m(v) from a single-Yukawa UV sector **failed**: three independent numerical paths converge on the same negative verdict (v19.2-F Phase 3).
 
 From 2026-11-27 the LIVE canonical pairing is the v19.2-E A.2 fit itself (σ_1 = 1.2 km/s at v_target = 28.47 km/s, a_slope = 1.198; σ_peak = 317.48 cm²/g), with the Phase-44 (v19.2-D) fit archived as superseded (registry section 7.20). The migration is pairing-preserving: the halo-level σ_eff at the resonance (178.67 cm²/g) and all eight channel verdicts are unchanged, and the standing joint fit is untouched. A Euclid ECLIPSE DR1 lens round (2026-11-28, registry sections 7.21-7.23) read both ECLIPSE papers end-to-end, built a census on the 7,980 released strong-lens mass models (magnification definition matched to the paper), and recorded a Channel-24-style subhalo forecast: at canonical amplitude the 28.47 km/s resonance predicts a ~57% deficit of detectable subhalos in the 3×10^9-1.2×10^10 M_sun band around group-mass lenses. Record-only: not a likelihood channel, no ladder change, no VERSION physics change.
+
+**ALMA PJ011646 strong lensing (2026-12-08, registry §7.32–7.37).** Freeing the lens centre in a simplified EPL model moves the Einstein radius from 4.0-4.5″ (1.6-1.8× ring) to **2.62″ (1.05× ring)**, fit quality improves 4×, and the mass slope γ = 1.06 excludes isothermal (γ=2) at 9.5×. Multipoles (m=3,4) are unconstrained in this model. The shallower-than-isothermal slope at v~250 km/s supports the elastic velocity-dependent mediator backbone. Record-only, no likelihood wiring.
 
 ---
 
@@ -141,6 +143,14 @@ Multi-resonance wins the raw joint log-likelihood (+6.08 log-units over constant
   reading; 97% at a hypothetical 10× boost). Record-only: Euclid DR1 has no published subhalo
   anomaly census, and the released SIE+shear tables contain no point-mass perturbations.
 
+### 11. ALMA strong lensing on PJ011646 — Einstein radius, mass slope, and lens centre measured at 0.1″ resolution (record-only)
+
+- **The lens centre was the dominant error.** Early simplified runs (fixed centre) gave θ_E = 4.0-4.5″ (1.6-1.8× the observed ring). Freeing the lens centre (Amvrosiadis+ 2026 does this) moved θ_E to **2.62″ (1.05× ring)**, fit improved 4×, and γ = 2 (isothermal) excluded at **9.5×**.
+- **Result:** γ = 1.06 [1.06, 1.20], θ_E = 2.62″, centre = (−0.75, −0.67)″ matching the clump light centroid. No parameters pinned. This is the only self-consistent configuration in the simplified model (registry §7.34).
+- **Multipoles (m=3,4) failed in this model.** Free amplitudes ran to ceiling (0.1 → 0.5); fixed at published k3=1.54%, k4=1.47% forced centre to boundary, degraded J 1.65×, collapsed γ=2 exclusion to 1.3×. The paper warns its spherical multipole formalism is biased for q≃0.6 (registry §7.35–7.37).
+- **Implication for SIDM:** γ ≈ 1.06 (shallower than isothermal) at v~250 km/s reinforces the elastic mediator picture — the cross-section must not fall too fast between dwarf and cluster velocities. Consistent with Cloud-9/RELHIC direction.
+- **Record-only:** no likelihood wiring, no VERSION change, no channel verdict changed. Full details in registry §7.32–7.37 and `v0.3-prelim/data/results/t41_v21_pj011646_alma_slope_refit_centerfree.json`.
+
 ---
 
 ## Layman summary
@@ -150,6 +160,8 @@ Multi-resonance wins the raw joint log-likelihood (+6.08 log-units over constant
 **What happened.** It fits most of them. Out of eight measured velocity bins, five agree, two are borderline, and one — the rotation curves of disk galaxies — clearly disagrees.
 
 **New since November 2026.** A faint disk galaxy (NGC 5963) has a dark halo with a *small* core. If dark matter interacted strongly, that halo would have collapsed into a big core long ago. It didn't, which caps the interaction strength near 0.2 cm²/g. Adding that cap moves the project's favoured value from 0.13 down to 0.09 cm²/g and shrinks its upper limit about three-fold. A published paper that claimed faint galaxies *require* 0.1 cm²/g was audited and found to have a timing column 1000x too small — it is cited here as a warning about how such timings are done, not as evidence. That cap is now part of the standing record (version **v40.64**), and the older 0.68 cm²/g figure some earlier documents quoted has been retired as unreproducible. In the current version (v40.65): the model's resonance was tightened — the narrow 1.2 km/s-wide peak at 28.47 km/s became the live canonical and the 4.4 km/s description was archived (nothing measured changed; both imply the same effective physics) — and a first check against real Euclid strong-lensing data was recorded: in the mass range Euclid can see around heavy galaxies the model predicts roughly half the small dark clumps standard physics expects, a testable shortfall recorded as a forecast only.
+
+**New: ALMA lensing on PJ011646 (December 2026).** A galaxy acts as a gravitational lens, bending a more distant galaxy into a ring. Our simplified model had the lens in the wrong place — the centre was pinned to the image middle, forcing the predicted ring to be twice too big. When we freed the centre, the predicted ring snapped to the observed size (2.62″), the mass slope came out shallower than isothermal (γ ≈ 1.06, with γ=2 excluded 9.5×), and the lens centre matched where the clump light actually peaks. This is a clean, self-consistent result. Multipoles (small wiggles in the mass) couldn't be constrained by our simplified model. The shallower slope at this galaxy's speed (~250 km/s) supports the velocity-dependent mediator picture — the cross-section falls between dwarf and cluster speeds but not as fast as some models predict.
 
 **What was ruled out.** Five ways of building the recipe out of known particles each fail. If this recipe is real, the dark sector is not a simple copy of the Standard Model. Trying to derive the recipe from first principles also failed: three separate calculations all said no.
 

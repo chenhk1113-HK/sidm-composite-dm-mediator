@@ -15,6 +15,7 @@ on the save-tag tree `c0adf38` pytest 3701 passed / 25 skipped / 40 deselected
 (`docs/evidence/gate_run_committed_20261115.txt`). Each log certifies only the tree it ran on.
 **Standing physics:** T88.CE MAP log Z −165.32 ± 0.081, m_χ 383 GeV, m_φ 513 MeV, g_χ 0.886, tension 0.74;
 Channel 14 (NGC 5963) shipped 2026-11-13 at both 0.2 and 0.1 cm²/g, ladder σ/m₀ 0.130 → 0.089 / 0.078.
+**ALMA PJ011646 strong lensing (2026-12-08, record-only):** free-centre fit gives γ = 1.06 [1.06, 1.20], θ_E = 2.62″ (1.05× ring), centre = (−0.75, −0.67)″ matching clump light; γ=2 excluded at 9.5×. Multipoles (m=3,4) unconstrained in this model. Shallower-than-isothermal slope at v~250 km/s supports elastic velocity-dependent mediator backbone. Registry §7.32–7.37.
 **Audit chain of record:** Round-5 dual review, project rounds n18→n26, report **v1.17** — index at
 `docs/dual_review_5loop/README.md`.
 **Current research line (v19.2-E):** stages 1-2 complete — a live-verified new-data sweep (32 cited arXiv
