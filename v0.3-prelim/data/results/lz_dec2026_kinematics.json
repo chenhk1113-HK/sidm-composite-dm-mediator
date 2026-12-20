@@ -1,0 +1,210 @@
+{
+  "artifact": "lz_dec2026_kinematics",
+  "round": "LZDec2026KivReeval-2026-12-20",
+  "date": "2026-12-20",
+  "deterministic": true,
+  "seed": null,
+  "n_samples": null,
+  "method": "closed-form non-relativistic kinematics; no RNG",
+  "formulas": {
+    "v_min_endo": "v_min = c * sqrt(2*delta/mu), mu = m_chi*m_T/(m_chi+m_T)",
+    "e_peak_endo": "E_R* = mu*delta/m_T",
+    "e_max_elastic": "E_R_max = 2*mu^2*v^2/m_T",
+    "kinetic_budget": "K_cm = 0.5*mu*v^2",
+    "provenance": "arXiv:2609.04175v2 (slot [63]) printed relations; elastic formula standard (TS&W, paper Sec. 3.5a lineage)"
+  },
+  "inputs": {
+    "c_km_s": 299792.458,
+    "amu_gev": 0.9314941,
+    "targets_u": {
+      "xenon": 131.275,
+      "tungsten": 183.84,
+      "lead": 207.2,
+      "uranium": 238.0291
+    },
+    "targets_gev": {
+      "xenon": 122.2819,
+      "tungsten": 171.2459,
+      "lead": 193.0056,
+      "uranium": 221.7227
+    },
+    "v_shm_km_s": 230.0,
+    "v_esc_km_s": 544.0,
+    "v_lab_june_km_s": 810.0,
+    "event": {
+      "id": "LZ230616",
+      "T_N_keV": 248.0,
+      "exposure_tonne_yr": 2.84
+    }
+  },
+  "calibration": [
+    {
+      "label": "v_min Xe, 1100 GeV, delta=377 keV",
+      "published": 784.0,
+      "computed": 784.72,
+      "diff": 0.72,
+      "tol": 2.0,
+      "ok": true
+    },
+    {
+      "label": "v_min W,  1100 GeV, delta=377 keV",
+      "published": 676.0,
+      "computed": 676.26,
+      "diff": 0.26,
+      "tol": 2.0,
+      "ok": true
+    },
+    {
+      "label": "v_min Pb,  1100 GeV, delta=377 keV",
+      "published": 642.0,
+      "computed": 642.43,
+      "diff": 0.43,
+      "tol": 2.0,
+      "ok": true
+    },
+    {
+      "label": "v_min U,  1100 GeV, delta=377 keV",
+      "published": 606.0,
+      "computed": 606.0,
+      "diff": 0.0,
+      "tol": 2.0,
+      "ok": true
+    },
+    {
+      "label": "E_R* Xe, 1100 GeV, delta=377 keV",
+      "published": 339.0,
+      "computed": 339.28,
+      "diff": 0.28,
+      "tol": 2.0,
+      "ok": true
+    },
+    {
+      "label": "E_R* Xe, 500 GeV, delta=349 keV",
+      "published": 281.0,
+      "computed": 280.42,
+      "diff": -0.58,
+      "tol": 2.0,
+      "ok": true
+    },
+    {
+      "label": "delta preferred by E_R*=248 keV at 500 GeV",
+      "published": 309.0,
+      "computed": 308.65,
+      "diff": -0.35,
+      "tol": 2.0,
+      "ok": true
+    }
+  ],
+  "framework_reachability_xenon": [
+    {
+      "m_chi_gev": 1.0,
+      "mu_xe_gev": 0.9919,
+      "elastic_E_max_keV_at_230": 0.0095,
+      "elastic_E_max_keV_at_544": 0.053,
+      "elastic_E_max_keV_at_810": 0.1175,
+      "delta_peak_for_248_keV": 30573.9,
+      "v_min_for_that_delta_km_s": 74435.4,
+      "kinetic_budget_keV_at_810": 3.62,
+      "delta_over_budget": 8444.8,
+      "regime": "framework canonical",
+      "verdict": "FORBIDDEN: endothermic splitting that peaks at 248 keV needs v_min = 74435 km/s > 10x the June lab cutoff 810 km/s"
+    },
+    {
+      "m_chi_gev": 10.0,
+      "mu_xe_gev": 9.244,
+      "elastic_E_max_keV_at_230": 0.8226,
+      "elastic_E_max_keV_at_544": 4.602,
+      "elastic_E_max_keV_at_810": 10.2028,
+      "delta_peak_for_248_keV": 3280.6,
+      "v_min_for_that_delta_km_s": 7986.9,
+      "kinetic_budget_keV_at_810": 33.741,
+      "delta_over_budget": 97.2,
+      "regime": "framework canonical",
+      "verdict": "FORBIDDEN: v_min = 7987 km/s far above the 810 km/s cutoff"
+    },
+    {
+      "m_chi_gev": 100.0,
+      "mu_xe_gev": 55.0121,
+      "elastic_E_max_keV_at_230": 29.1339,
+      "elastic_E_max_keV_at_544": 162.9823,
+      "elastic_E_max_keV_at_810": 361.3371,
+      "delta_peak_for_248_keV": 551.3,
+      "v_min_for_that_delta_km_s": 1342.1,
+      "kinetic_budget_keV_at_810": 200.797,
+      "delta_over_budget": 2.7,
+      "regime": "literature benchmark",
+      "verdict": "FORBIDDEN: v_min = 1342 km/s far above the 810 km/s cutoff"
+    },
+    {
+      "m_chi_gev": 383.0,
+      "mu_xe_gev": 92.6888,
+      "elastic_E_max_keV_at_230": 82.7059,
+      "elastic_E_max_keV_at_544": 462.6777,
+      "elastic_E_max_keV_at_810": 1025.772,
+      "delta_peak_for_248_keV": 327.2,
+      "v_min_for_that_delta_km_s": 796.6,
+      "kinetic_budget_keV_at_810": 338.319,
+      "delta_over_budget": 1.0,
+      "regime": "T88.CE MAP mass",
+      "verdict": "TAIL-ONLY: v_min = 797 km/s sits at/just below the 810 km/s June cutoff; signal confined to the last few tens of km/s of the distribution -- the same SHM-tail reliance [63] uses to argue the xenon channel is the least reliable one; no kinematic advantage for the framework masses"
+    },
+    {
+      "m_chi_gev": 500.0,
+      "mu_xe_gev": 98.2528,
+      "elastic_E_max_keV_at_230": 92.9335,
+      "elastic_E_max_keV_at_544": 519.8933,
+      "elastic_E_max_keV_at_810": 1152.6208,
+      "delta_peak_for_248_keV": 308.7,
+      "v_min_for_that_delta_km_s": 751.4,
+      "kinetic_budget_keV_at_810": 358.628,
+      "delta_over_budget": 0.9,
+      "regime": "literature benchmark",
+      "verdict": "TAIL-ONLY: v_min = 751 km/s sits at/just below the 810 km/s June cutoff; signal confined to the last few tens of km/s of the distribution -- the same SHM-tail reliance [63] uses to argue the xenon channel is the least reliable one; no kinematic advantage for the framework masses"
+    },
+    {
+      "m_chi_gev": 1000.0,
+      "mu_xe_gev": 108.9583,
+      "elastic_E_max_keV_at_230": 114.2885,
+      "elastic_E_max_keV_at_544": 639.3588,
+      "elastic_E_max_keV_at_810": 1417.4797,
+      "delta_peak_for_248_keV": 278.3,
+      "v_min_for_that_delta_km_s": 677.6,
+      "kinetic_budget_keV_at_810": 397.703,
+      "delta_over_budget": 0.7,
+      "regime": "literature benchmark",
+      "verdict": "REACHABLE at xenon (v_min = 678 km/s < 810 km/s); the framework does not live at this mass -- recorded only to calibrate against the literature"
+    },
+    {
+      "m_chi_gev": 1100.0,
+      "mu_xe_gev": 110.0483,
+      "elastic_E_max_keV_at_230": 116.5867,
+      "elastic_E_max_keV_at_544": 652.2155,
+      "elastic_E_max_keV_at_810": 1445.9836,
+      "delta_peak_for_248_keV": 275.6,
+      "v_min_for_that_delta_km_s": 670.9,
+      "kinetic_budget_keV_at_810": 401.682,
+      "delta_over_budget": 0.7,
+      "regime": "literature benchmark",
+      "verdict": "REACHABLE at xenon (v_min = 671 km/s < 810 km/s); the framework does not live at this mass -- recorded only to calibrate against the literature"
+    }
+  ],
+  "sideband_recheck": {
+    "case": "non-thermal 500 GeV, delta = 349 keV (arXiv:2612 source text, slot [63] Sec. 5)",
+    "v_min_km_s": 799.1,
+    "june_cutoff_km_s": 810.0,
+    "below_cutoff": true,
+    "note": "v_min = 799 km/s leaves only ~11 km/s of tail headroom -- consistent with [63] stating the 500 GeV benchmark is 'much less constrained' while every SHM-tail higgsino above ~800 GeV is impacted"
+  },
+  "conclusions_for_record": [
+    "Framework canonical masses (1 and 10 GeV): the 248 keV event is kinematically FORBIDDEN for endothermic inelastic scattering -- the splitting whose spectrum peaks at 248 keV (30.6 MeV at 1 GeV, 3.28 MeV at 10 GeV) needs onset speeds 74,000 / 8,000 km/s, and the CM kinetic budget at the June lab cutoff is only 3.6 / 36 keV, i.e. the splitting is 8.4e9 / 91x the entire available budget.",
+    "Exothermic reading at the framework masses would need a stored energy Q >= ~248 keV in a 1-10 GeV particle; at halo temperatures (budget keV) the excited population factor is exp(-Q/K) ~ exp(-68) or smaller -- no viable population mechanism inside the framework. Consistent with the D14 option-1 decision (record-only, no delta).",
+    "At 383 GeV (the T88.CE MAP mass, a different pipeline) and at the literature 500 / 1100 GeV benchmarks the event is only TAIL-ACCESSIBLE on xenon: the splitting whose peak is 248 keV gives v_min = 797 / 751 km/s, and the published benchmark splittings give 784 km/s (1100 GeV, delta = 377 keV) and 799 km/s (500 GeV, delta = 349 keV) against the 810 km/s June cutoff -- the sideband paper's own conclusion is that this is where the SHM is least reliable and the heavier-target channels (W/Pb/U, v_min 676/642/606 km/s) decide the interpretation.",
+    "None of this moves a framework number: the framework's standing posture (paper Sec. 3.5a mutual exclusivity; Sec. 9.19 ladder; sigma_chiN ~70 dex below LZ limits; predicted LZ230616-like rate ~0) is unchanged and is a DIFFERENT suppression mechanism (portal coupling + mediator mass), not kinematics."
+  ],
+  "caveats": [
+    "Leading-order non-relativistic formulas; corrections are O(beta^2) ~ 1e-5-1e-6 at these velocities.",
+    "E_R* is the source paper's spectral-peak heuristic, not a maximum; E_max endothermic is below it.",
+    "Target masses are natural-abundance u values; the source uses natural xenon.",
+    "The 2026-12 efficiency-curve dispute (slot [65]) is a detector-model question (ROI efficiency edge, S1/S2 reconstruction); it changes no number in this script."
+  ]
+}

@@ -8,6 +8,13 @@
 
 **Pairing declaration (findings F26/F33; canonical migration 2026-11-27):** this document quotes amplitudes in two pairings. The LIVE canonical pair is f_H = 0.7501856343179664 with σ_0 = 0.004153567626359954 cm²/g and σ_peak = 317.4846029028654 cm²/g (v19.2-E A.2 5-parameter DE fit: σ_1 = 1.2 km/s, v_target = 28.47 km/s, a_slope = 1.198). The ARCHIVED pair is f_H = 0.297 with σ_0 = 0.0265 cm²/g and σ_peak = 2025.57 cm²/g. Both pairs give the same halo-level σ_eff = f_H² × (σ/m) = 178.6735 cm²/g at the 28.47 km/s resonance, so no effective prediction changes under the pairing. Unless a sentence says otherwise, unlabelled amplitudes in this document default to the LIVE canonical pairing. The Phase-44 (v19.2-D) amplitudes σ_0 = 0.052 / σ_peak = 174.0 (archived pairing) and 0.008150396851725193 / 27.272481773080454 (live pairing), with σ_1 = 4.4 km/s and v_target = 29.4 km/s, were canonical until 2026-11-27 and are ARCHIVED as superseded by owner decision (registry §7.20); D-era amplitude quotes still standing in body text below refer to that superseded fit pending the versioned-round rewrite. Sources: scripts/constants.py, v0.3-prelim/data/results/canonical_numbers.json, v0.3-prelim/data/results/fH_pairing_registry.json.
 
+## Standing: `LZDec2026KivReeval-2026-12-20` — December 2026 LZ KIV recheck recorded: sideband tension and an efficiency-curve dispute hit the rival higgsino reading, not the framework; the inelastic route to LZ230616 is measured closed at m_chi = 1 / 10 GeV (record-only; decision D16; no VERSION change)
+
+- **What landed.** Paper sections 3.5a and 9.19 updated with a dated recheck block; three verified reference slots [63] Rodd+ 2026 (arXiv:2609.04175v2, sideband test), [64] Chattaraj+ 2026 (arXiv:2612.13677, survey), [65] Newstead & Dent 2026 (arXiv:2612.25030, efficiency-curve dispute), with PDFs + KB summaries; two uncited KB reads (2609.02608, 2609.01590); new deterministic computation `scripts/lz_dec2026_kinematics.py` (artifact `v0.3-prelim/data/results/lz_dec2026_kinematics.json`, 9 pinning tests) calibrated to reproduce [63]'s published v_min 784/676/642/606 km/s and E_R* 339/281/309 keV within +-0.8; registry section 7.38; decision D16. Full record: registry section 7.38.
+- **Physics posture unchanged.** D14 option-1 (inelastic as cited context, no `delta`) reaffirmed. The new kinematics closes the inelastic route at the framework's canonical masses by kinematics alone: at 1 / 10 GeV the splitting peaking at 248 keV is 30.6 / 3.28 MeV needing v_min 74,435 / 7,987 km/s vs the 810 km/s June lab cutoff (8.4e9 / 91 times the CM budget). The rival thermal-higgsino reading is now doubly strained: [63] predicts 3-10 unobserved sideband events under the SHM (unit-acceptance caveat), and [65] disputes the efficiency curve its rates rest on.
+- **Velocity-scale disambiguation (briefing correction).** The owner brief conflated two distinct quantities: `v_target = 28.47 km/s` is the LIVE canonical resonance of the sigma/m(v) profile (migrated from Phase-44's 29.4 on 2026-11-27, registry 7.20); Path F1's high-velocity term peaks at `v_HL = 105 +- 39 km/s`. There is no quantity "Path F1 peaks at 28.47 km/s". The pairing declaration above governs.
+- **Next KIV recheck:** 2027-03-01 (cron). No VERSION change, no channel verdict changed.
+
 ## Standing: `AlmaSlopeChannelClose-2026-12-08` — the PJ011646 ALMA lensing channel is complete through free centre and multipole tests (record-only; no VERSION change)
 
 **What this round lands (registry section 7.32–7.37).** The ALMA channel on PJ011646 (registry §7.31) has been completed through the full model sequence in `scripts/t41_v21_pj011646_alma_slope_refit.py`:
@@ -1156,7 +1163,7 @@ preprint. Both addressed with verbatim paper quotes + numerical derivations.
 same physics regime (NREFT + inelastic DM); orthogonal-physics stance
 preserved (σ_DM-nucleon ~66 orders below LZ). Standing trigger policy:
 <3σ → doc-only (current); ≥3σ → update Channel 5 + re-run T41; ≥5σ →
-v0.5-prelim release. KIV cron `080d2f590251` re-checks 2026-11-01.
+v0.5-prelim release. KIV cron `080d2f590251` re-checks 2026-11-01. December 2026 recheck recorded 2026-12-20 (decision D16, registry section 7.38: context-only, no adoption); next recheck 2027-03-01.
 
 ### Concern 2 — Planck-length extrapolation
 

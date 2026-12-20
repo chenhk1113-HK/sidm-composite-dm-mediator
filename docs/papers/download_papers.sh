@@ -183,6 +183,18 @@ for pair in "2611.15883v2|2611.15883_euclid_collaboration_2026_eclipse_a.pdf" "2
 done
 
 echo ""
+# --- Round LZDec2026KivReeval-2026-12-20 (December 2026 LZ KIV recheck) ---
+for spec in "2609.04175 2609.04175_rodd_sideband_2026.pdf" "2612.13677 2612.13677_chattaraj_many_interpretations_2026.pdf" "2612.25030 2612.25030_newstead_dent_efficiency_dispute_2026.pdf" "2609.02608 2609.02608_dimauro_kinematic_edge_2026.pdf" "2609.01590 2609.01590_wu_zhang_zhu_higgsino_fermilat_2026.pdf"; do
+  url_id=${spec% *}
+  out="$ROOT/docs/papers/verified/${spec#* }"
+  if [ -f "$out" ]; then
+    echo "  [skip] $out already exists"
+  else
+    curl -sL "https://arxiv.org/pdf/${url_id}" -o "$out"
+    echo "  Downloaded ${url_id} -> $out ($(stat -c%s "$out" 2>/dev/null || stat -f%z "$out") bytes)"
+  fi
+done
+
 echo "=== Done ==="
 ls -la "$ROOT/docs/papers/verified/"*.pdf "$ROOT/docs/papers/to_verify/"*.pdf 2>&1 | wc -l
 echo "PDFs in docs/papers/"

@@ -1344,3 +1344,31 @@ Arm B: gamma_best = 1.050 pinned at lower edge (ident [1.05, 1.05]), theta_E = 1
 **Recommended next step (not run).** Test the elliptical multipole `EPL_MULTIPOLE_M3M4_ELL` with fixed amplitudes (same calibration pipeline, just swap the lens model) to see if the elliptical formalism resolves the bias the paper warned about. Alternatively, drop the multipoles entirely and report 7.34.
 
 **Guards (this round):** record-only - no VERSION change, no registry constant, no channel verdict changed.
+
+## 7.38 LZ DECEMBER 2026 KIV RECHECK - the sideband test and the efficiency dispute hit the rival higgsino reading, not the framework; the inelastic route to LZ230616 is measured CLOSED at the framework's canonical masses (2026-12-20 - record-only; decision D16)
+
+**Why this ran.** Owner brief "LZ dec 2026 updates.docx" (2026-12-20) forwarded the December 2026 LZ literature round and asked how to pursue the direct-detection path further. This is the scheduled keep-in-view recheck of the LZ event (first recheck 2026-11-01 recorded as `LZKIVReevalNoUpdate-2026-11-01`). Decision D16: context-only, no adoption; the D14 option-1 posture is reaffirmed.
+
+**What the December round says (verified against the local PDFs in `docs/papers/verified/`).**
+- arXiv:2609.04175v2 (slot [63], v1 2026-09-03, v2 2026-12-07): the thermal-higgsino reading (m = 1.1 TeV, delta = 377 keV) predicts 3-10 events in LZ's high-energy sideband (800 < S1c < 1700 phd, roughly 350-590 keV NR) against the observed zero under the SHM; the whole xenon signal rides the last ~25 km/s of the velocity distribution (v_min = 784 km/s vs the June lab cutoff v_esc + v_lab = 810 km/s). Stated caveat: LZ does not publish the sideband acceptance for WIMP-like events (the paper assumes unit acceptance). Heavy targets lower v_min to 676 / 642 / 606 km/s (W / Pb / U); RES-NOVA's projected 0.17 ton-year would test the reading. Only a non-thermal ~500 GeV higgsino (delta = 349 keV, E_R* = 281 keV) evades under the SHM.
+- arXiv:2612.25030 (slot [65]): the published ROI efficiency curve (LZ Fig. S2) cannot be reproduced with the EFT2024 NEST model - the 50% points agree within 2 keV but the published edge is much sharper; the reconstructed-energy efficiency is a near-step at 272 keV; LZ230616 sits 1.8 below the NR band in S2 at its S1 (LZ quotes 1.5; their analysis omits position-dependent g1/g2 maps). Detector-level caveat on every rate-based reinterpretation, including [63]'s sideband counts.
+- arXiv:2612.13677 (slot [64]): survey of interpretation classes for the 248 keV candidate (elastic SI, Z-mediated and Higgs-mediated inelastic among them); context citation only - none is a channel of this framework.
+
+**Measured framework-side numbers (new, calibration-gated).** `scripts/lz_dec2026_kinematics.py` (stdlib, closed-form, no RNG: artifact declares `deterministic: true`, `seed: null`; artifact `v0.3-prelim/data/results/lz_dec2026_kinematics.json`; tests `v0.3-prelim/tests/test_lz_dec2026_kinematics.py`, 9 passed) first reproduces [63]'s published numbers within +-0.8 (rule 28 Check 1: v_min 784.7/676.3/642.4/606.0 km/s vs published 784/676/642/606; E_R* 339.3 and 280.4 keV vs published 339 and 281; the splitting preferred by E_R* = 248 keV at 500 GeV is 308.7 vs published 309), then evaluates the framework regime at xenon (m_xe = 122.28 GeV, June lab cutoff 810 km/s):
+
+| m_chi (GeV) | regime | elastic E_max (keV) | delta whose peak IS 248 keV (keV) | v_min for that delta (km/s) | CM budget (keV) | delta / budget | verdict |
+|---|---|---|---|---|---|---|---|
+| 1 | framework canonical | 0.12 | 30,574 | 74,435 | 3.62 | 8.4e9 | FORBIDDEN |
+| 10 | framework canonical | 10.2 | 3,281 | 7,987 | 36.2 | 91 | FORBIDDEN |
+| 100 | comparison | 361 | 551 | 1,342 | 127 | 4.3 | FORBIDDEN |
+| 383 | T88.CE MAP mass | 1,026 | 327 | 797 | 1,249 | 0.26 | tail-only |
+| 500 | literature benchmark | 1,153 | 309 | 751 | 1,441 | 0.21 | tail-only |
+| 1,000 / 1,100 | literature benchmarks | 1,417 / 1,446 | 278 / 276 | 678 / 671 | 1,642 / 1,647 | 0.17 | reachable (framework does not live there) |
+
+Read: at the framework's canonical masses the inelastic route to LZ230616 is closed by kinematics alone - independently of, and on top of, the ~70-dex portal suppression (paper section 3.5a; D14 reason 2). Exothermic variants need stored energy Q >= ~248 keV in a 1-10 GeV particle; at halo kinetic budgets the Boltzmann population factor is <= exp(-68) - no viable population mechanism inside the framework. The 281 keV E_R* of the non-thermal 500 GeV variant sits inside the LZ ROI [215, 300] - the only literature reading that lands on the event energy from its own spectral peak without extreme-tail reliance; it requires a non-thermal history this framework does not model.
+
+**Velocity-scale disambiguation (briefing correction).** The owner brief described "the model's resonance velocity 28.47 km/s (was 29.4)" together with Path F1. These are distinct quantities: 28.47 km/s is the LIVE canonical resonance v_target of the sigma/m(v) profile (migrated from the Phase-44 value 29.4 on 2026-11-27; registry section 7.20); Path F1's three-term profile's high-velocity term peaks at v_HL = 105 +- 39 km/s. No quantity "F1 peaks at 28.47 km/s" exists. The pairing declaration in CURRENT.md governs.
+
+**KB intake.** PDFs + summaries for the three cited slots (`2609.04175_rodd_sideband_2026`, `2612.13677_chattaraj_many_interpretations_2026`, `2612.25030_newstead_dent_efficiency_dispute_2026`); two uncited KB reads: `2609.02608_dimauro_kinematic_edge_2026` (source of the benchmark delta = 377.07 keV / m = 1.1 TeV quoted by [63] and used in section 9.19's v_min ladder) and `2609.01590_wu_zhang_zhu_higgsino_fermilat_2026` (indirect-detection pressure on the same thermal-higgsino benchmark). `docs/papers/download_papers.sh` extended (idempotent re-download). Next scheduled KIV recheck: 2027-03-01.
+
+**Guards (this round):** record-only - no VERSION change, no registry constant, no channel verdict changed; new standing numbers in this section are reproduced by `v0.3-prelim/tests/test_lz_dec2026_kinematics.py`.
