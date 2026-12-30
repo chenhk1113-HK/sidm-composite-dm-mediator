@@ -1916,6 +1916,14 @@
         "host_path_lines": 3
       },
       {
+        "path": "docs/evidence/gate_run_stream_member_20261231.txt",
+        "host_path_lines": 3
+      },
+      {
+        "path": "docs/evidence/gate_run_stream_member_L8failure_20261231.txt",
+        "host_path_lines": 3
+      },
+      {
         "path": "docs/evidence/gate_run_t215_measurement_20261117.txt",
         "host_path_lines": 3
       },
@@ -2610,7 +2618,7 @@
     "pinned_source": 3,
     "pinned_exception": 3,
     "historical_frozen_code": 244,
-    "docs_prose": 180,
+    "docs_prose": 182,
     "data_artifact": 87,
     "other": 0
   },
