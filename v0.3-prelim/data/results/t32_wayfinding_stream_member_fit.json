@@ -1,0 +1,1207 @@
+{
+  "_meta": {
+    "script": "v0.3-prelim/code/t32_wayfinding_stream_member_fit.py",
+    "generated_utc": "2026-12-30T15:23:04Z",
+    "seed": 20261231,
+    "n_bootstrap": 2000,
+    "min_members": 30,
+    "cuts": {
+      "ruwe_lt": 1.4,
+      "phot_g_mean_mag_lt": 20.0
+    },
+    "constants": {
+      "K_KMS": 4.740470446,
+      "R0_KPC": 8.2,
+      "GC_DIR_DEG": [
+        266.4051,
+        -28.9362
+      ]
+    },
+    "relation": "sigma_v = v_c * w / R (the published Table 2 prediction form); implied v_c = sigma_v * R_gal / w",
+    "inputs": {
+      "table1_md5": "02fe27c103959b477e06edfc4f2df6a8",
+      "table2_md5": "3c529f6fc7a01e9e15ac8b5898f07634",
+      "selection_md5": "52209fdaf3dd8b609b7e2fc211bd933f",
+      "parquet_md5": "2543b59d87f47d3550fa051ad2b57ab1",
+      "member_jobs": {
+        "members_01": {
+          "md5": "605006f97f2aa9a8dabd67050ed8120e",
+          "rows_delivered": 399
+        },
+        "members_02": {
+          "md5": "70f883bfafb0382c2c5d051d95785173",
+          "rows_delivered": 400
+        },
+        "members_03": {
+          "md5": "8585fd5b6f1cdc11abb0fa4764ca9a8d",
+          "rows_delivered": 400
+        },
+        "members_04": {
+          "md5": "4109997fc994ef319adfa7721449662c",
+          "rows_delivered": 400
+        },
+        "members_05": {
+          "md5": "64d5f9de50078b3c6ed73e0a7272a53c",
+          "rows_delivered": 400
+        },
+        "members_06": {
+          "md5": "4c74a5ca5d0d33b2187423176a3dfa6c",
+          "rows_delivered": 242
+        }
+      }
+    },
+    "caveats": [
+      "sigma_v is a 1-D dispersion of member proper motions; none of these stars has a radial velocity.",
+      "distances are the paper's refitted isochrone distances, not measured parallaxes (0 of 2,241 members have parallax/parallax_error >= 5).",
+      "sigma_v = v_c w / R is a scaling relation carrying O(1) calibration uncertainty, so implied v_c is a diagnostic, not a percent-level potential measurement.",
+      "usable counts reflect the project's RUWE/G cuts, which keep 44.4% of the published members.",
+      "no member-based stream channel enters the SIDM fit ladder."
+    ]
+  },
+  "join": {
+    "published_rows": 2242,
+    "resolved": 2242,
+    "pass_ruwe": 2242,
+    "pass_mag": 995,
+    "usable": 995,
+    "n_unresolved": 0
+  },
+  "measurement_feasibility": {
+    "estimator": "sigma_v = v_c * w / R requires a measured internal dispersion sigma_v",
+    "n_streams_fit": 13,
+    "noise_floor_sigma_v_kms_min": 4.402434862645428,
+    "noise_floor_sigma_v_kms_max": 13.159099134003988,
+    "noise_floor_sigma_v_kms_median": 7.825899287100987,
+    "noise_share_of_observed_variance_median": 0.3261226965961953,
+    "published_sigma_v_kms_available": [
+      9.8835051
+    ],
+    "published_sigma_v_kms_median": 9.8835051,
+    "streams_where_noise_floor_exceeds_published_sigma_v_scale_2_kms": 13,
+    "streams_where_noise_floor_exceeds_their_own_measured_dispersion": [
+      "Phoenix ext.",
+      "Potomac",
+      "Yahara"
+    ],
+    "implied_v_c_physically_plausible_streams": [],
+    "implied_v_c_physically_plausible_count": 0,
+    "verdict": "NO MEMBER-BASED SIGMA/M CONSTRAINT FROM THIS SAMPLE. The proper-motion error of the published members corresponds to a velocity floor of 4.4-13.2 km/s, which is at or above the internal dispersion the width-dispersion estimator needs (4.2-29.4 km/s measured, median 9.9 km/s in the published Table 2 values). The implied circular speeds fail the 0-400 km/s physicality check for 13 of 13 streams, which is the signature of a noise-and-contamination-dominated dispersion rather than a measurable stream potential."
+  },
+  "streams_fit": [
+    {
+      "name": "Brazos",
+      "status": "fit",
+      "section": "Strong candidates",
+      "n_published": 108.33535,
+      "n_usable": 35,
+      "dist_kpc": 15.848932,
+      "r_gal_kpc": 12.058820461424766,
+      "sep_from_gc_deg": 48.26894320871635,
+      "length_deg": 15.0,
+      "width_deg_measured": 0.5212581536140667,
+      "width_deg_measured_ci68": [
+        0.4736517179825382,
+        0.5496256821566113
+      ],
+      "width_deg_measured_ci95": [
+        0.4350496692685184,
+        0.589055782966598
+      ],
+      "width_deg_published": 1.2742691,
+      "width_pc_published": 352.48328,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.17281335407869092,
+      "mu_perp_sigma_observed_mas_yr": 0.17393065738888816,
+      "astrometric_variance_mas2_yr2": 0.009529232553886866,
+      "sigma_v_par_kms": 10.71385866329325,
+      "sigma_v_par_ci68": [
+        8.906434766942013,
+        11.750103646575548
+      ],
+      "sigma_v_par_ci95": [
+        7.42660691930618,
+        13.113269109710151
+      ],
+      "sigma_v_perp_kms": 10.81543514378324,
+      "sigma_v_perp_ci68": [
+        9.361244868059053,
+        11.649850814972396
+      ],
+      "sigma_v_perp_ci95": [
+        8.12358905514512,
+        12.611700076139085
+      ],
+      "sigma_v_published_kms": 9.8835051,
+      "sigma_v_published_is_upper_limit": 0,
+      "sigma_v_published_ci68": [
+        1.4365671,
+        1.2090177
+      ],
+      "sigma_v_pred_published_kms": 6.4884565,
+      "v_c_implied_from_measured_parallel_kms": 896.0257922154594,
+      "v_c_implied_from_measured_parallel_ci95": [
+        792.8973181398196,
+        1073.5803693392988
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 904.5208778108416,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        800.4146582035386,
+        1083.7588231408454
+      ],
+      "v_c_implied_from_published_inputs_kms": 338.12501271117327,
+      "v_c_implied_from_published_inputs_ci68": [
+        296.7632568316186,
+        387.2714707777506
+      ],
+      "pm_error_rms_mas_yr": 0.09761778810179457,
+      "noise_floor_sigma_v_kms": 7.334160474554307,
+      "sigma_v_perp_observed_before_deconvolution_kms": 13.067652704900611,
+      "noise_share_of_observed_perpendicular_variance": 0.3149964424111435,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 896.0257922154594,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 70.0,
+      "n_bg_published": 14.7,
+      "published_width_w_deg": 1.0
+    },
+    {
+      "name": "Mfolozi",
+      "status": "fit",
+      "section": "Strong candidates",
+      "n_published": 331.18066,
+      "n_usable": 84,
+      "dist_kpc": 15.848932,
+      "r_gal_kpc": 12.00145663558494,
+      "sep_from_gc_deg": 47.85995988648552,
+      "length_deg": 22.0,
+      "width_deg_measured": 0.27090593475674357,
+      "width_deg_measured_ci68": [
+        0.25393831095597535,
+        0.2843269068993866
+      ],
+      "width_deg_measured_ci95": [
+        0.23987823445646703,
+        0.2960061561012135
+      ],
+      "width_deg_published": 1.009949,
+      "width_pc_published": 279.36811,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.3155823226189297,
+      "mu_perp_sigma_observed_mas_yr": 0.4032415787792057,
+      "astrometric_variance_mas2_yr2": 0.009884346381719103,
+      "sigma_v_par_kms": 22.50280640851368,
+      "sigma_v_par_ci68": [
+        20.786421842234475,
+        23.75696919437767
+      ],
+      "sigma_v_par_ci95": [
+        19.20892356402098,
+        25.246429140023366
+      ],
+      "sigma_v_perp_kms": 29.36084732891387,
+      "sigma_v_perp_ci68": [
+        26.68724399425507,
+        31.096280601445585
+      ],
+      "sigma_v_perp_ci95": [
+        24.242366897904585,
+        33.13295810872194
+      ],
+      "sigma_v_published_kms": null,
+      "sigma_v_published_is_upper_limit": 0,
+      "sigma_v_published_ci68": [
+        null,
+        null
+      ],
+      "sigma_v_pred_published_kms": 5.1694893,
+      "v_c_implied_from_measured_parallel_kms": 3603.9167916584342,
+      "v_c_implied_from_measured_parallel_ci95": [
+        3298.318080917752,
+        4070.075176401232
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 4702.26018857625,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        4303.526051727639,
+        5310.486776720746
+      ],
+      "v_c_implied_from_published_inputs_kms": NaN,
+      "v_c_implied_from_published_inputs_ci68": [
+        NaN,
+        NaN
+      ],
+      "pm_error_rms_mas_yr": 0.09942005019974141,
+      "noise_floor_sigma_v_kms": 7.469566937869839,
+      "sigma_v_perp_observed_before_deconvolution_kms": 30.296101830286798,
+      "noise_share_of_observed_perpendicular_variance": 0.06078792840820099,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 3603.9167916584342,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 181.0,
+      "n_bg_published": 49.7,
+      "published_width_w_deg": 0.5
+    },
+    {
+      "name": "Monongahela",
+      "status": "fit",
+      "section": "Additional candidates",
+      "n_published": 86.893051,
+      "n_usable": 30,
+      "dist_kpc": 12.823306,
+      "r_gal_kpc": 13.9197075069118,
+      "sep_from_gc_deg": 79.61236955215466,
+      "length_deg": 13.9,
+      "width_deg_measured": 0.5590216665754126,
+      "width_deg_measured_ci68": [
+        0.4954747025589838,
+        0.5921230689219776
+      ],
+      "width_deg_measured_ci95": [
+        0.4419240400035924,
+        0.6378732679290928
+      ],
+      "width_deg_published": 1.8042198,
+      "width_pc_published": 403.80046,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.2327499664869404,
+      "mu_perp_sigma_observed_mas_yr": 0.22447943633846024,
+      "astrometric_variance_mas2_yr2": 0.016828015136697898,
+      "sigma_v_par_kms": 11.7472161117304,
+      "sigma_v_par_ci68": [
+        8.9000252028721,
+        13.436488606258893
+      ],
+      "sigma_v_par_ci95": [
+        6.047627533367771,
+        15.413571401176238
+      ],
+      "sigma_v_perp_kms": 11.136580224626842,
+      "sigma_v_perp_ci68": [
+        8.741376111431713,
+        12.600751265562327
+      ],
+      "sigma_v_perp_ci95": [
+        5.5755479318047225,
+        13.984624871287219
+      ],
+      "sigma_v_published_kms": null,
+      "sigma_v_published_is_upper_limit": 0,
+      "sigma_v_published_ci68": [
+        null,
+        null
+      ],
+      "sigma_v_pred_published_kms": 6.3732669,
+      "v_c_implied_from_measured_parallel_kms": 1306.9502434750307,
+      "v_c_implied_from_measured_parallel_ci95": [
+        1145.3897506537232,
+        1653.2558526191121
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 1239.0132349332655,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        1085.8508709891748,
+        1567.3174188173255
+      ],
+      "v_c_implied_from_published_inputs_kms": NaN,
+      "v_c_implied_from_published_inputs_ci68": [
+        NaN,
+        NaN
+      ],
+      "pm_error_rms_mas_yr": 0.1297228396879204,
+      "noise_floor_sigma_v_kms": 7.885657244198227,
+      "sigma_v_perp_observed_before_deconvolution_kms": 13.645768914668226,
+      "noise_share_of_observed_perpendicular_variance": 0.33394870803153487,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 1306.9502434750307,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 63.0,
+      "n_bg_published": 38.3,
+      "published_width_w_deg": 1.0
+    },
+    {
+      "name": "Patuxent",
+      "status": "fit",
+      "section": "Strong candidates",
+      "n_published": 107.74977,
+      "n_usable": 50,
+      "dist_kpc": 9.6382902,
+      "r_gal_kpc": 5.225472445108222,
+      "sep_from_gc_deg": 32.823794748948394,
+      "length_deg": 12.7,
+      "width_deg_measured": 0.21912011479439308,
+      "width_deg_measured_ci68": [
+        0.19914891543657598,
+        0.23216060628405896
+      ],
+      "width_deg_measured_ci95": [
+        0.18304889884853282,
+        0.24950794289053405
+      ],
+      "width_deg_published": 0.22769379,
+      "width_pc_published": 38.302626,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.20559356190518574,
+      "mu_perp_sigma_observed_mas_yr": 0.3399078194283039,
+      "astrometric_variance_mas2_yr2": 0.009284168084385246,
+      "sigma_v_par_kms": 8.298062240863604,
+      "sigma_v_par_ci68": [
+        5.713903830075273,
+        9.38429046795779
+      ],
+      "sigma_v_par_ci95": [
+        4.032893277879579,
+        10.465373522639135
+      ],
+      "sigma_v_perp_kms": 14.893348923746483,
+      "sigma_v_perp_ci68": [
+        13.384150101665387,
+        15.983660352546572
+      ],
+      "sigma_v_perp_ci95": [
+        12.068270341143295,
+        17.212383681166216
+      ],
+      "sigma_v_published_kms": null,
+      "sigma_v_published_is_upper_limit": 0,
+      "sigma_v_published_ci68": [
+        null,
+        null
+      ],
+      "sigma_v_pred_published_kms": 1.6340006,
+      "v_c_implied_from_measured_parallel_kms": 1176.366469810765,
+      "v_c_implied_from_measured_parallel_ci95": [
+        1033.0956099266755,
+        1408.1786754721309
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 2111.3406706942515,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        1854.1983590409147,
+        2527.396849050742
+      ],
+      "v_c_implied_from_published_inputs_kms": NaN,
+      "v_c_implied_from_published_inputs_ci68": [
+        NaN,
+        NaN
+      ],
+      "pm_error_rms_mas_yr": 0.09635438798718637,
+      "noise_floor_sigma_v_kms": 4.402434862645428,
+      "sigma_v_perp_observed_before_deconvolution_kms": 15.53039841357254,
+      "noise_share_of_observed_perpendicular_variance": 0.08035643916329506,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 1176.366469810765,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 86.0,
+      "n_bg_published": 12.7,
+      "published_width_w_deg": 0.25
+    },
+    {
+      "name": "Phoenix ext.",
+      "status": "fit",
+      "section": "Extensions of known streams",
+      "n_published": 72.889065,
+      "n_usable": 47,
+      "dist_kpc": 12.705741,
+      "r_gal_kpc": 18.02199747768415,
+      "sep_from_gc_deg": 117.46902467595433,
+      "length_deg": 9.3,
+      "width_deg_measured": 0.47164814655228643,
+      "width_deg_measured_ci68": [
+        0.42487390263760016,
+        0.5041055114074271
+      ],
+      "width_deg_measured_ci95": [
+        0.3784278929039317,
+        0.5436195764544178
+      ],
+      "width_deg_published": 0.48492175,
+      "width_pc_published": 107.5348,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.1642137075390866,
+      "mu_perp_sigma_observed_mas_yr": 0.14820208532032303,
+      "astrometric_variance_mas2_yr2": 0.01688206725272963,
+      "sigma_v_par_kms": 6.04838550796229,
+      "sigma_v_par_ci68": [
+        3.8253273937752486,
+        7.38809684734407
+      ],
+      "sigma_v_par_ci95": [
+        0.0,
+        8.731127372938076
+      ],
+      "sigma_v_perp_kms": 4.293681586714529,
+      "sigma_v_perp_ci68": [
+        0.0,
+        5.720067699409683
+      ],
+      "sigma_v_perp_ci95": [
+        0.0,
+        7.170151939011818
+      ],
+      "sigma_v_published_kms": 5.0357517,
+      "sigma_v_published_is_upper_limit": 1,
+      "sigma_v_published_ci68": [
+        null,
+        null
+      ],
+      "sigma_v_pred_published_kms": 1.280094,
+      "v_c_implied_from_measured_parallel_kms": 1042.1899737721544,
+      "v_c_implied_from_measured_parallel_ci95": [
+        904.2113144803591,
+        1298.9186290248083
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 739.8390685172405,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        641.8895532324035,
+        922.08788489794
+      ],
+      "v_c_implied_from_published_inputs_kms": 843.9528825612142,
+      "v_c_implied_from_published_inputs_ci68": [
+        843.9528825612142,
+        843.9528825612142
+      ],
+      "pm_error_rms_mas_yr": 0.12993100958866452,
+      "noise_floor_sigma_v_kms": 7.825899287100987,
+      "sigma_v_perp_observed_before_deconvolution_kms": 8.926387915609489,
+      "noise_share_of_observed_perpendicular_variance": 0.768629408413696,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 1042.1899737721544,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 79.0,
+      "n_bg_published": 7.3,
+      "published_width_w_deg": 1.0
+    },
+    {
+      "name": "Potomac",
+      "status": "fit",
+      "section": "Strong candidates",
+      "n_published": 200.29106,
+      "n_usable": 36,
+      "dist_kpc": 19.678863,
+      "r_gal_kpc": 17.170344113955565,
+      "sep_from_gc_deg": 60.34579274650701,
+      "length_deg": 33.9,
+      "width_deg_measured": 0.5114877468822476,
+      "width_deg_measured_ci68": [
+        0.45282307397527377,
+        0.5517318797985519
+      ],
+      "width_deg_measured_ci95": [
+        0.4090866845224116,
+        0.592873310684841
+      ],
+      "width_deg_published": 1.4394384,
+      "width_pc_published": 494.39089,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.16889482576526488,
+      "mu_perp_sigma_observed_mas_yr": 0.14818192715747042,
+      "astrometric_variance_mas2_yr2": 0.019897999981723983,
+      "sigma_v_par_kms": 8.664888486991911,
+      "sigma_v_par_ci68": [
+        3.9129270720951594,
+        10.84279461906776
+      ],
+      "sigma_v_par_ci95": [
+        0.0,
+        13.295396136149918
+      ],
+      "sigma_v_perp_kms": 4.2339212968339615,
+      "sigma_v_perp_ci68": [
+        0.0,
+        7.174531724367743
+      ],
+      "sigma_v_perp_ci95": [
+        0.0,
+        9.322841457331648
+      ],
+      "sigma_v_published_kms": null,
+      "sigma_v_published_is_upper_limit": 0,
+      "sigma_v_published_ci68": [
+        null,
+        null
+      ],
+      "sigma_v_pred_published_kms": 6.1785927,
+      "v_c_implied_from_measured_parallel_kms": 846.8946177174848,
+      "v_c_implied_from_measured_parallel_ci95": [
+        730.6387867787496,
+        1058.8862215819406
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 413.81780775495196,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        357.0117635419679,
+        517.4031877282956
+      ],
+      "v_c_implied_from_published_inputs_kms": NaN,
+      "v_c_implied_from_published_inputs_ci68": [
+        NaN,
+        NaN
+      ],
+      "pm_error_rms_mas_yr": 0.14106027074170807,
+      "noise_floor_sigma_v_kms": 13.159099134003988,
+      "sigma_v_perp_observed_before_deconvolution_kms": 13.823457583626777,
+      "noise_share_of_observed_perpendicular_variance": 0.9061893396514678,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 846.8946177174848,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 124.0,
+      "n_bg_published": 26.3,
+      "published_width_w_deg": 1.0
+    },
+    {
+      "name": "Ravi ext.",
+      "status": "fit",
+      "section": "Extensions of known streams",
+      "n_published": 371.10028,
+      "n_usable": 98,
+      "dist_kpc": 21.086281,
+      "r_gal_kpc": 17.559904299171247,
+      "sep_from_gc_deg": 53.94754550096983,
+      "length_deg": 16.0,
+      "width_deg_measured": 0.5422986835811647,
+      "width_deg_measured_ci68": [
+        0.5102005459243323,
+        0.5673430553333071
+      ],
+      "width_deg_measured_ci95": [
+        0.4815445219228195,
+        0.5939848159498058
+      ],
+      "width_deg_published": 0.93933887,
+      "width_pc_published": 345.70023,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.16299677968381635,
+      "mu_perp_sigma_observed_mas_yr": 0.23334086914558252,
+      "astrometric_variance_mas2_yr2": 0.012884578356038373,
+      "sigma_v_par_kms": 11.692785893139952,
+      "sigma_v_par_ci68": [
+        10.097238001849334,
+        13.033623666901564
+      ],
+      "sigma_v_par_ci95": [
+        8.361312848476594,
+        14.352113602917559
+      ],
+      "sigma_v_perp_kms": 20.378718812631668,
+      "sigma_v_perp_ci68": [
+        18.258284592638457,
+        21.925584177812606
+      ],
+      "sigma_v_perp_ci95": [
+        16.249905641374585,
+        23.60413336864445
+      ],
+      "sigma_v_published_kms": null,
+      "sigma_v_published_is_upper_limit": 0,
+      "sigma_v_published_ci68": [
+        null,
+        null
+      ],
+      "sigma_v_pred_published_kms": 4.2125604,
+      "v_c_implied_from_measured_parallel_kms": 1028.7840787105963,
+      "v_c_implied_from_measured_parallel_ci95": [
+        939.2634910698996,
+        1158.5808294199871
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 1793.0116612548006,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        1636.991111477898,
+        2019.227338996046
+      ],
+      "v_c_implied_from_published_inputs_kms": NaN,
+      "v_c_implied_from_published_inputs_ci68": [
+        NaN,
+        NaN
+      ],
+      "pm_error_rms_mas_yr": 0.11351025661163124,
+      "noise_floor_sigma_v_kms": 11.346359469791846,
+      "sigma_v_perp_observed_before_deconvolution_kms": 23.324494713970612,
+      "noise_share_of_observed_perpendicular_variance": 0.23664023535221568,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 1028.7840787105963,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 397.0,
+      "n_bg_published": 153.3,
+      "published_width_w_deg": 1.0
+    },
+    {
+      "name": "Retaruke",
+      "status": "fit",
+      "section": "Strong candidates",
+      "n_published": 288.43242,
+      "n_usable": 121,
+      "dist_kpc": 31.477483,
+      "r_gal_kpc": 37.663383462861574,
+      "sep_from_gc_deg": 134.28683395378383,
+      "length_deg": 18.0,
+      "width_deg_measured": 0.5880604694868903,
+      "width_deg_measured_ci68": [
+        0.5620700861621797,
+        0.609188024583974
+      ],
+      "width_deg_measured_ci95": [
+        0.5384468597152066,
+        0.6319268209410516
+      ],
+      "width_deg_published": 1.8437195,
+      "width_pc_published": 1012.9132,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.16633917122024755,
+      "mu_perp_sigma_observed_mas_yr": 0.1424049655677497,
+      "astrometric_variance_mas2_yr2": 0.0058534776592215915,
+      "sigma_v_par_kms": 22.03948596824708,
+      "sigma_v_par_ci68": [
+        19.899039762342365,
+        23.793185078792497
+      ],
+      "sigma_v_par_ci95": [
+        17.54218260968701,
+        25.49586811468468
+      ],
+      "sigma_v_perp_kms": 17.922138853800714,
+      "sigma_v_perp_ci68": [
+        15.869500355111487,
+        20.51143275106251
+      ],
+      "sigma_v_perp_ci95": [
+        13.728315003512176,
+        22.34470981719853
+      ],
+      "sigma_v_published_kms": null,
+      "sigma_v_published_is_upper_limit": 0,
+      "sigma_v_published_ci68": [
+        null,
+        null
+      ],
+      "sigma_v_pred_published_kms": 5.3789411,
+      "v_c_implied_from_measured_parallel_kms": 2569.3391897175093,
+      "v_c_implied_from_measured_parallel_ci95": [
+        2390.983829895065,
+        2806.0834294868823
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 2089.3433624981894,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        1944.3077873190432,
+        2281.8597916062527
+      ],
+      "v_c_implied_from_published_inputs_kms": NaN,
+      "v_c_implied_from_published_inputs_ci68": [
+        NaN,
+        NaN
+      ],
+      "pm_error_rms_mas_yr": 0.07650802349571965,
+      "noise_floor_sigma_v_kms": 11.41638020812064,
+      "sigma_v_perp_observed_before_deconvolution_kms": 21.24939524201293,
+      "noise_share_of_observed_perpendicular_variance": 0.28864477400289745,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 2569.3391897175093,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 217.0,
+      "n_bg_published": 123.3,
+      "published_width_w_deg": 1.0
+    },
+    {
+      "name": "Schuylkill",
+      "status": "fit",
+      "section": "Additional candidates",
+      "n_published": 229.26865,
+      "n_usable": 45,
+      "dist_kpc": 21.453967,
+      "r_gal_kpc": 20.30587418388861,
+      "sep_from_gc_deg": 70.89066410300588,
+      "length_deg": 13.6,
+      "width_deg_measured": 0.5657970101188252,
+      "width_deg_measured_ci68": [
+        0.515021870739222,
+        0.6012144707268056
+      ],
+      "width_deg_measured_ci95": [
+        0.4743158156090032,
+        0.6386863830215143
+      ],
+      "width_deg_published": 1.5697083,
+      "width_pc_published": 587.76529,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.12956199202555957,
+      "mu_perp_sigma_observed_mas_yr": 0.182051078802525,
+      "astrometric_variance_mas2_yr2": 0.011006974978278553,
+      "sigma_v_par_kms": 7.731575098666178,
+      "sigma_v_par_ci68": [
+        5.385364475358887,
+        9.114949968729922
+      ],
+      "sigma_v_par_ci95": [
+        0.0,
+        10.572969587860587
+      ],
+      "sigma_v_perp_kms": 15.131253249815755,
+      "sigma_v_perp_ci68": [
+        13.361840744188953,
+        16.322087698736773
+      ],
+      "sigma_v_perp_ci95": [
+        11.791165807614009,
+        17.740241813620187
+      ],
+      "sigma_v_published_kms": null,
+      "sigma_v_published_is_upper_limit": 0,
+      "sigma_v_published_ci68": [
+        null,
+        null
+      ],
+      "sigma_v_pred_published_kms": 6.1227216,
+      "v_c_implied_from_measured_parallel_kms": 741.0440858417475,
+      "v_c_implied_from_measured_parallel_ci95": [
+        656.4732821794763,
+        883.9691135142459
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 1450.2770249342977,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        1284.7658281310705,
+        1729.9916706372917
+      ],
+      "v_c_implied_from_published_inputs_kms": NaN,
+      "v_c_implied_from_published_inputs_ci68": [
+        NaN,
+        NaN
+      ],
+      "pm_error_rms_mas_yr": 0.10491413145176656,
+      "noise_floor_sigma_v_kms": 10.669966139654568,
+      "sigma_v_perp_observed_before_deconvolution_kms": 18.51493997644699,
+      "noise_share_of_observed_perpendicular_variance": 0.3321096275326734,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 741.0440858417475,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 150.0,
+      "n_bg_published": 58.0,
+      "published_width_w_deg": 1.0
+    },
+    {
+      "name": "Skagit",
+      "status": "fit",
+      "section": "Additional candidates",
+      "n_published": 57.135468,
+      "n_usable": 31,
+      "dist_kpc": 13.121999,
+      "r_gal_kpc": 15.373383498228613,
+      "sep_from_gc_deg": 89.1783614540908,
+      "length_deg": 11.0,
+      "width_deg_measured": 0.2597244596649477,
+      "width_deg_measured_ci68": [
+        0.2312782635052699,
+        0.2776607626975806
+      ],
+      "width_deg_measured_ci95": [
+        0.2086195995462286,
+        0.3035873979418412
+      ],
+      "width_deg_published": 0.6975137,
+      "width_pc_published": 159.74604,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.21050171926118352,
+      "mu_perp_sigma_observed_mas_yr": 0.18025316231142785,
+      "astrometric_variance_mas2_yr2": 0.006379596503687881,
+      "sigma_v_par_kms": 12.114925558287812,
+      "sigma_v_par_ci68": [
+        9.87579568043969,
+        13.44495414064994
+      ],
+      "sigma_v_par_ci95": [
+        7.288806168017925,
+        15.218489121708473
+      ],
+      "sigma_v_perp_kms": 10.051670318103476,
+      "sigma_v_perp_ci68": [
+        8.459404076760363,
+        11.129570101845415
+      ],
+      "sigma_v_perp_ci95": [
+        6.705530065175037,
+        12.21619140911583
+      ],
+      "sigma_v_published_kms": null,
+      "sigma_v_published_is_upper_limit": 0,
+      "sigma_v_published_ci68": [
+        null,
+        null
+      ],
+      "sigma_v_pred_published_kms": 2.2614511,
+      "v_c_implied_from_measured_parallel_kms": 3131.1220141201034,
+      "v_c_implied_from_measured_parallel_ci95": [
+        2678.731164330496,
+        3898.1434417671003
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 2597.8703757003905,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        2222.524802577903,
+        3234.2627728748303
+      ],
+      "v_c_implied_from_published_inputs_kms": NaN,
+      "v_c_implied_from_published_inputs_ci68": [
+        NaN,
+        NaN
+      ],
+      "pm_error_rms_mas_yr": 0.07987237634932293,
+      "noise_floor_sigma_v_kms": 4.968417117355534,
+      "sigma_v_perp_observed_before_deconvolution_kms": 11.212548543300667,
+      "noise_share_of_observed_perpendicular_variance": 0.19634842690475562,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 3131.1220141201034,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 65.0,
+      "n_bg_published": 30.0,
+      "published_width_w_deg": 0.5
+    },
+    {
+      "name": "Snoqualmie",
+      "status": "fit",
+      "section": "Strong candidates",
+      "n_published": 82.342848,
+      "n_usable": 45,
+      "dist_kpc": 16.29296,
+      "r_gal_kpc": 13.874294687337848,
+      "sep_from_gc_deg": 58.35137906155113,
+      "length_deg": 16.6,
+      "width_deg_measured": 0.2620034667405716,
+      "width_deg_measured_ci68": [
+        0.2391756343225124,
+        0.2787482738496595
+      ],
+      "width_deg_measured_ci95": [
+        0.2172121269805602,
+        0.2967884147406588
+      ],
+      "width_deg_published": 0.38854032,
+      "width_pc_published": 110.48758,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.2848492772722776,
+      "mu_perp_sigma_observed_mas_yr": 0.2064165609401267,
+      "astrometric_variance_mas2_yr2": 0.016026052830353903,
+      "sigma_v_par_kms": 19.7085866249191,
+      "sigma_v_par_ci68": [
+        17.370538363099918,
+        21.48249598560296
+      ],
+      "sigma_v_par_ci95": [
+        15.30054394365208,
+        23.50699046362876
+      ],
+      "sigma_v_perp_kms": 12.59253505713781,
+      "sigma_v_perp_ci68": [
+        10.472201801843696,
+        14.126339031975428
+      ],
+      "sigma_v_perp_ci95": [
+        7.922682773904408,
+        15.4900788523523
+      ],
+      "sigma_v_published_kms": null,
+      "sigma_v_published_is_upper_limit": 0,
+      "sigma_v_published_ci68": [
+        null,
+        null
+      ],
+      "sigma_v_pred_published_kms": 1.7451647,
+      "v_c_implied_from_measured_parallel_kms": 3670.1346542268366,
+      "v_c_implied_from_measured_parallel_ci95": [
+        3239.9782797084804,
+        4426.953591280751
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 2344.982934460299,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        2070.1403326410054,
+        2828.542165679211
+      ],
+      "v_c_implied_from_published_inputs_kms": NaN,
+      "v_c_implied_from_published_inputs_ci68": [
+        NaN,
+        NaN
+      ],
+      "pm_error_rms_mas_yr": 0.1265940473733023,
+      "noise_floor_sigma_v_kms": 9.777655233471316,
+      "sigma_v_perp_observed_before_deconvolution_kms": 15.942850467525366,
+      "noise_share_of_observed_perpendicular_variance": 0.376129584202407,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 3670.1346542268366,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 82.0,
+      "n_bg_published": 18.7,
+      "published_width_w_deg": 0.5
+    },
+    {
+      "name": "Yahara",
+      "status": "fit",
+      "section": "Strong candidates",
+      "n_published": 39.769956,
+      "n_usable": 57,
+      "dist_kpc": 11.748976,
+      "r_gal_kpc": 9.849174547009653,
+      "sep_from_gc_deg": 55.81144285154265,
+      "length_deg": 7.1,
+      "width_deg_measured": 0.5514630461736151,
+      "width_deg_measured_ci68": [
+        0.5094942022028794,
+        0.5818543013565405
+      ],
+      "width_deg_measured_ci95": [
+        0.4706043285566332,
+        0.6157807867253685
+      ],
+      "width_deg_published": 0.36349221,
+      "width_pc_published": 74.537098,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.18211239203206042,
+      "mu_perp_sigma_observed_mas_yr": 0.18274374303562446,
+      "astrometric_variance_mas2_yr2": 0.017518292055279355,
+      "sigma_v_par_kms": 6.966776594637295,
+      "sigma_v_par_ci68": [
+        5.564230947635983,
+        7.886937046958895
+      ],
+      "sigma_v_par_ci95": [
+        4.228991301602723,
+        8.752439089376875
+      ],
+      "sigma_v_perp_kms": 7.017872239324606,
+      "sigma_v_perp_ci68": [
+        5.865876279270945,
+        7.670534643413881
+      ],
+      "sigma_v_perp_ci95": [
+        4.879494326453002,
+        8.42972256191266
+      ],
+      "sigma_v_published_kms": null,
+      "sigma_v_published_is_upper_limit": 0,
+      "sigma_v_published_ci68": [
+        null,
+        null
+      ],
+      "sigma_v_pred_published_kms": 1.7162712,
+      "v_c_implied_from_measured_parallel_kms": 606.789306413093,
+      "v_c_implied_from_measured_parallel_ci95": [
+        543.4107239634973,
+        711.047189407883
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 611.2396128610433,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        547.3962000145431,
+        716.262142701184
+      ],
+      "v_c_implied_from_published_inputs_kms": NaN,
+      "v_c_implied_from_published_inputs_ci68": [
+        NaN,
+        NaN
+      ],
+      "pm_error_rms_mas_yr": 0.13235668496634145,
+      "noise_floor_sigma_v_kms": 7.371694711264026,
+      "sigma_v_perp_observed_before_deconvolution_kms": 10.178035846054039,
+      "noise_share_of_observed_perpendicular_variance": 0.5245739623566809,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 606.789306413093,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 90.0,
+      "n_bg_published": 48.3,
+      "published_width_w_deg": 1.0
+    },
+    {
+      "name": "Yaqui",
+      "status": "fit",
+      "section": "Strong candidates",
+      "n_published": 233.66005,
+      "n_usable": 89,
+      "dist_kpc": 14.321879,
+      "r_gal_kpc": 11.305582568738325,
+      "sep_from_gc_deg": 52.02037164739126,
+      "length_deg": 16.4,
+      "width_deg_measured": 0.5282415311208901,
+      "width_deg_measured_ci68": [
+        0.5015917272926155,
+        0.5487197651228741
+      ],
+      "width_deg_measured_ci95": [
+        0.4785101345517664,
+        0.5741276098641496
+      ],
+      "width_deg_published": 1.1843382,
+      "width_pc_published": 296.04184,
+      "width_poor_fit_flag": 0.0,
+      "mu_par_sigma_observed_mas_yr": 0.3370539776718058,
+      "mu_perp_sigma_observed_mas_yr": 0.1908196313043284,
+      "astrometric_variance_mas2_yr2": 0.011874822575923781,
+      "sigma_v_par_kms": 21.654450315490973,
+      "sigma_v_par_ci68": [
+        20.151436261986195,
+        22.808700422267727
+      ],
+      "sigma_v_par_ci95": [
+        18.904343110187874,
+        23.95059464919065
+      ],
+      "sigma_v_perp_kms": 10.634936732461862,
+      "sigma_v_perp_ci68": [
+        9.319691057392657,
+        11.565032292506658
+      ],
+      "sigma_v_perp_ci95": [
+        8.022642682280829,
+        12.507930887034066
+      ],
+      "sigma_v_published_kms": null,
+      "sigma_v_published_is_upper_limit": 0,
+      "sigma_v_published_ci68": [
+        null,
+        null
+      ],
+      "sigma_v_pred_published_kms": 5.8554303,
+      "v_c_implied_from_measured_parallel_kms": 1854.0873856254943,
+      "v_c_implied_from_measured_parallel_ci95": [
+        1705.9029093004306,
+        2046.7820617051261
+      ],
+      "v_c_implied_from_measured_perpendicular_kms": 910.5796617001627,
+      "v_c_implied_from_measured_perpendicular_ci95": [
+        837.8032805180151,
+        1005.2158985444252
+      ],
+      "v_c_implied_from_published_inputs_kms": NaN,
+      "v_c_implied_from_published_inputs_ci68": [
+        NaN,
+        NaN
+      ],
+      "pm_error_rms_mas_yr": 0.108971659507983,
+      "noise_floor_sigma_v_kms": 7.398352304974094,
+      "sigma_v_perp_observed_before_deconvolution_kms": 12.955211157367604,
+      "noise_share_of_observed_perpendicular_variance": 0.3261226965961953,
+      "v_c_implied_physicality_check": {
+        "v_c_implied_kms": 1854.0873856254943,
+        "requires_0_to_400_kms": false,
+        "local_circular_speed_kms": 230.0
+      },
+      "n_on_published": 163.0,
+      "n_bg_published": 33.3,
+      "published_width_w_deg": 1.0
+    }
+  ],
+  "streams_skipped": [
+    {
+      "name": "Allegheny",
+      "status": "skipped",
+      "n_usable": 18,
+      "reason": "n_usable=18 < MIN_MEMBERS=30"
+    },
+    {
+      "name": "Anacostia",
+      "status": "skipped",
+      "n_usable": 17,
+      "reason": "n_usable=17 < MIN_MEMBERS=30"
+    },
+    {
+      "name": "Bandon",
+      "status": "skipped",
+      "n_usable": 17,
+      "reason": "n_usable=17 < MIN_MEMBERS=30"
+    },
+    {
+      "name": "Magothy",
+      "status": "skipped",
+      "n_usable": 14,
+      "reason": "n_usable=14 < MIN_MEMBERS=30"
+    },
+    {
+      "name": "Mula Mutha",
+      "status": "skipped",
+      "n_usable": 28,
+      "reason": "n_usable=28 < MIN_MEMBERS=30"
+    },
+    {
+      "name": "SGP-S ext.",
+      "status": "skipped",
+      "n_usable": 20,
+      "reason": "n_usable=20 < MIN_MEMBERS=30"
+    },
+    {
+      "name": "Skykomish",
+      "status": "skipped",
+      "n_usable": 10,
+      "reason": "n_usable=10 < MIN_MEMBERS=30"
+    },
+    {
+      "name": "Soan",
+      "status": "skipped",
+      "n_usable": 15,
+      "reason": "n_usable=15 < MIN_MEMBERS=30"
+    },
+    {
+      "name": "Spiti",
+      "status": "skipped",
+      "n_usable": 11,
+      "reason": "n_usable=11 < MIN_MEMBERS=30"
+    }
+  ],
+  "pooled_from_measured": {
+    "status": "ok",
+    "n_streams": 13,
+    "v_c_pooled_kms": 1043.2649841322236,
+    "v_c_pooled_err_kms": 22.15805626005287,
+    "v_c_pooled_ci68": [
+      1021.1069278721708,
+      1065.4230403922766
+    ],
+    "v_c_pooled_ci95": [
+      999.83519386252,
+      1086.6947744019271
+    ],
+    "between_stream_tau_kms": 1268.8539492631655,
+    "between_stream_relative_scatter": 1.216233620951617,
+    "chi2": 12.694902648637925,
+    "dof": 12,
+    "relative_measurement_precision": 0.021239144989116738
+  },
+  "relation_from_published_inputs": [
+    {
+      "name": "Brazos",
+      "sigma_v_published_kms": 9.8835051,
+      "width_pc_published": 352.48328,
+      "r_gal_kpc": 12.058820461424766,
+      "v_c_implied_kms": 338.12501271117327,
+      "is_upper_limit": 0,
+      "sigma_v_pred_published_kms": 6.4884565
+    },
+    {
+      "name": "Phoenix ext.",
+      "sigma_v_published_kms": 5.0357517,
+      "width_pc_published": 107.5348,
+      "r_gal_kpc": 18.02199747768415,
+      "v_c_implied_kms": 843.9528825612142,
+      "is_upper_limit": 1,
+      "sigma_v_pred_published_kms": 1.280094
+    }
+  ],
+  "relation_from_published_v_c_summary": {
+    "n": 1,
+    "median_kms": 338.12501271117327,
+    "min_kms": 338.12501271117327,
+    "max_kms": 338.12501271117327
+  }
+}

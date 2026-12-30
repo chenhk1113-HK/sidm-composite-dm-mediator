@@ -1,0 +1,185 @@
+{
+  "_meta": {
+    "script": "v0.3-prelim/code/t32_stream_channel_sidm_leverage.py",
+    "generated_utc": "2026-12-30T15:53:06Z",
+    "declared_inputs": {
+      "R0_kpc": 8.2,
+      "R_s0_kpc": 20.0,
+      "sigma_ref_cm2_g": 0.1,
+      "K_rel": [
+        0.0,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "c_nfw": 15.0,
+      "vmax_vicso": "T88 Eq 3.1 (3.64 x (1 + 2.2 sigma/m / 0.1)), v_max = Vmax/0.0354",
+      "core_radius": "T90 Eq 4.2 (11.4 kpc (v_max/1000)^2 (sigma/m/0.1))",
+      "relation_scatter_pct": 90.0,
+      "relation_scatter_dex": 0.63,
+      "relation_measured_over_predicted_median": 0.43,
+      "relation_scatter_source": "deposited table2_stream_derived.csv, rows with both sigma_v_kms and sigma_v_pred_kms"
+    },
+    "measured_source": "v0.3-prelim/data/results/t32_wayfinding_stream_member_fit.json"
+  },
+  "measured": {
+    "n_streams": 13,
+    "sigma_v_member_kms": 11.136580224626842,
+    "sigma_v_member_min_kms": 4.2339212968339615,
+    "sigma_v_member_max_kms": 29.36084732891387,
+    "member_noise_floor_kms": 7.825899287100987,
+    "sigma_v_published_kms": 9.8835051,
+    "width_member_deg": 0.5212581536140667,
+    "width_published_deg": 1.009949,
+    "R_med_kpc": 13.9197075069118,
+    "member_sigma_v_relative_precision": 0.12264495434284968,
+    "noise_share_of_observed_variance_median": 0.3261226965961953,
+    "n_streams_with_measured_published_sigma_v": 1,
+    "implied_v_c_plausible_streams": 0,
+    "fit_verdict": "NO MEMBER-BASED SIGMA/M CONSTRAINT FROM THIS SAMPLE. The proper-motion error of the published members corresponds to a velocity floor of 4.4-13.2 km/s, which is at or above the internal dispersion the width-dispersion estimator needs (4.2-29.4 km/s measured, median 9.9 km/s in the published Table 2 values). The implied circular speeds fail the 0-400 km/s physicality check for 13 of 13 streams, which is the signature of a noise-and-contamination-dominated dispersion rather than a measurable stream potential."
+  },
+  "host_profile_response_PROXY_ONLY": {
+    "sigma_m=0.05": {
+      "20": {
+        "v_c_kms_cdm": 126.38988383943625,
+        "v_c_kms_sidm": 265.41875606281616,
+        "delta_pct": 110.00000000000001
+      },
+      "30": {
+        "v_c_kms_cdm": 110.1187515199719,
+        "v_c_kms_sidm": 231.249378191941,
+        "delta_pct": 110.00000000000001
+      },
+      "40": {
+        "v_c_kms_cdm": 99.46125319691886,
+        "v_c_kms_sidm": 208.86863171352965,
+        "delta_pct": 110.00000000000004
+      },
+      "50": {
+        "v_c_kms_cdm": 91.72446202109228,
+        "v_c_kms_sidm": 192.62137024429381,
+        "delta_pct": 110.00000000000003
+      },
+      "60": {
+        "v_c_kms_cdm": 85.74944277201311,
+        "v_c_kms_sidm": 180.07382982122755,
+        "delta_pct": 110.00000000000001
+      },
+      "r_core_kpc": 0.2657722838264867,
+      "v_max_cdm_kms": 102.82485875706215,
+      "v_max_sidm_kms": 215.93220338983053
+    },
+    "sigma_m=0.10": {
+      "20": {
+        "v_c_kms_cdm": 126.38988383943625,
+        "v_c_kms_sidm": 404.44762828619605,
+        "delta_pct": 220.00000000000003
+      },
+      "30": {
+        "v_c_kms_cdm": 110.1187515199719,
+        "v_c_kms_sidm": 352.38000486391013,
+        "delta_pct": 220.00000000000006
+      },
+      "40": {
+        "v_c_kms_cdm": 99.46125319691886,
+        "v_c_kms_sidm": 318.2760102301404,
+        "delta_pct": 220.00000000000006
+      },
+      "50": {
+        "v_c_kms_cdm": 91.72446202109228,
+        "v_c_kms_sidm": 293.51827846749535,
+        "delta_pct": 220.00000000000006
+      },
+      "60": {
+        "v_c_kms_cdm": 85.74944277201311,
+        "v_c_kms_sidm": 274.398216870442,
+        "delta_pct": 220.00000000000009
+      },
+      "r_core_kpc": 1.2342440754572448,
+      "v_max_cdm_kms": 102.82485875706215,
+      "v_max_sidm_kms": 329.0395480225989
+    },
+    "sigma_m=0.20": {
+      "20": {
+        "v_c_kms_cdm": 126.38988383943625,
+        "v_c_kms_sidm": 682.5053727329558,
+        "delta_pct": 440.00000000000006
+      },
+      "30": {
+        "v_c_kms_cdm": 110.1187515199719,
+        "v_c_kms_sidm": 594.6412582078483,
+        "delta_pct": 440.00000000000006
+      },
+      "40": {
+        "v_c_kms_cdm": 99.46125319691886,
+        "v_c_kms_sidm": 537.090767263362,
+        "delta_pct": 440.0000000000001
+      },
+      "50": {
+        "v_c_kms_cdm": 91.72446202109228,
+        "v_c_kms_sidm": 495.31209491389836,
+        "delta_pct": 440.00000000000006
+      },
+      "60": {
+        "v_c_kms_cdm": 85.74944277201311,
+        "v_c_kms_sidm": 463.04699096887083,
+        "delta_pct": 440.00000000000006
+      },
+      "r_core_kpc": 7.029405711002586,
+      "v_max_cdm_kms": 102.82485875706215,
+      "v_max_sidm_kms": 555.2542372881356
+    },
+    "sigma_m=0.40": {
+      "20": {
+        "v_c_kms_cdm": 126.38988383943625,
+        "v_c_kms_sidm": 312.6136319684872,
+        "delta_pct": 147.3407067654455
+      },
+      "30": {
+        "v_c_kms_cdm": 110.1187515199719,
+        "v_c_kms_sidm": 524.573150117407,
+        "delta_pct": 376.37041182969347
+      },
+      "40": {
+        "v_c_kms_cdm": 99.46125319691886,
+        "v_c_kms_sidm": 762.7167888810754,
+        "delta_pct": 666.8481588212113
+      },
+      "50": {
+        "v_c_kms_cdm": 91.72446202109228,
+        "v_c_kms_sidm": 898.8997278067044,
+        "delta_pct": 879.9999999999999
+      },
+      "60": {
+        "v_c_kms_cdm": 85.74944277201311,
+        "v_c_kms_sidm": 840.3445391657285,
+        "delta_pct": 880.0
+      },
+      "r_core_kpc": 46.30343789332568,
+      "v_max_cdm_kms": 102.82485875706215,
+      "v_max_sidm_kms": 1007.6836158192091
+    }
+  },
+  "proxy_caveat": "profile_delta applies the T88 Loeb-Niner Vmax_VICSO abundance proxy as if it were a circular-speed profile; the resulting percent differences (110-670%) are an artifact of that misuse and are NOT used anywhere in the decision below.",
+  "measurement_precision": {
+    "member_sigma_v_relative_precision": 0.12264495434284968,
+    "member_sigma_v_precision_pct": 12.264495434284967,
+    "member_sigma_v_point_kms": 11.136580224626842,
+    "member_noise_floor_kms": 7.825899287100987,
+    "published_sigma_v_kms": 9.8835051
+  },
+  "decision": {
+    "primary_channel_status": "consistency-accepting (T13/T85/T87/T88); a duplicated subhalo feature cannot tighten it; T95 delta_lnL = -0.826 with no band movement",
+    "auxiliary_channel_status": "T90/T90.5 GD-1 spike mass prior 0.104-0.446 cm2/g, not in ladder",
+    "morphology_channel_status": "not used: single-encounter features adjudicated as no subhalo evidence (docs/NEW_DATA_SWEEP_2026-11-03.md)",
+    "member_sigma_v_point_kms": 11.136580224626842,
+    "member_sigma_v_noise_floor_kms": 7.825899287100987,
+    "published_sigma_v_kms": 9.8835051,
+    "sigma_v_measurement_precision_pct": 12.264495434284967,
+    "published_relation_scatter_pct": 90.0,
+    "n_streams_with_measured_published_sigma_v": 1,
+    "leverage_present": false,
+    "why_no_leverage": "Two measurement-side facts decide this, and no model-side number is needed. (1) Input quality: the member proper-motion noise floor (median 7.8 km/s) is comparable to the internal dispersion it is meant to measure (published median 9.88 km/s, member-measured range 4.2-29.4 km/s); noise is a median 33% of the observed perpendicular variance, and the bootstrap precision on the deconvolved dispersion is 12.3%. (2) Observable quality: in the deposited tables sigma_v is predicted from the progenitor's absolute magnitude, a luminosity-dispersion relation that scatters by 90% (0.63 dex), and only 1 of the fitted streams have any measured sigma_v at all. That observable is tied to the stream progenitor's own gravity rather than to the Milky Way potential at the stream radius, so a SIDM effect on it enters through the subhalo population already covered by T13/T85/T87/T88 - where the project's own record shows a duplicated feature cannot tighten a band (T95 delta_lnL = -0.826, band unmoved). The channel is therefore closed on measurement grounds and on channel-duplication grounds.",
+    "action": "member fit stays a measurement/validation result; no member-based stream channel enters the fit ladder"
+  }
+}
