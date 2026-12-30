@@ -11,14 +11,7 @@
     "license_note": "figshare's API returns license name/url = None for this deposit -- no licence is declared. Record that; do not assume CC BY.",
     "analysis": "15.9 yr Fermi-LAT (2008-08-04..2024-06-21), 2 GeV-1 TeV, P8R3_SOURCEVETO, fermipy 1.4.0, 50 dSphs in Measured/Benchmark/Inclusive samples, 6500 blank fields"
   },
-  "not_fetched": [
-    {
-      "name": "BlankFields.tar.gz",
-      "size": 10284261822,
-      "figshare_file_id": 64606017,
-      "reason": "10.28 GB null-hypothesis calibration set (6500 blank fields). BlankFields.csv (the field list) IS fetched; the per-field TS profiles are fetched on demand only."
-    }
-  ],
+  "not_fetched": [],
   "files": [
     {
       "name": "Bootes_I_tau.npy",
@@ -1539,6 +1532,23 @@
       "download_url": "https://figshare.com/ndownloader/files/64606233",
       "fetched_by_this_project": true,
       "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "BlankFields.tar.gz",
+      "size": 10284261822,
+      "figshare_file_id": 64606017,
+      "folder": "",
+      "computed_md5": "6642942a0909a0e53bc72332512b3c2b",
+      "download_url": "https://figshare.com/ndownloader/files/64606017",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's ndownloader returns HTTP 403/202 WAF challenge to curl/wget/urllib from this host; a headless-Chrome navigation with the solved aws-waf-token transferred it intact at ~100 MB/s in one connection)",
+      "local_path": "v0.3-prelim/data/external/fermi_circiello2026/BlankFields.tar.gz",
+      "verified_utc": "2026-12-30T03:15:00Z",
+      "verified_size_bytes": 10284261822,
+      "verified_md5": "6642942a0909a0e53bc72332512b3c2b",
+      "md5_verified_by_project": true,
+      "verified_with": "certutil -hashfile ... MD5 (matches publisher computed_md5)",
+      "contents_note": "6,494 blank sky patches x 50 dSph analysis templates x 2 channels (bb, tau) of (40 x 60) TS profiles, plus 6,494 SED FITS. 655,894 regular members, 54 directories, 12,794,738,560 B uncompressed. NOTE: the deposit's own abstract says 6500 blank fields; the archive contains 6,494."
     }
   ]
 }
