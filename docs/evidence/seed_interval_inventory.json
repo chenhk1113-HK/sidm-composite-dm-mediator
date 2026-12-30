@@ -1,21 +1,21 @@
 {
   "generated_by": "scripts/seed_interval_audit.py",
-  "generated_at": "2026-12-30T09:34:59+00:00",
+  "generated_at": "2026-12-30T15:59:49+00:00",
   "conduct_date": "2026-11-11",
   "counts": {
-    "total": 518,
-    "stochastic": 194,
-    "seed": 18,
-    "interval": 154,
-    "both": 16,
+    "total": 520,
+    "stochastic": 195,
+    "seed": 19,
+    "interval": 155,
+    "both": 17,
     "legacy_gap": 178,
     "forward_violation": 0,
     "allowlisted_nonresult": 2,
     "corrupt": 1,
     "corrupt_allowlisted": 1,
     "date_from_artifact": 91,
-    "date_from_git": 420,
-    "date_from_mtime": 7
+    "date_from_git": 424,
+    "date_from_mtime": 5
   },
   "forward_rule_violations": [],
   "corrupt_artifacts": [
@@ -806,7 +806,7 @@
       "seed": true,
       "interval": true,
       "run_date": "2026-12-30",
-      "date_basis": "filesystem mtime (weak evidence)"
+      "date_basis": "git commit date"
     },
     {
       "file": "t32_fermi_dwarf_channel.json",
@@ -814,6 +814,13 @@
       "interval": false,
       "run_date": "2026-08-14",
       "date_basis": "git commit date"
+    },
+    {
+      "file": "t32_wayfinding_stream_member_fit.json",
+      "seed": true,
+      "interval": true,
+      "run_date": "2026-12-30",
+      "date_basis": "filesystem mtime (weak evidence)"
     },
     {
       "file": "t37_t22_with_fitted_beta_seg.json",

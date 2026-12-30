@@ -808,6 +808,63 @@ quoting theirs.
 
 ---
 
+### 7.8 Wayfinding member-stream fit — measured, and why it carries no σ/m constraint (2026-12-31)
+
+**Scripts / artifacts**
+`v0.3-prelim/code/t32_wayfinding_stream_member_fit.py` → `v0.3-prelim/data/results/t32_wayfinding_stream_member_fit.json`
+`v0.3-prelim/code/t32_stream_channel_sidm_leverage.py` → `v0.3-prelim/data/results/t32_stream_channel_sidm_leverage.json`
+Seed `20261231`, 2,000 seeded bootstraps per dispersion. No sampling at import; deterministic reruns.
+
+**What was measured.** For each of the 23 Wayfinding candidates the fit re-derives, from the Gaia DR4
+astrometry fetched directly by published `source_id` (§7.7), the angular width σ_φ2 about the published
+endpoint great circle and the internal proper-motion dispersion parallel and perpendicular to the track,
+converts the dispersion to σ_v in km/s through K = 4.74047 km/s per (mas/yr × kpc), and compares with
+published Table 1 / Table 2. `R_gal` uses R0 = 8.2 kpc and the stream midpoint–Galactic-centre angle.
+Cuts are the project's standing ones: RUWE < 1.4 and G < 20, giving 995 usable members of 2,242 published
+(44.4%) and **13 streams with ≥ 30 usable members** (9 skipped).
+
+**Machinery validation.** A synthetic known-system stream (injected width 0.050°, injected perpendicular
+dispersion 0.30 mas/yr, constant parallel proper motion, per-star PM errors 0.05 mas/yr) recovers
+width 0.0459° (95% CI 0.0413–0.0495), parallel dispersion 0.0000 (as injected) and deconvolved perpendicular
+dispersion 0.287 mas/yr against 0.30 injected. This probe also caught a real bug in the first version: the
+noise deconvolution subtracted the **full 2-D** proper-motion error variance (`hypot²`) where a 1-D
+projection needs `(e_α² + e_δ²)/2`, over-subtracting by a factor 2. Corrected before any result was read.
+
+**What the numbers say.**
+- Measured widths 0.22°–0.59° versus published 0.23°–1.84° — measured is consistently **narrower**, which is
+  expected: the published widths fold in the selection window, not just the stellar distribution.
+- Measured perpendicular σ_v (noise-deconvolved) 4.2–29.4 km/s, median 11.1 km/s; bootstrap precision 12.3%.
+- The **proper-motion noise floor** K·d·σ_PM is 4.4–13.2 km/s (median 7.8). Noise is a median **33%** of the
+  observed perpendicular variance, and for 3 of 13 streams (Phoenix ext., Potomac, Yahara) the noise floor
+  alone reaches or exceeds the measured dispersion.
+- A measured (non-upper-limit) published σ_v exists for **1 of the 13** fitted streams: Brazos 9.88 (+1.44/−1.21)
+  versus 10.8 measured — consistent. Phoenix ext. publishes 5.04 flagged as an upper limit; measured 4.3 — consistent.
+  Two consistent cases are not a validation of the estimator, only of the machinery.
+- The published σ_v itself is mostly *predicted* from the progenitor's absolute magnitude. Measured against
+  the deposited Table 2 rows that carry both a prediction and a measurement, that relation scatters by
+  **0.63 dex (≈90%) 1σ**, median measured/predicted 0.43 (range 0.03–1.52), predicted median 5.10 km/s
+  (range 1.28–32.31).
+- Applying σ_v = v_c·w/R to these objects gives implied circular speeds of 600–3700 km/s: **0 of 13** streams
+  pass the declared 0–400 km/s physicality check. That is the signature of an inapplicable estimator, not of a
+  measurement error — σ_v here traces the **stream progenitor's own gravity** (hence its correlation with M_V),
+  not the Milky Way potential at the stream radius.
+
+**Verdict (recorded in `t32_stream_channel_sidm_leverage.json`, `leverage_present: false`).** No member-based
+stream channel enters the fit ladder. Two measurement-side facts decide it and no model-side number is needed:
+the input dispersion is noise-dominated (§ above), and the published observable is a luminosity–dispersion
+relation with 90% scatter tied to the progenitor rather than the host potential. Any SIDM effect on that
+observable would arrive through the subhalo population already covered by T13/T85/T87/T88, where this repo's
+own record shows a duplicated feature cannot move a band (T95 six-feature construction: ΔlnL = −0.826, band unmoved).
+
+**Not used, and labelled as such.** The leverage script also carries a host-profile block built from the T88
+Loeb-Niner Vmax_VICSO abundance proxy. Run as a circular-speed profile it returns 110-670% CDM-versus-SIDM
+differences, which is an artifact of misusing an abundance proxy as a potential. It is written to the artifact
+under `host_profile_response_PROXY_ONLY` with an explicit `proxy_caveat` and is excluded from the decision.
+Subhalo-triggered stream morphology (gaps, spurs) is not used at all, per the standing single-encounter posture
+in `docs/NEW_DATA_SWEEP_2026-11-03.md`.
+
+---
+
 ## Citation hygiene notes
 
 When extending this work, please verify any citation against the original
