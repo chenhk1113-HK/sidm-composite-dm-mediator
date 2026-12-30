@@ -454,6 +454,11 @@ following fixes have been APPLIED in commit [next]:
     Test: 7/7 pass. Combined TS peak = 13.78 at m_χ=41.25 GeV,
     σv=1.37e-26; 95% CL σv upper limit at peak = 2.76e-26 cm³/s
     (matches McDaniel+ 2024 paper).
+    **[2026-12-29 correction, recorded not rewritten]: the TS and σv values are
+    right; the mass label was wrong. `MASS_GRID_GEV` was built with three decades
+    (1 GeV–1 TeV) while the figshare 24058650.v2 deposit and arXiv:2311.04982 declare
+    four (1 GeV–10 TeV, `logspace(0, 4, 40)`). The same grid row 21 is **142.51 GeV**.
+    See `docs/DATA_SOURCES.md` §7.1 and `v0.3-prelim/data/results/t32_fermi_axis_correction.json`.**
 
 NOT applied (medium-large / out of scope):
 

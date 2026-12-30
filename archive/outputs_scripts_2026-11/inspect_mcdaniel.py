@@ -1,3 +1,14 @@
+# SUPERSEDED DIAGNOSTIC — kept as-run, do not re-run for values (2026-12-30).
+# This script encodes the three-decade mass grid np.logspace(0, 3, 40) =
+# [1 GeV, 1 TeV], which is the defect corrected on 2026-12-29: the figshare
+# 24058650.v2 deposit and arXiv:2311.04982 declare FOUR decades,
+# np.logspace(0, 4, 40) = [1 GeV, 10 TeV].  Every mass this file prints is
+# therefore a mislabelled grid row — the row it reports as 41.25 GeV is
+# 142.51 GeV on the corrected axis.  The TS and sigma_v values it prints are
+# unaffected.
+#   corrected record: v0.3-prelim/data/results/t32_fermi_axis_correction.json
+#   consequence audit: v0.3-prelim/data/results/t32_fermi_channel_exposure_audit.json
+#   regression test:   v0.3-prelim/tests/test_t32_fermi_axis_and_mapping.py
 import numpy as np, os, csv
 ROOT = "/home/lamkuenai/sidm-composite-dm-mediator/v0.3-prelim/data/external/fermi_mcdaniel2024"
 

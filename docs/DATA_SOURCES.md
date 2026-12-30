@@ -119,12 +119,19 @@ G11, 2026-08-14). The new `t32_real_likelihood.loglike_fermi_real()`
 ingests the actual 2D TS profiles and returns the log-likelihood ratio
 TS(m_χ, σv)/2 using the profile likelihood ratio convention with the
 signal hypothesis as reference. The combined TS profile peaks at
-TS = 13.78 at m_χ = 41.25 GeV, σv = 1.37×10⁻²⁶ cm³/s (the
-~3.7σ tantalizing signal reported in McDaniel+ 2024, preserved here
-as observed by the data). 95% CL σv upper limit at peak mass is
+TS = 13.78 at m_χ = **142.51 GeV**, σv = 1.37×10⁻²⁶ cm³/s (J-factor prior on;
+TS = 5.80 at the same row with the J prior off). **Corrected 2026-12-29**: this
+row was labelled "41.25 GeV" for two years because the code built a three-decade
+mass grid (1 GeV–1 TeV) while the deposit declares four (1 GeV–10 TeV,
+`logspace(0, 4, 40)`). The TS value and σv never changed — only the mass label.
+Record: `v0.3-prelim/data/results/t32_fermi_axis_correction.json`; regression
+test: `v0.3-prelim/tests/test_t32_fermi_axis_and_mapping.py`.
+(~3.7σ tantalizing signal reported in McDaniel+ 2024, preserved here
+as observed by the data.) 95% CL σv upper limit at peak mass is
 ~2.76×10⁻²⁶ cm³/s — about the thermal relic scale (~3×10⁻²⁶ cm³/s).
 Key physics result (T32): under standard WIMP coupling, the SIDM
-mediator would be excluded at m_χ = 40-50 GeV; **mediator must
+mediator would be excluded at the peak-mass row (142.5 GeV, previously
+written as 40–50 GeV); **mediator must
 decouple from thermal-WIMP expectations by ~10⁰×.**
 
 **Reproducibility**: `scripts/fetch_external_data.sh` downloads
@@ -424,6 +431,280 @@ that are NOT observed in the Lyman-alpha forest.
 **For SIDM at GeV scale**, this bound is irrelevant (we are far above
 10⁻²⁰ eV), but it documents the other side of the quantum-mechanical
 landscape.
+
+---
+
+## 6. 2026-12-29 new-data sweep intake (Fermi update, Gaia DR4 streams, AWES, Gaia query budget)
+
+Sweep reasoning is in `docs/NEW_DATA_SWEEP_2026-11-03.md` (previous baseline). This section records
+only what was **fetched and verified on 2026-12-29**, plus the measured Gaia DR4 query budget.
+External data dirs are gitignored (`.gitignore:53 v0.*-prelim/data/external/`); the two pins files
+under `scripts/` are the tracked integrity records.
+
+### `Fermi-dSph-15.9yr` — Circiello et al. (2026) — FETCHED, hash-verified
+
+**Reference**: Circiello, C. et al. (2026), "Legacy analysis of Milky Way dwarf spheroidal satellite
+galaxies: an update", arXiv: [2605.25586](https://arxiv.org/abs/2605.25586), ApJL DOI
+10.3847/2041-8213/ae71c7. Data: figshare
+[10.6084/m9.figshare.32304966.v1](https://doi.org/10.6084/m9.figshare.32304966.v1).
+
+**Data location**: `v0.3-prelim/data/external/fermi_circiello2026/` — 152 files, exactly
+**4,080,128 B**: `dSphs/TS_profiles/` 100 files (1,932,800 B; 50 `*_bb.npy` + 50 `*_tau.npy`),
+`dSphs/SEDs/` 50 files (1,872,000 B), `dSphs.csv` (2,920 B), `BlankFields.csv` (272,408 B).
+**Not fetched**: `BlankFields.tar.gz`, 10,284,261,822 B (the 6,500 blank-field null set — needed
+only to reproduce their look-elsewhere/global-significance correction, not for a point refit).
+Whole deposit = 153 files / 10,288,341,950 B.
+
+**Analysis as published**: 15.9 yr of Fermi-LAT (2008-08-04 to 2024-06-21), 2 GeV–1 TeV,
+P8R3 SOURCEVETO, fermipy 1.4.0 with adaptive ROI backgrounds, 50 dSphs in Measured / Benchmark /
+Inclusive samples. Their b-bar TS peaks: 112.5 GeV (1.6 sigma local / 0.6 sigma global),
+142.5 GeV (2.5 / 1.6), 180.5 GeV (3.7 / 3.0); tau+tau- 10–40 GeV.
+
+**Licence**: figshare's API returns **no licence** for this deposit (name and url both null).
+Recorded as "undeclared", not CC BY.
+
+**Integrity**: all 152 files match the publisher's `computed_md5` and byte size — manifest in
+`scripts/figshare_32304966_pins.json`. Figshare's download endpoints answer **HTTP 403** to
+curl/wget/urllib from this host (the metadata API does not), so the bytes were taken through a
+browser session (`https://figshare.com/ndownloader/files/<file_id>`) and then hash-verified against
+the API. Re-fetch helper: `C:/Users/lamkuenai/AppData/Local/hermes/cache/scratch/install_AB.py`.
+
+**Do NOT treat as a drop-in replacement for `Fermi-dSph-14yr`** (McDaniel+ 2024, the row T32 uses):
+the energy floor, the dSph selection (50 vs the old 55-source set), the background model and the TS
+profile construction all differ, so the null distribution is different.
+
+**Refit RUN 2026-12-29** (`v0.3-prelim/code/t32_circiello2026_refit.py`, artifact
+`v0.3-prelim/data/results/t32_circiello2026_refit.json`): summing the 50 per-source `bb` profiles over
+the paper's own nested samples reproduces its published peaks — Measured 112.53 GeV (TS 3.39),
+Benchmark 142.51 GeV (TS 8.25), Inclusive 180.47 GeV (TS 17.20) against the paper's
+112.5 / 142.5 / 180.5 GeV; `tau` Measured 17.01 GeV (paper 17.0). That reproduction is what proved the
+project's own mass axis was wrong: the old combined TS = 13.78 "at 41.25 GeV" is the **same grid row
+(21)** on the correct 1 GeV–10 TeV axis, i.e. **142.51 GeV**. The ~40 GeV mediator-mass anchor in
+`docs/DARK_SECTOR_LAGRANGIAN.md` has been re-labelled accordingly (its TS and σv values are unchanged).
+Local p-values from the erfc profile agree with the paper to a factor ~1.5-2.7 (see the artifact);
+their *global* significances are NOT reproduced because `BlankFields.tar.gz` was not downloaded.
+Both Fermi releases stay on disk; nothing was overwritten.
+
+### `Wayfinding-streams` — Ferguson & Shipp (2026) — FETCHED, hash-verified
+
+**Reference**: Ferguson, P. & Shipp, D. (2026), "Wayfinding: Stellar Streams Discovered with Gaia
+DR4 and DELVE DR3", arXiv: [2612.11672](https://arxiv.org/abs/2612.11672) (v1 2026-12-07, v2
+2026-12-10). Data: Zenodo [10.5281/zenodo.24979644](https://doi.org/10.5281/zenodo.24979644),
+created 2026-12-08, **CC BY 4.0**.
+
+**Data location**: `v0.3-prelim/data/external/wayfinding_ferguson2026/` — 7 files, **365,962 B**
+(`stream_candidate_members.parquet` 348,803 B; `table1_stream_properties.csv` 2,962 B;
+`table2_stream_derived.csv` 2,168 B; `table3_stream_names.csv` 1,328 B;
+`candidate_selection_summary.csv` 4,181 B; two READMEs). All 7 match the Zenodo md5 — manifest in
+`scripts/zenodo_24979644_pins.json`.
+
+**Counts as they exist in the files (measured, not quoted from the abstract)**:
+`candidate_selection_summary.csv` has 23 rows = 8 labelled "Strong candidates" (Patuxent, Yaqui,
+Potomac, Brazos, Retaruke, Mfolozi, Snoqualmie, Yahara), 11 "Additional candidates", 3 "Extensions
+of known streams" (Phoenix ext., Ravi ext., SGP-S ext.) and 1 "Recovered known stream" (Tian+24);
+`table1`/`table2` have 22 rows (19 new + 3 extensions); `table3` names the 19 new candidates.
+Sum of `N_on` over all rows = **2,242** member stars, which matches the paper's member count.
+
+**Version discrepancy to resolve before quoting**: the deposit was published from **v1** and still
+carries 19 new candidates / 8 strong, while the **v2 abstract says 18 new candidates, 7 strong**.
+The reclassified entry is not identifiable from the deposit alone — diff v2's Table 1 against
+`table3_stream_names.csv` before using any candidate count in a paper-facing sentence.
+
+**Channel role**: candidate list + member-star astrometry for the stream/substructure channel only.
+"Candidate" is the authors' own word — none of these is an established bound structure, and the
+weakest (`Skykomish` N_on=14, `Spiti` 17) sit on a handful of stars.
+
+### `AWES-HI-568` — Haubner et al. (2026) — CATALOGUE VERIFIED, NOT DOWNLOADED
+
+**Reference**: Haubner, K. et al. (2026), A&A 714, A250, arXiv:
+[2610.20718](https://arxiv.org/abs/2610.20718). Data: VizieR **J/A+A/714/A250**, "568 galaxies HI
+rotation curves from AWES", created 2026-10-13, updated 2026-10-14, curator P. Vannier (CDS),
+**CC BY 4.0**, contact konstantin.haubner@inaf.it.
+
+**Status 2026-12-29**: the catalogue record was read directly and exists, but CDS's data-serving
+endpoints (`/viz-bin/votable`, `/viz-bin/VizieR`, `/viz-bin/ftp-index`, the VizieR static area) all
+returned HTTP 404 "page currently unavailable" on that date — including for control catalogues that
+must exist — so nothing was downloaded. **Do not claim AWES data is in the repo.** Retry the
+VizieR download; until then this is a watch item.
+
+**Why it is a watch item, not an input**: 568 homogeneous H I kinematic models is the largest
+rotation-curve sample to date, but each curve carries only ~3–23 sampled points (mode ~4) — exactly
+where core-shape inference is most sensitive, and the project's `no_go_catalogue` discipline already
+rejects curves too thin to constrain a core.
+
+### `Gaia-DR4` query budget — MEASURED 2026-12-29 (ESAC TAP, async jobs)
+
+Measured from `https://gea.esac.esa.int/tap-server/tap` (async; sync was rejected with 503
+"server overloaded" at that time). Raw records:
+`C:/Users/lamkuenai/AppData/Local/hermes/cache/scratch/gaia_results.json`,
+`gaia_jobs.json`, `gaia_top5000.csv`.
+
+| Quantity | Measured value |
+| --- | ---: |
+| `gaiadr4.gaia_source` rows | 2,000,033,276 |
+| Archive-side storage of that table | 595,019,694,744 B (595 GB) |
+| `gaiadr4` schema total (120 tables) | 204,806,465,255 rows / 10.15 TB |
+| Export bytes per row, 19 columns used for stream/halo kinematics (CSV, measured on a real 5,000-row export) | **243.7 B/row** |
+| Rows with `ruwe<1.4 AND parallax_over_error>5 AND G<20` (whole sky) | 220,518,521 -> 53.7 GB |
+| Same cut in the southern band dec -75..-28 (Wayfinding/DELVE footprint proxy) | 84,317,027 -> 20.5 GB |
+| Brighter cut (`parallax_over_error>10 AND G<17`) in that band | 31,459,536 -> 7.67 GB |
+| Rows with a radial velocity and `ruwe<1.4` | 71,418,127 -> 17.4 GB |
+| Full-table export of those 19 columns | ~487 GB |
+
+**The hard limit that decides the workflow** (from the TAP `capabilities` document): anonymous
+`outputLimit` default **and** hard cap = **50,000 rows** per job, executionDuration hard cap
+3,600 s, uploadLimit 100 MB. So one TAP job yields at most ~12 MB at this column set. Any subset
+above 50k rows must be tiled (by RA/Dec box or `source_id` range) or come from the archive's bulk
+download service instead of TAP.
+
+**What this project would actually pull**: re-deriving the 2,242 Wayfinding members (or one
+candidate track) in DR4 is a few thousand rows — **~0.5–3 MB per scan**. A full southern-sky
+6D halo pool is 7.7–20.5 GB and 600–1,700 tiled jobs; that is a deliberate project decision, not a
+background download. Gaia DR4's ~400 TB archive is never a download target.
+
+**Not yet done (as of 2026-12-29)**: AWES is not in the repo. The Circiello profiles are installed and
+the point-level refit has been run (see the `Fermi-dSph-2026` row above), but the new profiles have not
+replaced the McDaniel grid inside `t32_real_likelihood.py` — that is a separate decision, because
+swapping grids changes the null distribution the T32 channel is calibrated against.
+
+---
+
+## 7. 2026-12-29 physics-integrity fixes (Fermi axis, σv mapping, Gaia stream scope)
+
+### 7.1 Fermi mass axis corrected (T32)
+
+`v0.3-prelim/code/t32_real_likelihood.py` built `MASS_GRID_GEV` with
+`logspace(log10 1, log10 1000, 40)`. The vendored McDaniel+ 2024 deposit and the paper declare
+`logspace(0, 4, 40)` — 1 GeV to **10 TeV**. Consequences: (i) rows 22-39 existed in the data but were
+labelled with the wrong masses, (ii) any query above 1 TeV was silently clamped to the 1 TeV edge, (iii)
+the headline anchor was mislabelled 41.25 GeV when it is 142.51 GeV. Grid fixed to the declared axis;
+`get_mass_grid_GeV()` range is now `[1, 10000]`. Verified by reproducing Circiello+ 2026's published
+peaks, and pinned by `v0.3-prelim/tests/test_t32_fermi_axis_and_mapping.py`.
+
+### 7.2 σ/m → ⟨σv⟩ mapping replaced (T32 Fermi channel)
+
+Old: `sigma_v = 1e-3 * (sigma/m)^2` (R11 G10 stopgap). With σ/m in cm²/g over the project's prior
+(10⁻²–10¹) that returns **10⁻⁷–10⁻¹ cm³/s**, while the TS profiles span 10⁻²⁸–10⁻²² cm³/s — every
+point fell off the grid and the interpolator clamped to its edge, so the Fermi term in
+`loglike_5channel_with_fermi()` carried mass dependence but **no σ/m information at all** (18/18 probe
+points clamped in the audit).
+
+New: `⟨σv⟩ = α (σ/m|_v)²`, `α = 1.366×10⁻²⁴ cm³/s per (cm²/g)²`, declared (not derived) and calibrated so
+the anchor σ/m = 0.1 cm²/g at v = 100 km/s reproduces the profile peak 1.366×10⁻²⁶ cm³/s. Band
+10⁻²⁸–10⁻²² cm³/s → σ/m 8.7×10⁻³–8.7 cm²/g is what the survey can see. Out-of-band points now return
+**exactly 0.0** (no constraint) and are counted in `get_fermi_map_status()` instead of returning a
+clamped profile value. Positive TS is **capped to 0.0 by default** (`FERMI_ALLOW_SIGNAL_PREFERENCE =
+False`): the combined excess is a local ~1.6–2.5σ effect and the look-elsewhere correction was not
+reproduced, so the channel is used as an upper limit and never rewards the prior.
+
+Measured behaviour on the corrected axis (limits-only default, m_χ = 142.51 GeV):
+
+| σ/m (cm²/g) | mapped ⟨σv⟩ (cm³/s) | Δ logL from Fermi |
+|---:|---:|---:|
+| 0.01 | 1.4×10⁻²⁸ | 0.0 (no constraint) |
+| 0.1 | 1.4×10⁻²⁶ | 0.0 (no constraint) |
+| 0.316 | 1.4×10⁻²⁵ | −17.4 |
+| 1.0 | 1.4×10⁻²⁴ | −185.2 |
+| 3.16 | 1.4×10⁻²³ | −541.7 |
+| 10 | 1.4×10⁻²² | −974.1 (above band) |
+
+Scope note: `loglike_5channel_with_fermi` is used only by `t32_fermi_dwarf_channel.py` and
+`tests/test_t32_fermi.py`, so this fix does **not** move the canonical T205 8-channel fit numbers. The
+single-coupling bridge audit in `fermi_bridge_check()` says the contact-interaction reading of the same
+mediator would need g⁴ ≫ 100 (non-perturbative) and lands 5-19 dex outside the survey band — which is
+exactly why α is declared rather than derived.
+
+### 7.3 Gaia DR4 scope switched: track kinematics + field controls
+
+The vendored `galstreams` collection (`v0.3-prelim/data/external_data/galstreams/tracks/`, 251 ECSV
+files, 124 non-summary tracks) contains **track nodes**, not member stars; upstream `cmateu/galstreams`
+ships no member tables, so "refresh 397,929 member stars" was the wrong task. What is actually missing
+is real kinematics (proper motion, radial velocity) for optically discovered streams, plus a field-star
+null sample for the stream channel.
+
+Fetcher: `scripts/fetch_gaia_stream_field_cones.py` (tracked). One async TAP job per track: 40 cones of
+0.2 deg sampled along the track; 20 deterministic field cones (seed 20261229, |b| ≥ 20°, ≥ 2° from any
+track node). 19 columns, `ruwe < 1.4 AND G < 20`, MAXREC 50,000. Proven query shape and limits are in
+the script header (uploaded `q3c_join` cross-matches always abort at the ~60 s anonymous DB-time cap;
+an OR of `CONTAINS(POINT, CIRCLE)` predicates works up to 500 circles and fails at 1,000 with
+"insufficient memory reserved for statement"; results come from
+`GET /tap/async/<job>/results/result?phase=1`). Control test: 200 coordinates from a verified DR4 export
+recovered 200/200 with median offset 0.000 arcsec.
+
+### 7.4 What the two Fermi fixes actually reach — channel exposure audit (2026-12-30)
+
+`v0.3-prelim/code/t32_fermi_channel_exposure_audit.py` → `v0.3-prelim/data/results/t32_fermi_channel_exposure_audit.json`.
+The audit reproduces the old behaviour exactly (three-decade mass grid; mapped `sigma_v` scaled by
+`1e-3 / FERMI_ALPHA_CM3_PER_S` = 7.32e20) over the project's own prior box (`config.LOG_SIGMA_M_RANGE` x
+`config.A_RANGE`, evaluated at v = 100 km/s, m_chi = 50 GeV, 65 grid points):
+
+| quantity | old behaviour | new behaviour |
+|---|---|---|
+| mapped `sigma_v` over the prior | 1e-9 ... 1e2 cm^3/s | 1.37e-30 ... 1.37e-19 cm^3/s |
+| points outside the 1e-28 ... 1e-22 band | 65/65 (all clamped high) | 15 below, 20 above, 30 inside |
+| channel value across the prior | **-915.549 nats at every single point** (spread 0.000) | -1157.4 ... 0.0 (25/65 points give no constraint) |
+| d(lnL)/d(log10 sigma_m_0) | **0.000000** — no sigma/m information | 1.0 nat/dex — information-bearing |
+| axis-only change (broken mapping kept, grid fixed) | up to **241.8 nats** at fixed sigma/m | — |
+
+So the defective channel was not silently harmless: it added a constant -915.5-nat term to every joint-fit
+log-likelihood and moved by up to 242 nats when only the mass axis was corrected.
+
+Reach (which standing numbers move): `canonical_numbers.json`, `scripts/constants.py` and
+`T205_full_likelihood_published.py` contain **zero** Fermi references, so the canonical 8-channel paper
+numbers do not move. Modules that used the real profile likelihood (`loglike_fermi_real` /
+`loglike_fermi_sidm`) are the exploratory `phase8c/8d2/8d3/8d`, `phase12`, `phase14`, `phase17`, `phase18`,
+`phase19`, `phase19b` and `t39_tier3_epsilon_alpha_joint_fit.py`. `t41_mediator_mass_joint_fit.py`,
+`t90_v45_multi_portal_joint_fit.py`, `t43/t46/t54`, `t39_prior_robustness.py`, `t39b`, `phase5/20/21/22`
+call the legacy `loglike_fermi_dwarf()`, which reads a hardcoded 5-10,000 GeV limit table and is **not**
+touched by either fix. Conclusion: neither fix forces a canonical refit; re-running the exploratory
+Fermi-inclusive fits is an owner decision, and their saved artifacts predate 2026-12-29.
+
+Anchor scan from the same artifact: the corrected-axis combined `bb` peak is row 21 = **142.5103 GeV**
+(old three-decade label 41.2463 GeV), TS 13.7796, lnL +6.8898 at the anchor; the same `sigma_v`
+(1.366e-26 cm^3/s) gives -6.7893 at 10 GeV, +4.2382 at 50 GeV and +3.6805 at 500 GeV.
+
+### 7.5 Gaia DR4 stream + field pull — production state and integrity audit (2026-12-30)
+
+Run: `scripts/fetch_gaia_stream_field_cones.py`. Audit: `scripts/analyze_gaia_cones.py` ->
+`v0.3-prelim/data/results/gaia_dr4_stream_field_audit.json` (deterministic: no sampler, no fitted
+quantity, no seed needed). Raw CSVs live in `v0.3-prelim/data/external/gaia_dr4/{stream_cones,field_cones}/`
+(gitignored); the provenance manifest `scripts/gaia_dr4_cone_manifest.json` is tracked.
+
+| what | measured |
+|---|---|
+| scope | 124 tracks x 40 cones + 20 field cones; 4,960 of 4,960 stream cones covered (1.000) |
+| delivered | 426 CSV files, 316,093,364 B; manifest 473 job records (426 COMPLETED, 47 aborted parents) |
+| rows | 1,289,021 raw; 1,288,017 distinct `source_id`; 1,004 duplicate rows from cones that overlap |
+| byte + MD5 + row-count check vs manifest | **0 failures** on all 426 delivered jobs |
+| ADQL reproducibility | **0 unmatched**: every stored `adql_sha256` reproduces from the vendored track nodes through the fetcher's own `sample_nodes` + `build_query`, which also pins which cone slice each CSV covers |
+| DR4 solution | one `solution_id` (1636464728270176263) on every row — no epoch/solution mixing |
+| cuts enforced | max `ruwe` 1.4000, max `phot_g_mean_mag` 20.000 across all 144 groups (median-of-medians 1.0031 / 18.476) |
+| field-control design | 20/20 positions reproducible from source (seed 20261229); nearest vendored track node 2.2901 deg minimum, 5.7782 deg median over 397,805 nodes, so the declared 2-deg separation holds against EVERY node, not only the sampled ones |
+| kinematics delivered | over the 1,211,493 stream rows: proper-motion error on 1,211,493 (1.000), radial velocity on 161,463 (0.1332) — astrometric velocities are the payload, spectroscopic radial velocities are the minority |
+
+**The finding that changes how this data may be used: a galstreams track node is not a Gaia source.**
+Nearest qualifying source to a sampled cone centre: median 27.3 arcsec, p90 61.4, p99 95.8, max 138.4.
+Only 0.18% of the 4,960 sampled node positions have any qualifying source within 1 arcsec, 1.51%
+within 3, 4.09% within 5, and 51 of the 124 tracks have none at 5 arcsec. The earlier probe yields of
+4.4-26.0% (Murrumbidgee / Pal 5 / GD-1) were therefore track-specific, not typical: per-node
+arcsecond identification of these published tracks is not achievable, and what this pull actually
+delivers is the qualifying source population around each track — 244.05 sources per stream cone against
+3,876.4 per field-control cone, because the stream cones sit in much lower-density high-|b| directions.
+
+Retry mechanics: 47 parent jobs aborted at the ~60 s anonymous DB-time cap; each was replaced by 7
+sub-jobs of at most 6 cones at 0.06 deg, all COMPLETED with 0 failures. Idempotency was added in the
+same round (`completed_part_cones()` plus skips in both `run_chunks()` and the plain pass), so a re-run
+neither re-fetches a delivered sub-job nor re-fetches a parent already fully covered by sub-jobs. A
+chunk-12 / 0.10-deg pass run earlier left no surviving records (superseded by the 0.06-deg pass).
+Two stale control cones (`field_00`, `field_01`, leftovers of a `--limit 2` smoke run whose positions do
+not reproduce from the full track set) were retired to scratch and re-fetched at their reproducible
+positions; manifest backup `cache/scratch/gaia_dr4_cone_manifest.json.bak.20261230_060931_pre_field_refetch`.
+
+Open items: 20 single-cone controls (77,528 rows total) is a first null sample, not a validated null
+distribution — whether it is enough for the stream channel is a design decision for the owner; the
+10,284,261,822-byte Fermi `BlankFields.tar.gz` remains deliberately excluded, so the Circiello+ 2026
+global-significance / look-elsewhere correction is still unreproduced; nothing here has been used in a
+fit yet.
 
 ---
 

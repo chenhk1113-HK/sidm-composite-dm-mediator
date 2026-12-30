@@ -1,0 +1,61 @@
+{
+  "record": {
+    "doi": "10.5281/zenodo.24979644",
+    "zenodo_id": 24979644,
+    "created": "2026-12-08T15:59:00.275016+00:00",
+    "title": "Wayfinding: Stellar Streams Discovered with Gaia DR4 and DELVE DR3",
+    "paper_arxiv": "2612.11672",
+    "license": "cc-by-4.0"
+  },
+  "files": [
+    {
+      "name": "stream_candidate_members.parquet",
+      "size": 348803,
+      "md5": "2543b59d87f47d3550fa051ad2b57ab1",
+      "download_url": "https://zenodo.org/records/24979644/files/stream_candidate_members.parquet?download=1",
+      "fetched_by_this_project": true
+    },
+    {
+      "name": "README.md",
+      "size": 3558,
+      "md5": "820a1b52c6b1e75effad7c6ad0d078d4",
+      "download_url": "https://zenodo.org/records/24979644/files/README.md?download=1",
+      "fetched_by_this_project": true
+    },
+    {
+      "name": "README_columns.md",
+      "size": 2962,
+      "md5": "524cab4bba507ca7fb6777beb86255d1",
+      "download_url": "https://zenodo.org/records/24979644/files/README_columns.md?download=1",
+      "fetched_by_this_project": true
+    },
+    {
+      "name": "candidate_selection_summary.csv",
+      "size": 4181,
+      "md5": "52209fdaf3dd8b609b7e2fc211bd933f",
+      "download_url": "https://zenodo.org/records/24979644/files/candidate_selection_summary.csv?download=1",
+      "fetched_by_this_project": true
+    },
+    {
+      "name": "table2_stream_derived.csv",
+      "size": 2168,
+      "md5": "3c529f6fc7a01e9e15ac8b5898f07634",
+      "download_url": "https://zenodo.org/records/24979644/files/table2_stream_derived.csv?download=1",
+      "fetched_by_this_project": true
+    },
+    {
+      "name": "table3_stream_names.csv",
+      "size": 1328,
+      "md5": "ae86016d63a1c23ca9b33d5e03f3fd37",
+      "download_url": "https://zenodo.org/records/24979644/files/table3_stream_names.csv?download=1",
+      "fetched_by_this_project": true
+    },
+    {
+      "name": "table1_stream_properties.csv",
+      "size": 2962,
+      "md5": "02fe27c103959b477e06edfc4f2df6a8",
+      "download_url": "https://zenodo.org/records/24979644/files/table1_stream_properties.csv?download=1",
+      "fetched_by_this_project": true
+    }
+  ]
+}

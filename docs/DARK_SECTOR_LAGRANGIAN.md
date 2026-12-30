@@ -325,11 +325,11 @@ These are the canonical numerical values from the most recent joint-fit runs (D1
 |---|---|---|---|
 | $(\sigma/m)_0$ | $1.67\,{\rm cm^2/g}$ (T21 baseline) or $0.067\,{\rm cm^2/g}$ (G12 hierarchical) | T21 / G12 pre-compute | Difference is the saturation score vs. hierarchical per-galaxy likelihood |
 | $a$ | $\sim 1$ (T21) or $\sim 0$ (G12 hierarchical best fit) | T21 / G12 | Velocity dependence — sensitive to prior choice |
-| $m_\chi$ | $\sim 40$ GeV (Fermi peak) | `t32_real_likelihood.py` | From McDaniel+ 2024 TS profile peak |
+| $m_\chi$ | $142.5$ GeV (Fermi dSph TS peak row) | `t32_real_likelihood.py` | McDaniel+ 2024 profile peak on the deposit's declared 1 GeV–10 TeV axis. **Was written as "$\sim 40$ GeV" until 2026-12-29**: the code axis was three decades instead of four, so the same row (21) was labelled 41.25 GeV. Record: `v0.3-prelim/data/results/t32_fermi_axis_correction.json` |
 | $m_\phi$ | unconstrained by current data | `t41_mediator_mass_joint_fit.py` | See §7.1 |
 | $g_\chi$ | unconstrained by current data | T41 | Free parameter, weakly constrained by SIDM-bumpy |
 | $\varepsilon$ | $\sim 10^{-54}$ (T39 fit, decoupled) | T39 line 7 | Must be tiny to satisfy LZ |
-| $\alpha$ | $\sim 10^{-15}$ (T39 fit, decoupled) | T39 line 7 | Must be tiny to satisfy Fermi |
+| $\alpha$ | declared stand-in $1.366\times 10^{-24}\,{\rm cm^3/s}$ (T32 mapping) | `t32_fermi_dwarf_channel.py` | Not a prediction. $\langle\sigma v\rangle=\alpha\,(\sigma/m)^2$ with $\alpha$ calibrated so the anchor $(\sigma/m)_0=0.1\,{\rm cm^2/g}$ reproduces the profile peak; the Fermi dSph result constrains the **annihilation** channel, not $\sigma/m$ directly. The old "$\alpha\sim10^{-15}$, must be tiny to satisfy Fermi" line was a mapping artifact — see §6 of `docs/DATA_SOURCES.md` and `v0.3-prelim/data/results/t32_fermi_axis_correction.json` |
 | $\sigma_{\rm SI}$ | $\sim 2\times 10^{-18}\,{\rm cm}^2$ (mediator-portal at $m_\chi = 40$ GeV) | T30 HEPData 155182 | 72 dex below LZ limit — **mediator decoupled from SM** |
 | $\Lambda_{\rm dark}$ | $\sim 1$ GeV (phenomenological) | T53 | NOT from lattice (see §7.2, G14) |
 

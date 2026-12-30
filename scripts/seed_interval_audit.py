@@ -125,7 +125,9 @@ def walk(obj, prefix=""):
 
 
 def has_seed(payload) -> bool:
-    return any(k in SEED_KEYS for k, _v, _p in walk(payload))
+    # 2026-12-30: a null is not a recorded seed. Before this, an artifact carrying
+    # "seed": null satisfied the seed half of the contract while recording nothing.
+    return any(k in SEED_KEYS and _v is not None for k, _v, _p in walk(payload))
 
 
 def has_interval(payload) -> bool:
@@ -143,6 +145,12 @@ def looks_stochastic(payload) -> bool:
         # not sampler evidence (2026-11-27: the t41 inversion scans carry this note).
         if isinstance(v, str) and k.lower() in {"seed_note", "deterministic_note"} \
                 and v.lower().lstrip().startswith("deterministic"):
+            continue
+        # 2026-12-30: a null under a sampler-shaped key is a declaration that no sampler ran
+        # ("seed": null, "n_samples": null), which is how an analytic artifact says so.  A real
+        # run writes a value there, and sampler-naming text in a method-like field is still
+        # checked below, so this does not open a hole for a genuine stochastic artifact.
+        if v is None and SAMPLER_KEY_RE.search(k):
             continue
         if SAMPLER_KEY_RE.search(k):
             return True
