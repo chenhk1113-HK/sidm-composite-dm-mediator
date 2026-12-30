@@ -1,0 +1,1544 @@
+{
+  "metadata_api": "https://api.figshare.com/v2/articles/32304966",
+  "article": {
+    "doi": "10.6084/m9.figshare.32304966.v1",
+    "figshare_id": 32304966,
+    "version": 1,
+    "title": "Legacy analysis of Milky Way dwarf spheroidal satellite galaxies: an update",
+    "published": "2026-05-15T21:53:51Z",
+    "paper_arxiv": "2605.25586",
+    "license_declared_by_depositor": null,
+    "license_note": "figshare's API returns license name/url = None for this deposit -- no licence is declared. Record that; do not assume CC BY.",
+    "analysis": "15.9 yr Fermi-LAT (2008-08-04..2024-06-21), 2 GeV-1 TeV, P8R3_SOURCEVETO, fermipy 1.4.0, 50 dSphs in Measured/Benchmark/Inclusive samples, 6500 blank fields"
+  },
+  "not_fetched": [
+    {
+      "name": "BlankFields.tar.gz",
+      "size": 10284261822,
+      "figshare_file_id": 64606017,
+      "reason": "10.28 GB null-hypothesis calibration set (6500 blank fields). BlankFields.csv (the field list) IS fetched; the per-field TS profiles are fetched on demand only."
+    }
+  ],
+  "files": [
+    {
+      "name": "Bootes_I_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605231,
+      "size": 19328,
+      "computed_md5": "dfe55b0ae1916bb0308f4fc0c8c2e8c3",
+      "download_url": "https://figshare.com/ndownloader/files/64605231",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Horologium_I_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605234,
+      "size": 19328,
+      "computed_md5": "a1b9be41c4ab8bcd61b11e09e9a4e8c2",
+      "download_url": "https://figshare.com/ndownloader/files/64605234",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Bootes_III_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605237,
+      "size": 19328,
+      "computed_md5": "e1846da8fdc7028942a325af29934dca",
+      "download_url": "https://figshare.com/ndownloader/files/64605237",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Carina_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605240,
+      "size": 19328,
+      "computed_md5": "f775360c7acf056702057a1ea2d7151e",
+      "download_url": "https://figshare.com/ndownloader/files/64605240",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Segue_1_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605243,
+      "size": 19328,
+      "computed_md5": "3c09dcf36d6725e7aede1ae0f1f84aa5",
+      "download_url": "https://figshare.com/ndownloader/files/64605243",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Virgo_I_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605246,
+      "size": 19328,
+      "computed_md5": "1d7109a392ca0db8bd70e8a9fd2bbd1d",
+      "download_url": "https://figshare.com/ndownloader/files/64605246",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Eridanus_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605249,
+      "size": 19328,
+      "computed_md5": "997992fee5730b3b79d49cb9966a3504",
+      "download_url": "https://figshare.com/ndownloader/files/64605249",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Phoenix_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605252,
+      "size": 19328,
+      "computed_md5": "185e9ad4c0bb3c9931be8365b1342378",
+      "download_url": "https://figshare.com/ndownloader/files/64605252",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Aquarius_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605255,
+      "size": 19328,
+      "computed_md5": "98f7ae312f3f063e96a33bd15b328df0",
+      "download_url": "https://figshare.com/ndownloader/files/64605255",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Canes_Venatici_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605258,
+      "size": 19328,
+      "computed_md5": "51992f187b004d9b9f31ee3eb15b9fe1",
+      "download_url": "https://figshare.com/ndownloader/files/64605258",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Ursa_Minor_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605261,
+      "size": 19328,
+      "computed_md5": "65163c8af24c78b08681b994cb3cb1a1",
+      "download_url": "https://figshare.com/ndownloader/files/64605261",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Leo_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605264,
+      "size": 19328,
+      "computed_md5": "c46018a7c20b37810847c7d1f4aeebe2",
+      "download_url": "https://figshare.com/ndownloader/files/64605264",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Willman_1_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605267,
+      "size": 19328,
+      "computed_md5": "baaaba090aecab312f78b40e1615ee63",
+      "download_url": "https://figshare.com/ndownloader/files/64605267",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Ursa_Major_I_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605270,
+      "size": 19328,
+      "computed_md5": "1c49126cdefc841029d310716fa5747f",
+      "download_url": "https://figshare.com/ndownloader/files/64605270",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Willman_1_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605273,
+      "size": 19328,
+      "computed_md5": "88c5847e54718d5599f7811521cec782",
+      "download_url": "https://figshare.com/ndownloader/files/64605273",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Grus_I_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605276,
+      "size": 19328,
+      "computed_md5": "b1ccad6c3fac2f1e2902163a1d109a49",
+      "download_url": "https://figshare.com/ndownloader/files/64605276",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Tucana_IV_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605279,
+      "size": 19328,
+      "computed_md5": "865d3903ea1ad76da15ae758d387540c",
+      "download_url": "https://figshare.com/ndownloader/files/64605279",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Sextans_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605282,
+      "size": 19328,
+      "computed_md5": "56d5b6f93a781fa60f25979364825593",
+      "download_url": "https://figshare.com/ndownloader/files/64605282",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Horologium_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605285,
+      "size": 19328,
+      "computed_md5": "aeb15fe47dabe28ba4d5a3cfac53fe58",
+      "download_url": "https://figshare.com/ndownloader/files/64605285",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Bootes_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605288,
+      "size": 19328,
+      "computed_md5": "dde70fa9e0e30aa81fbe6f85e12996b6",
+      "download_url": "https://figshare.com/ndownloader/files/64605288",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Hercules_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605291,
+      "size": 19328,
+      "computed_md5": "40d60a25949f91a30fa485c79f3943b9",
+      "download_url": "https://figshare.com/ndownloader/files/64605291",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Leo_I_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605294,
+      "size": 19328,
+      "computed_md5": "92eb3cfd9ac7868fe703bfac88ae52ec",
+      "download_url": "https://figshare.com/ndownloader/files/64605294",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Cetus_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605300,
+      "size": 19328,
+      "computed_md5": "b89e16b7d115d1d1c1bd664a5a5ae8e5",
+      "download_url": "https://figshare.com/ndownloader/files/64605300",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Canes_Venatici_I_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605303,
+      "size": 19328,
+      "computed_md5": "69f5ab6d3972e8ce7631f95148d7ad1d",
+      "download_url": "https://figshare.com/ndownloader/files/64605303",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Leo_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605297,
+      "size": 19328,
+      "computed_md5": "4bee16be312ed6f69b035a705444199d",
+      "download_url": "https://figshare.com/ndownloader/files/64605297",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Virgo_I_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605306,
+      "size": 19328,
+      "computed_md5": "c814376666f166f5bcbfd5e752ba8c3e",
+      "download_url": "https://figshare.com/ndownloader/files/64605306",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Segue_1_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605312,
+      "size": 19328,
+      "computed_md5": "0f9f2c8f7ce6eb4f96861e611a3ee279",
+      "download_url": "https://figshare.com/ndownloader/files/64605312",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Leo_I_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605309,
+      "size": 19328,
+      "computed_md5": "0293b0898723df130ac01d12937399a4",
+      "download_url": "https://figshare.com/ndownloader/files/64605309",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Cetus_III_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605321,
+      "size": 19328,
+      "computed_md5": "82cc1f79595e662cd7a41b0745b0f3fc",
+      "download_url": "https://figshare.com/ndownloader/files/64605321",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Grus_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605318,
+      "size": 19328,
+      "computed_md5": "4bfb21b6bfaa387a343ec96279489999",
+      "download_url": "https://figshare.com/ndownloader/files/64605318",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Canes_Venatici_I_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605324,
+      "size": 19328,
+      "computed_md5": "f4ed705669bccc37752e7174bc36311e",
+      "download_url": "https://figshare.com/ndownloader/files/64605324",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Ursa_Major_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605315,
+      "size": 19328,
+      "computed_md5": "113e91577797417f35e83d1b149f3fe9",
+      "download_url": "https://figshare.com/ndownloader/files/64605315",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Columba_I_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605327,
+      "size": 19328,
+      "computed_md5": "cf05b25e7ef27e141c1d8d41fb6eb72b",
+      "download_url": "https://figshare.com/ndownloader/files/64605327",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Columba_I_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605330,
+      "size": 19328,
+      "computed_md5": "f25744eabba290f11e722cb779589955",
+      "download_url": "https://figshare.com/ndownloader/files/64605330",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Pegasus_III_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605333,
+      "size": 19328,
+      "computed_md5": "9beed319fec268a00bfb56f2d20104f6",
+      "download_url": "https://figshare.com/ndownloader/files/64605333",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Pisces_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605336,
+      "size": 19328,
+      "computed_md5": "f3b2fbae3ce75a174de6340a0a3b8dc1",
+      "download_url": "https://figshare.com/ndownloader/files/64605336",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Eridanus_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605342,
+      "size": 19328,
+      "computed_md5": "744586834fd0acda05a30736840c7297",
+      "download_url": "https://figshare.com/ndownloader/files/64605342",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Grus_I_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605339,
+      "size": 19328,
+      "computed_md5": "88a66ed3a5d5535c3da4886cf024d2f3",
+      "download_url": "https://figshare.com/ndownloader/files/64605339",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Reticulum_III_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605345,
+      "size": 19328,
+      "computed_md5": "4c52d22c941d889a519aa084471dbeeb",
+      "download_url": "https://figshare.com/ndownloader/files/64605345",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Tucana_V_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605357,
+      "size": 19328,
+      "computed_md5": "16c2d9f5c8c27c14c9df7d26909f93d9",
+      "download_url": "https://figshare.com/ndownloader/files/64605357",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Pictor_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605354,
+      "size": 19328,
+      "computed_md5": "9eb3347748a13dc521d7bc880e4af6c6",
+      "download_url": "https://figshare.com/ndownloader/files/64605354",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Coma_Berenices_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605351,
+      "size": 19328,
+      "computed_md5": "8bf48d29c27d272992adbe5a171541c7",
+      "download_url": "https://figshare.com/ndownloader/files/64605351",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Crater_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605360,
+      "size": 19328,
+      "computed_md5": "1d13db8e1ce440759c1e4c44a0ba723a",
+      "download_url": "https://figshare.com/ndownloader/files/64605360",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Cetus_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605363,
+      "size": 19328,
+      "computed_md5": "2234ea122a579cc68393db10237f74f2",
+      "download_url": "https://figshare.com/ndownloader/files/64605363",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Pisces_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605378,
+      "size": 19328,
+      "computed_md5": "bf13d97523d420755759e19edbbc894c",
+      "download_url": "https://figshare.com/ndownloader/files/64605378",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Tucana_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605372,
+      "size": 19328,
+      "computed_md5": "0e06ea3a8fa3d47631ba9ce95e8ca5b3",
+      "download_url": "https://figshare.com/ndownloader/files/64605372",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Reticulum_III_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605366,
+      "size": 19328,
+      "computed_md5": "c4952ce254895b2ecff68e71eb9e5d76",
+      "download_url": "https://figshare.com/ndownloader/files/64605366",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Sagittarius_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605369,
+      "size": 19328,
+      "computed_md5": "97ce740f65163428652e0b9ba7133f36",
+      "download_url": "https://figshare.com/ndownloader/files/64605369",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Pegasus_III_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605375,
+      "size": 19328,
+      "computed_md5": "32bf48bd8b52c75d6d66c7798d46ac57",
+      "download_url": "https://figshare.com/ndownloader/files/64605375",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Sagittarius_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605381,
+      "size": 19328,
+      "computed_md5": "0a4a1baaebeaab5f16425a9cb5c51ad6",
+      "download_url": "https://figshare.com/ndownloader/files/64605381",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Canes_Venatici_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605384,
+      "size": 19328,
+      "computed_md5": "70c64f70899c66e0b069d975a157c8f8",
+      "download_url": "https://figshare.com/ndownloader/files/64605384",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Leo_IV_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605387,
+      "size": 19328,
+      "computed_md5": "b6aa89b1eb42c2d6147d8787efa05599",
+      "download_url": "https://figshare.com/ndownloader/files/64605387",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Draco_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605390,
+      "size": 19328,
+      "computed_md5": "d4636e3f5951a7b020f9ef6723e53948",
+      "download_url": "https://figshare.com/ndownloader/files/64605390",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Reticulum_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605393,
+      "size": 19328,
+      "computed_md5": "b3d09453cc7a887405cb909fc8c64721",
+      "download_url": "https://figshare.com/ndownloader/files/64605393",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Tucana_IV_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605396,
+      "size": 19328,
+      "computed_md5": "6f2d91218fab4e0905ea49e604c68e02",
+      "download_url": "https://figshare.com/ndownloader/files/64605396",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Pictor_I_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605399,
+      "size": 19328,
+      "computed_md5": "de2ced92515c4f7aca6974c79ea59513",
+      "download_url": "https://figshare.com/ndownloader/files/64605399",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Sextans_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605402,
+      "size": 19328,
+      "computed_md5": "42eb7df0acd457058a94b55c02398830",
+      "download_url": "https://figshare.com/ndownloader/files/64605402",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Leo_V_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605405,
+      "size": 19328,
+      "computed_md5": "27f150b43d2633f41678d210c45cd2ec",
+      "download_url": "https://figshare.com/ndownloader/files/64605405",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Cetus_III_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605408,
+      "size": 19328,
+      "computed_md5": "bd2cce511b84f34af9ed7876a6fc488f",
+      "download_url": "https://figshare.com/ndownloader/files/64605408",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Antlia_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605411,
+      "size": 19328,
+      "computed_md5": "7708dd28f4d8021fb23c235a36a369f2",
+      "download_url": "https://figshare.com/ndownloader/files/64605411",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Aquarius_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605414,
+      "size": 19328,
+      "computed_md5": "dc5e225b2e06553e8bdc6424ebfaacf8",
+      "download_url": "https://figshare.com/ndownloader/files/64605414",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Ursa_Minor_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605420,
+      "size": 19328,
+      "computed_md5": "b2e817f0ae1c0b78e7e880794f4681ee",
+      "download_url": "https://figshare.com/ndownloader/files/64605420",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Bootes_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605417,
+      "size": 19328,
+      "computed_md5": "a430c9a75dbc6a1affc5102fea37474f",
+      "download_url": "https://figshare.com/ndownloader/files/64605417",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Fornax_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605423,
+      "size": 19328,
+      "computed_md5": "1c4d176e2ba37ac15a0f09f7c322a45a",
+      "download_url": "https://figshare.com/ndownloader/files/64605423",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Carina_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605426,
+      "size": 19328,
+      "computed_md5": "6e76c7fb4acea5b4332ce4024e1b6942",
+      "download_url": "https://figshare.com/ndownloader/files/64605426",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Centaurus_I_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605429,
+      "size": 19328,
+      "computed_md5": "25a34dbc58921bf4121d37f3d913cf85",
+      "download_url": "https://figshare.com/ndownloader/files/64605429",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Carina_III_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605432,
+      "size": 19328,
+      "computed_md5": "3bca36c9d8581086fdf83d2e984ce522",
+      "download_url": "https://figshare.com/ndownloader/files/64605432",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Sagittarius_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605438,
+      "size": 19328,
+      "computed_md5": "83fdc4fcd71418eec6b0daa2abdbdb1d",
+      "download_url": "https://figshare.com/ndownloader/files/64605438",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Ursa_Major_I_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605441,
+      "size": 19328,
+      "computed_md5": "cb07a9eaa1e35a7541efbfa7087e6bc5",
+      "download_url": "https://figshare.com/ndownloader/files/64605441",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Centaurus_I_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605444,
+      "size": 19328,
+      "computed_md5": "1bc8147548fc8156b60a10e27375598a",
+      "download_url": "https://figshare.com/ndownloader/files/64605444",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Pictor_I_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605447,
+      "size": 19328,
+      "computed_md5": "5ac137867f6b75b621e57b7bd1f6ba23",
+      "download_url": "https://figshare.com/ndownloader/files/64605447",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Draco_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605450,
+      "size": 19328,
+      "computed_md5": "f67731b7c0a9cc5a4bea74c02775a0e5",
+      "download_url": "https://figshare.com/ndownloader/files/64605450",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Bootes_III_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605453,
+      "size": 19328,
+      "computed_md5": "fccc3b199874b04a33738e2ac011eb3c",
+      "download_url": "https://figshare.com/ndownloader/files/64605453",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Ursa_Major_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605456,
+      "size": 19328,
+      "computed_md5": "6d322e301001183513906ec3e5d22820",
+      "download_url": "https://figshare.com/ndownloader/files/64605456",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Reticulum_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605459,
+      "size": 19328,
+      "computed_md5": "c2e7916d4cdb09910f1bca24c7d02162",
+      "download_url": "https://figshare.com/ndownloader/files/64605459",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Draco_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605465,
+      "size": 19328,
+      "computed_md5": "dd8f1b3d75662bd680d7cc8b59d12517",
+      "download_url": "https://figshare.com/ndownloader/files/64605465",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Grus_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605468,
+      "size": 19328,
+      "computed_md5": "3390e7c45228b9c54775653ff89f0a35",
+      "download_url": "https://figshare.com/ndownloader/files/64605468",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Tucana_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605471,
+      "size": 19328,
+      "computed_md5": "be8ffd28c83a4c3f7a6b89f144cd7346",
+      "download_url": "https://figshare.com/ndownloader/files/64605471",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Hydrus_I_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605480,
+      "size": 19328,
+      "computed_md5": "a760848ca21a59ef73f75aa1ac5adc2d",
+      "download_url": "https://figshare.com/ndownloader/files/64605480",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Fornax_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605474,
+      "size": 19328,
+      "computed_md5": "225f78774f5f2fb7122de1c2a003db60",
+      "download_url": "https://figshare.com/ndownloader/files/64605474",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Bootes_IV_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605477,
+      "size": 19328,
+      "computed_md5": "59b64411f65f24940ed3b874cf093dbd",
+      "download_url": "https://figshare.com/ndownloader/files/64605477",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Carina_III_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605483,
+      "size": 19328,
+      "computed_md5": "1f4287a7dd260b6f2cb62e38f25da746",
+      "download_url": "https://figshare.com/ndownloader/files/64605483",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Sagittarius_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605489,
+      "size": 19328,
+      "computed_md5": "6d49e1ed3a42e0e3f96a7b5b57b0a5ba",
+      "download_url": "https://figshare.com/ndownloader/files/64605489",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Bootes_I_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605495,
+      "size": 19328,
+      "computed_md5": "7d425d321a6d750f1a5bbab8446fc868",
+      "download_url": "https://figshare.com/ndownloader/files/64605495",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Hercules_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605498,
+      "size": 19328,
+      "computed_md5": "a759d59d93d190863fb614d231bd0ee7",
+      "download_url": "https://figshare.com/ndownloader/files/64605498",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Coma_Berenices_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605513,
+      "size": 19328,
+      "computed_md5": "664dd4b571c79bf379abe6401c50d54e",
+      "download_url": "https://figshare.com/ndownloader/files/64605513",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Tucana_V_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605510,
+      "size": 19328,
+      "computed_md5": "853bd5e09344e2fc2d6e30f0744d9436",
+      "download_url": "https://figshare.com/ndownloader/files/64605510",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Phoenix_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605540,
+      "size": 19328,
+      "computed_md5": "22bab9b90280c3c8ba51d089abc26a70",
+      "download_url": "https://figshare.com/ndownloader/files/64605540",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Leo_IV_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605567,
+      "size": 19328,
+      "computed_md5": "0792162ad63865a2c6ff4b313ad20339",
+      "download_url": "https://figshare.com/ndownloader/files/64605567",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Horologium_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605573,
+      "size": 19328,
+      "computed_md5": "db740b8c8704ee16b9dd6484d09872ad",
+      "download_url": "https://figshare.com/ndownloader/files/64605573",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Carina_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605576,
+      "size": 19328,
+      "computed_md5": "77d8864942fef79b757289620c88729d",
+      "download_url": "https://figshare.com/ndownloader/files/64605576",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Leo_V_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605579,
+      "size": 19328,
+      "computed_md5": "cee0e13283c4b5a94c298e9ccb70814e",
+      "download_url": "https://figshare.com/ndownloader/files/64605579",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Horologium_I_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605588,
+      "size": 19328,
+      "computed_md5": "e0479c4649e5ede6a6d7f2a02aa225d9",
+      "download_url": "https://figshare.com/ndownloader/files/64605588",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Bootes_IV_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605585,
+      "size": 19328,
+      "computed_md5": "3be3b49ea3d50e477f734a20fa1bc06e",
+      "download_url": "https://figshare.com/ndownloader/files/64605585",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Hydrus_I_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605582,
+      "size": 19328,
+      "computed_md5": "5385ee7ba67b408d603a861ba6b184e1",
+      "download_url": "https://figshare.com/ndownloader/files/64605582",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Antlia_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605591,
+      "size": 19328,
+      "computed_md5": "7ee3d9dcd965d4d1390c641c76fa3b54",
+      "download_url": "https://figshare.com/ndownloader/files/64605591",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Crater_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605594,
+      "size": 19328,
+      "computed_md5": "6abfdf8b3b2e5d94569499253caa211e",
+      "download_url": "https://figshare.com/ndownloader/files/64605594",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Carina_II_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605597,
+      "size": 19328,
+      "computed_md5": "1afcc3b9b1070c4dbb7e17973cadc644",
+      "download_url": "https://figshare.com/ndownloader/files/64605597",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Pictor_II_tau.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605603,
+      "size": 19328,
+      "computed_md5": "502b66d924cdb642238cb0ec553d0242",
+      "download_url": "https://figshare.com/ndownloader/files/64605603",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Draco_bb.npy",
+      "folder": "dSphs/TS_profiles",
+      "figshare_file_id": 64605600,
+      "size": 19328,
+      "computed_md5": "487c0cc2ff7aad4bb903ac95fdf5bcea",
+      "download_url": "https://figshare.com/ndownloader/files/64605600",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Bootes_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605606,
+      "size": 37440,
+      "computed_md5": "b564f749e8967c371af5bd476c43003b",
+      "download_url": "https://figshare.com/ndownloader/files/64605606",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Tucana_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605609,
+      "size": 37440,
+      "computed_md5": "e45b176e41ec7d63022bcf4155784aaf",
+      "download_url": "https://figshare.com/ndownloader/files/64605609",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Hydrus_I_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605612,
+      "size": 37440,
+      "computed_md5": "56c70d9af4cbb4c6bd6b27e9ab2acfe1",
+      "download_url": "https://figshare.com/ndownloader/files/64605612",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Centaurus_I_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605624,
+      "size": 37440,
+      "computed_md5": "eacca22f50e9344677a8e33ec9a2c9b5",
+      "download_url": "https://figshare.com/ndownloader/files/64605624",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Leo_V_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605618,
+      "size": 37440,
+      "computed_md5": "0547bbc94f672b307f6f25c3e325d0ac",
+      "download_url": "https://figshare.com/ndownloader/files/64605618",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Leo_I_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605621,
+      "size": 37440,
+      "computed_md5": "ee1599ddd5ece0a6196432684ae10bc5",
+      "download_url": "https://figshare.com/ndownloader/files/64605621",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Horologium_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605615,
+      "size": 37440,
+      "computed_md5": "26d7d7c82b553246067a31bf000dfd81",
+      "download_url": "https://figshare.com/ndownloader/files/64605615",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Ursa_Minor_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605627,
+      "size": 37440,
+      "computed_md5": "9774f314095666d16b2695bad003c451",
+      "download_url": "https://figshare.com/ndownloader/files/64605627",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Bootes_IV_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605630,
+      "size": 37440,
+      "computed_md5": "3da9d3b295b6bba8f98ca8033a1b476a",
+      "download_url": "https://figshare.com/ndownloader/files/64605630",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Tucana_IV_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605633,
+      "size": 37440,
+      "computed_md5": "4a34c9ab8337f34668eaab87d8d4adfd",
+      "download_url": "https://figshare.com/ndownloader/files/64605633",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Sextans_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605636,
+      "size": 37440,
+      "computed_md5": "5024653e1447b5ba0251d9ab1b1c322c",
+      "download_url": "https://figshare.com/ndownloader/files/64605636",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Cetus_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605639,
+      "size": 37440,
+      "computed_md5": "4ff32f869c296ed8749d3c0c0b90744b",
+      "download_url": "https://figshare.com/ndownloader/files/64605639",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Phoenix_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605642,
+      "size": 37440,
+      "computed_md5": "69a91ccd2076b55326a27c27af298777",
+      "download_url": "https://figshare.com/ndownloader/files/64605642",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Carina_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605645,
+      "size": 37440,
+      "computed_md5": "43108ae8b2835e55b4ccf7cafe22a7f0",
+      "download_url": "https://figshare.com/ndownloader/files/64605645",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Grus_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605648,
+      "size": 37440,
+      "computed_md5": "dd560b8cfbfa7d8b0894202780d5c8da",
+      "download_url": "https://figshare.com/ndownloader/files/64605648",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Sagittarius_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605651,
+      "size": 37440,
+      "computed_md5": "c0e3cf31e29fe038475bd6a28d17ef9c",
+      "download_url": "https://figshare.com/ndownloader/files/64605651",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Leo_IV_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605654,
+      "size": 37440,
+      "computed_md5": "ed6af9443490f07417fc004feb390650",
+      "download_url": "https://figshare.com/ndownloader/files/64605654",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Eridanus_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605657,
+      "size": 37440,
+      "computed_md5": "41d7e2463b3bc9d74d18f0bd87421e00",
+      "download_url": "https://figshare.com/ndownloader/files/64605657",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Pictor_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605660,
+      "size": 37440,
+      "computed_md5": "f01a7ec2683dfcdf9b26be2f4f801824",
+      "download_url": "https://figshare.com/ndownloader/files/64605660",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Canes_Venatici_I_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605663,
+      "size": 37440,
+      "computed_md5": "36c6599b29d0d845b7244575bf6595bb",
+      "download_url": "https://figshare.com/ndownloader/files/64605663",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Leo_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605666,
+      "size": 37440,
+      "computed_md5": "c25f5653b56d4e4dbc4032cb724b4e1c",
+      "download_url": "https://figshare.com/ndownloader/files/64605666",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Willman_1_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605672,
+      "size": 37440,
+      "computed_md5": "3ff0cd2204e1c3cecb6426558ae4c2b5",
+      "download_url": "https://figshare.com/ndownloader/files/64605672",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Tucana_V_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605669,
+      "size": 37440,
+      "computed_md5": "342498ab66900a26b1f7f3ac1df479fd",
+      "download_url": "https://figshare.com/ndownloader/files/64605669",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Reticulum_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605681,
+      "size": 37440,
+      "computed_md5": "543e0be4b5ff13cc3e9d8c5875b2aa8a",
+      "download_url": "https://figshare.com/ndownloader/files/64605681",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Draco_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605684,
+      "size": 37440,
+      "computed_md5": "3e44d544cd8110e69d9e486f897fc982",
+      "download_url": "https://figshare.com/ndownloader/files/64605684",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Hercules_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605687,
+      "size": 37440,
+      "computed_md5": "2d6bfb04538a6785c08e8c348ce06d26",
+      "download_url": "https://figshare.com/ndownloader/files/64605687",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Aquarius_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605690,
+      "size": 37440,
+      "computed_md5": "aff34262599dca7d67c9d60d79666793",
+      "download_url": "https://figshare.com/ndownloader/files/64605690",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Reticulum_III_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605693,
+      "size": 37440,
+      "computed_md5": "f2f6c9b0963cbda80b8c79377ae9be0f",
+      "download_url": "https://figshare.com/ndownloader/files/64605693",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Pegasus_III_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605696,
+      "size": 37440,
+      "computed_md5": "38d861c8cab5ff73379a52016de7ca4f",
+      "download_url": "https://figshare.com/ndownloader/files/64605696",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Carina_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605699,
+      "size": 37440,
+      "computed_md5": "a08c500fe7f6751c0883be077ad548ca",
+      "download_url": "https://figshare.com/ndownloader/files/64605699",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Coma_Berenices_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605702,
+      "size": 37440,
+      "computed_md5": "6cfc500c9da57c96b5f989a9360e3e8b",
+      "download_url": "https://figshare.com/ndownloader/files/64605702",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Bootes_I_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605705,
+      "size": 37440,
+      "computed_md5": "1cb4d1dbbf3c3f43ab4a7613e5ce1852",
+      "download_url": "https://figshare.com/ndownloader/files/64605705",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Bootes_III_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605708,
+      "size": 37440,
+      "computed_md5": "1363a88ab4bef72f13fda9f8eece523e",
+      "download_url": "https://figshare.com/ndownloader/files/64605708",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Fornax_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605711,
+      "size": 37440,
+      "computed_md5": "12ba40a7f32343e8f3b88564078f714e",
+      "download_url": "https://figshare.com/ndownloader/files/64605711",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Ursa_Major_I_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605714,
+      "size": 37440,
+      "computed_md5": "fd90879ab2ef9c2d9e009e2f48a20d2f",
+      "download_url": "https://figshare.com/ndownloader/files/64605714",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Grus_I_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605717,
+      "size": 37440,
+      "computed_md5": "bff3df893871dd11c1611db2840ddc77",
+      "download_url": "https://figshare.com/ndownloader/files/64605717",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Canes_Venatici_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605720,
+      "size": 37440,
+      "computed_md5": "4aa689603f0c34e6703c1478093cf9be",
+      "download_url": "https://figshare.com/ndownloader/files/64605720",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Virgo_I_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605723,
+      "size": 37440,
+      "computed_md5": "70454d060a3d306c4fc937fd7ddcca36",
+      "download_url": "https://figshare.com/ndownloader/files/64605723",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Pisces_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605726,
+      "size": 37440,
+      "computed_md5": "e7688c4ca0443f4f44274c582e35e6e1",
+      "download_url": "https://figshare.com/ndownloader/files/64605726",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Carina_III_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605729,
+      "size": 37440,
+      "computed_md5": "ba035a4303ff6733181ee2b085ab3130",
+      "download_url": "https://figshare.com/ndownloader/files/64605729",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Antlia_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605732,
+      "size": 37440,
+      "computed_md5": "8432b5741db21c0e9c7b046bb013ebad",
+      "download_url": "https://figshare.com/ndownloader/files/64605732",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Ursa_Major_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605735,
+      "size": 37440,
+      "computed_md5": "25b8f1ae4fc0f28d3433e3f7fb6f9959",
+      "download_url": "https://figshare.com/ndownloader/files/64605735",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Columba_I_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605738,
+      "size": 37440,
+      "computed_md5": "0cd089021b9b5331254e663ec5574c1a",
+      "download_url": "https://figshare.com/ndownloader/files/64605738",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Segue_1_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605741,
+      "size": 37440,
+      "computed_md5": "9b20d1e80cccdcfd40ea474d4b17136e",
+      "download_url": "https://figshare.com/ndownloader/files/64605741",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Draco_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605747,
+      "size": 37440,
+      "computed_md5": "0510cb1354b5085b7d5c9dfb969997e1",
+      "download_url": "https://figshare.com/ndownloader/files/64605747",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Sagittarius_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605744,
+      "size": 37440,
+      "computed_md5": "5c9fd6969ac2f6c31673360685dffaac",
+      "download_url": "https://figshare.com/ndownloader/files/64605744",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Horologium_I_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605750,
+      "size": 37440,
+      "computed_md5": "d3758d333901a165bdbc2a4c5f27bd49",
+      "download_url": "https://figshare.com/ndownloader/files/64605750",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Crater_II_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605753,
+      "size": 37440,
+      "computed_md5": "6bd281521b5101063872357f42b0eb15",
+      "download_url": "https://figshare.com/ndownloader/files/64605753",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Pictor_I_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605756,
+      "size": 37440,
+      "computed_md5": "4af57259657aeaceb6c9b2c1647eac0a",
+      "download_url": "https://figshare.com/ndownloader/files/64605756",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "Cetus_III_sed.fits",
+      "folder": "dSphs/SEDs",
+      "figshare_file_id": 64605759,
+      "size": 37440,
+      "computed_md5": "0d55afd5a2e1d02e52cc8acd513a8bff",
+      "download_url": "https://figshare.com/ndownloader/files/64605759",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "dSphs.csv",
+      "folder": "",
+      "figshare_file_id": 64605765,
+      "size": 2920,
+      "computed_md5": "60aa3e2ef13492b4a95613d9d9e342c2",
+      "download_url": "https://figshare.com/ndownloader/files/64605765",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    },
+    {
+      "name": "BlankFields.csv",
+      "folder": "",
+      "figshare_file_id": 64606233,
+      "size": 272408,
+      "computed_md5": "68d09bc3b6e96509d55f1b998215e3ff",
+      "download_url": "https://figshare.com/ndownloader/files/64606233",
+      "fetched_by_this_project": true,
+      "retrieved_via": "browser download (figshare's download endpoints return HTTP 403 to curl/wget/urllib from this host; the metadata API does not)"
+    }
+  ]
+}

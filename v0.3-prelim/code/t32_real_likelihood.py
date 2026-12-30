@@ -14,10 +14,15 @@ per dSph. We sum the TS over all dSphs to get a combined log-likelihood ratio:
 
 This is a real profile likelihood, not a Gaussian approximation.
 
-The McDaniel+ 2024 paper reports a tantalizing ~2σ signal at m_chi ≈ 40 GeV
-in their combined analysis. Our combined TS at this mass is ≈ 5.8 (consistent
-with ~√N sigma), which we preserve here as observed by the data, NOT
-overwritten.
+The McDaniel+ 2024 paper reports a tantalizing ~2σ signal in the stacked dSph
+TS profile.  IMPORTANT (corrected 2026-12-29): its mass axis is 1 GeV - 10 TeV
+over 40 log points, so the peak the project had been labelling "m_chi ≈ 40 GeV"
+is actually the row 21 cell at m_chi = 142.51 GeV.  See
+v0.3-prelim/tests/test_t32_fermi_axis_and_mapping.py and
+v0.3-prelim/data/results/t32_circiello2026_refit.json, which reproduces
+Circiello+ 2026's published peaks (112.5 / 142.5 / 180.5 GeV) on that axis.
+Their combined analysis reports TS ~ 13.8 at that row (J-factor prior on).  Our
+own combined TS there is preserved as observed by the data, NOT overwritten.
 
 Reference:
   McDaniel, Ajello et al. (2023/2024) "Legacy Analysis of Dark Matter
@@ -62,9 +67,24 @@ def _data_root() -> Path:
 # ---------------------------------------------------------------------------
 # Mass and sigma_v grids (40 × 60, log-spaced)
 # ---------------------------------------------------------------------------
+# AXIS PROVENANCE (corrected 2026-12-29). The deposit declares FOUR mass
+# decades, not three: McDaniel+ 2024 (arXiv:2311.04982, Sec. III) "TS profiles
+# over the mass range 1 <= M_chi/GeV <= 10^4 and 10^-28 <= <sigma v> <= 10^-22
+# cm^3/s" — 40 log-spaced mass points, 60 log-spaced cross-section points,
+# matching the 40x60 shape of every *_Jprior_*.npy file.
+# The previous value here (1 GeV - 1 TeV) was a misreading and mislabelled
+# every mass returned by this module by 10^(1/39) per row (x10 at the top
+# edge), and clamped every query above 1 TeV to the 1 TeV row.
+# INDEPENDENT VERIFICATION of the corrected axis: summing the Circiello+ 2026
+# (arXiv:2605.25586v2) per-source profiles over that paper's own nested dSph
+# samples reproduces its published peak masses only on the 4-decade axis —
+# 112.53 / 142.51 / 180.47 GeV vs the paper's 112.5 / 142.5 / 180.5 GeV
+# (see v0.3-prelim/code/t32_circiello2026_refit.py, results in
+# v0.3-prelim/data/results/t32_circiello2026_refit.json).
 
-MASS_GRID_GEV = np.logspace(np.log10(1.0), np.log10(1000.0), 40)  # 1 GeV - 1 TeV
-SIGMA_V_GRID = np.logspace(-28, -22, 60)                          # 1e-28 - 1e-22 cm^3/s
+MASS_GRID_GEV = np.logspace(np.log10(1.0), np.log10(10000.0), 40)  # 1 GeV - 10 TeV
+MASS_GRID_MAX_GEV = 10000.0
+SIGMA_V_GRID = np.logspace(-28, -22, 60)                            # 1e-28 - 1e-22 cm^3/s
 
 
 # ---------------------------------------------------------------------------
@@ -124,7 +144,7 @@ def loglike_fermi_real(
     Parameters
     ----------
     m_chi_GeV : float
-        DM mass in GeV. Must be in [1, 1000] (else linear extrapolation).
+        DM mass in GeV. Must be in [1, 10000] (else linear extrapolation).
     sigma_v_cm3_per_s : float
         Annihilation cross-section in cm^3/s. Must be in [1e-28, 1e-22]
         (else linear extrapolation).

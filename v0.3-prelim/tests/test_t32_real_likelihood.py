@@ -66,16 +66,24 @@ def test_loglike_distinguishes_bad_and_good():
 
 
 def test_signal_at_40_GeV_preserved():
-    """The ~3-4σ signal reported in McDaniel+ 2024 must be preserved."""
+    """The dSph excess reported by McDaniel+ 2024 must be preserved (TS ~ 13.8).
+
+    The function name is kept for continuity; the mass label it encoded was
+    wrong until 2026-12-29.  The deposit's mass axis is 1 GeV - 10 TeV over 40
+    log points (arXiv:2311.04982 Sec. III), so the TS peak row (21) is
+    142.51 GeV, not 41.25 GeV.  Independent check: summing the Circiello+ 2026
+    per-source profiles over that paper's own nested dSph samples reproduces
+    its published peaks 112.5 / 142.5 / 180.5 GeV only on this axis.
+    See v0.3-prelim/tests/test_t32_fermi_axis_and_mapping.py.
+    """
     combined = t32r.get_combined_TS_profile(channel="bb", use_J_prior=True)
     i_peak = combined.argmax() // combined.shape[1]
     m_peak = t32r.MASS_GRID_GEV[i_peak]
     ts_peak = combined.max()
     print(f"  Combined TS peak: {ts_peak:.3f} at m_chi = {m_peak:.2f} GeV")
-    # The signal: TS ~ 13.8 at 41 GeV per McDaniel+ 2024
-    assert 35 <= m_peak <= 50, f"Peak mass {m_peak} GeV not in 35-50 GeV range"
+    assert 130 <= m_peak <= 155, f"Peak mass {m_peak} GeV not on the declared 1 GeV-10 TeV axis row 21"
     assert ts_peak >= 5.0, f"TS peak {ts_peak} too low — signal should be ≥5"
-    print("OK: McDaniel+ 2024 ~2σ signal preserved")
+    print("OK: McDaniel+ 2024 dSph excess preserved at the declared peak mass")
 
 
 def test_upper_limit_at_peak_mass():

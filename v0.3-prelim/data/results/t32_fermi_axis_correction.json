@@ -1,0 +1,200 @@
+{
+  "_meta": {
+    "generated_utc": "2026-12-29T16:57:28Z",
+    "generator": "v0.3-prelim/code/t32_fermi_axis_correction.py",
+    "kind": "deterministic grid re-derivation; no sampler, no seed, no bootstrap",
+    "regression_tests": [
+      "v0.3-prelim/tests/test_t32_fermi_axis_and_mapping.py",
+      "v0.3-prelim/tests/test_t32_real_likelihood.py",
+      "v0.3-prelim/tests/test_t32_fermi.py"
+    ]
+  },
+  "mass_axis": {
+    "corrected_GEV": [
+      1.0,
+      10000.0
+    ],
+    "n_points": 40,
+    "declared_by_source": "figshare 24058650.v2 deposit: logspace(0, 4, 40); arXiv:2311.04982 Sec. III 'mediator masses between 1 GeV and 10 TeV'",
+    "previous_code_axis_GEV": [
+      1.0,
+      1000.0
+    ],
+    "label_change_for_row_21_GeV": [
+      41.2463,
+      142.5103
+    ]
+  },
+  "sigma_v_axis_cm3_s": [
+    1e-28,
+    1e-22
+  ],
+  "mcdaniel_derived_peaks_on_corrected_axis": {
+    "bb_Jprior_True": {
+      "ts_max": 13.7796,
+      "m_chi_GeV": 142.5103,
+      "m_chi_interval_grid_cells_GeV": [
+        112.5336,
+        180.4722
+      ],
+      "mass_grid_resolution_factor": 1.2664,
+      "sigma_v_cm3_s": 1.366e-26,
+      "sigma_v_interval_grid_cells_cm3_s": [
+        1.081e-26,
+        1.727e-26
+      ],
+      "row_index": 21,
+      "column_index": 21,
+      "row_label_on_the_wrong_3decade_axis_GeV": 41.2463
+    },
+    "bb_Jprior_False": {
+      "ts_max": 5.8023,
+      "m_chi_GeV": 142.5103,
+      "m_chi_interval_grid_cells_GeV": [
+        112.5336,
+        180.4722
+      ],
+      "mass_grid_resolution_factor": 1.2664,
+      "sigma_v_cm3_s": 1.081e-26,
+      "sigma_v_interval_grid_cells_cm3_s": [
+        8.555e-27,
+        1.366e-26
+      ],
+      "row_index": 21,
+      "column_index": 20,
+      "row_label_on_the_wrong_3decade_axis_GeV": 41.2463
+    },
+    "tau_Jprior_True": {
+      "ts_max": 13.0161,
+      "m_chi_GeV": 3.257,
+      "m_chi_interval_grid_cells_GeV": [
+        2.5719,
+        4.1246
+      ],
+      "mass_grid_resolution_factor": 1.2664,
+      "sigma_v_cm3_s": 1.04e-27,
+      "sigma_v_interval_grid_cells_cm3_s": [
+        8.227e-28,
+        1.314e-27
+      ],
+      "row_index": 5,
+      "column_index": 10,
+      "row_label_on_the_wrong_3decade_axis_GeV": 2.4245
+    },
+    "tau_Jprior_False": {
+      "ts_max": 5.2743,
+      "m_chi_GeV": 27.2833,
+      "m_chi_interval_grid_cells_GeV": [
+        21.5443,
+        34.5511
+      ],
+      "mass_grid_resolution_factor": 1.2664,
+      "sigma_v_cm3_s": 3.353e-27,
+      "sigma_v_interval_grid_cells_cm3_s": [
+        2.653e-27,
+        4.238e-27
+      ],
+      "row_index": 14,
+      "column_index": 15,
+      "row_label_on_the_wrong_3decade_axis_GeV": 11.9378
+    }
+  },
+  "circiello2026_refit": null,
+  "sidm_to_sigma_v_mapping": {
+    "formula": "sigma_v = FERMI_ALPHA_CM3_PER_S * (sigma/m / 1 cm^2/g)^2 * (100 km/s / v)",
+    "alpha_cm3_per_s": 1.3659999999999998e-24,
+    "alpha_provenance": "calibrated so that the project's standing anchor (sigma/m_0 = 0.1 cm^2/g, v = V_REF = 100 km/s) reproduces the peak sigma_v 1.366e-26 cm^3/s of the vendored profiles; declared, not derived from the UV model",
+    "fermi_band_cm3_s": [
+      1e-28,
+      1e-22
+    ],
+    "visible_sigma_m_band_cm2_per_g": [
+      0.0086,
+      8.5561
+    ],
+    "out_of_band_behaviour": "returns exactly 0.0 (no constraint) with a counter, never a clamped profile edge",
+    "signal_preference_default": false,
+    "status_counters_after_scan": {
+      "inside_band": 6,
+      "below_band": 0,
+      "above_band": 1,
+      "preference_capped": 3,
+      "last_sigma_v_cm3_s": 1.3659999999999997e-22,
+      "alpha_cm3_per_s": 1.3659999999999998e-24
+    },
+    "scan": [
+      {
+        "sigma_m_cm2_per_g": 0.01,
+        "mapped_sigma_v_cm3_s": 1.366e-28,
+        "band_status": "inside_band",
+        "delta_logL_fermi": 0.0
+      },
+      {
+        "sigma_m_cm2_per_g": 0.0316,
+        "mapped_sigma_v_cm3_s": 1.366e-27,
+        "band_status": "inside_band",
+        "delta_logL_fermi": 0.0
+      },
+      {
+        "sigma_m_cm2_per_g": 0.1,
+        "mapped_sigma_v_cm3_s": 1.366e-26,
+        "band_status": "inside_band",
+        "delta_logL_fermi": 0.0
+      },
+      {
+        "sigma_m_cm2_per_g": 0.316,
+        "mapped_sigma_v_cm3_s": 1.366e-25,
+        "band_status": "inside_band",
+        "delta_logL_fermi": -17.3787
+      },
+      {
+        "sigma_m_cm2_per_g": 1.0,
+        "mapped_sigma_v_cm3_s": 1.366e-24,
+        "band_status": "inside_band",
+        "delta_logL_fermi": -185.1983
+      },
+      {
+        "sigma_m_cm2_per_g": 3.16,
+        "mapped_sigma_v_cm3_s": 1.366e-23,
+        "band_status": "inside_band",
+        "delta_logL_fermi": -541.7392
+      },
+      {
+        "sigma_m_cm2_per_g": 10.0,
+        "mapped_sigma_v_cm3_s": 1.366e-22,
+        "band_status": "above_band",
+        "delta_logL_fermi": -974.0984
+      }
+    ]
+  },
+  "single_coupling_bridge_audit": {
+    "one_mediator_equal_to_m_chi": {
+      "sigma_m_cm2_g": 0.1,
+      "m_chi_GeV": 142.51,
+      "m_phi_GeV": 142.51,
+      "sigma_m_GeV_minus3": 457.90000000000003,
+      "implied_g_fourth": 33307844116.515415,
+      "implied_g": 427.20529887894673,
+      "perturbative": false,
+      "single_coupling_sigma_v_cm3_s": 3.047162842984e-12,
+      "inside_fermi_band": false
+    },
+    "light_mediator_10_MeV": {
+      "sigma_m_cm2_g": 0.1,
+      "m_chi_GeV": 142.51,
+      "m_phi_GeV": 0.01,
+      "sigma_m_GeV_minus3": 457.90000000000003,
+      "implied_g_fourth": 8.075420818630363e-07,
+      "implied_g": 0.02997721555532571,
+      "perturbative": true,
+      "single_coupling_sigma_v_cm3_s": 3.047162842984e-12,
+      "inside_fermi_band": false
+    }
+  },
+  "not_established": [
+    "Global / look-elsewhere significance: the blank-field null set (BlankFields.tar.gz, 10.28 GB) was deliberately not downloaded, so only LOCAL TS values are reproduced.",
+    "The single-coupling contact bridge is an ORDER-OF-MAGNITUDE audit of how far the annihilation channel sits from the direct-detection portal, not a prediction; the coupling it implies is non-perturbative for m_phi above a few GeV.",
+    "The Fermi channel constrains the mediator mass through the annihilation channel; it is NOT a direct sigma/m constraint, and the anchor-calibrated alpha must not be read as a measurement.",
+    "Whether the corrected 142.51 GeV cell changes other canonical conclusions has not been re-derived here; this file records the axis, the peaks and the mapping only."
+  ]
+}
