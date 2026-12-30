@@ -28,6 +28,7 @@ References:
 """
 from __future__ import annotations
 import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -123,21 +124,140 @@ def loglike_fermi_dwarf(m_chi_GeV: float, sigma_v_cm3_per_s: float) -> float:
     return -0.5 * (log_diff / 0.3) ** 2
 
 
+# ---------------------------------------------------------------------------
+# SIDM -> annihilation mapping used by the Fermi channel (fixed 2026-12-29)
+# ---------------------------------------------------------------------------
+# The Fermi dSph products are functions of <sigma v> (cm^3/s); the SIDM fit
+# samples sigma/m (cm^2/g).  These are different observables and no unit
+# conversion turns one into the other: in this Lagrangian self-interaction
+# and annihilation run through different portal parameters (g_chi, epsilon),
+# and docs/DARK_SECTOR_LAGRANGIAN.md Sec. 5.4 already records that the mapping
+# requires alpha to carry units ("[alpha] = m^3/s ... NOT dimensionless"),
+# with the inconsistency itself flagged by R11 G10.
+#
+# DEFECT FIXED HERE.  The previous code computed
+#     sigma_v = 1e-3 * (sigma/m)^2        (sigma/m in cm^2/g)
+# and handed it straight to loglike_fermi_real().  Across the SIDM prior
+# (log10 sigma/m_0 = -2..1, a = 0..1, evaluated at v = 100 km/s) that yields
+# sigma_v = 1e-7 .. 1e-1 cm^3/s — 5 to 19 decades ABOVE the ceiling of the
+# McDaniel profile grid (1e-22 cm^3/s) — so every evaluation was silently
+# clamped to the 1e-22 edge.  The channel therefore contributed a
+# sigma_m-independent constant: no sigma/m information reached the joint fits
+# (measured 18/18 probe points clamped; see "channel_behaviour_audit" in
+# v0.3-prelim/data/results/t32_circiello2026_refit.json).
+#
+# WHAT THE FIX DOES
+#  1. alpha is declared WITH units, so the proxy is explicit rather than a
+#     bare number: cm^3/s per (cm^2/g)^2.
+#  2. alpha is calibrated to this project's own Fermi anchor instead of being
+#     assumed: alpha = <sigma v>_anchor / (sigma/m)_anchor^2 with
+#     <sigma v>_anchor = 1.366e-26 cm^3/s (the peak of the combined b-bbar TS
+#     profile, reproduced from the deposit) and (sigma/m)_anchor = 0.1 cm^2/g
+#     (the project's fiducial SIDM band) -> alpha ~ 1.37e-24, i.e. 21 decades
+#     below the bare 1e-3 previously used.  The anchor pair is declared here,
+#     not derived from a fit, and it is what any published use of this channel
+#     must state.
+#  3. Out-of-band mapped values are REPORTED, not clamped: below 1e-28 cm^3/s
+#     the survey is insensitive and the channel returns exactly 0.0 (no
+#     constraint, and crucially no fake preference); above 1e-22 cm^3/s the
+#     profiles already exclude the signal and the channel returns the top-edge
+#     profile value.  Both cases are counted in get_fermi_map_status().
+#  4. fermi_bridge_check() makes the proxy's arbitrariness auditable: in the
+#     contact-mediator limit the SAME coupling that gives sigma/m = 1 cm^2/g
+#     at m_chi = 50 GeV implies <sigma v> ~ 1e-11 cm^3/s, many decades past
+#     Fermi's reach.  The channel constrains the ANNIHILATION PORTAL (alpha)
+#     at fixed m_chi; it is not a direct sigma/m constraint.
+
+FERMI_SIGMA_V_BAND_CM3_S = (1.0e-28, 1.0e-22)
+FERMI_SIGMA_V_ANCHOR_CM3_S = 1.366e-26      # combined bb TS peak (reproduced 2026-12-29)
+FERMI_SIGMA_M_ANCHOR_CM2_G = 0.1            # project fiducial SIDM band
+FERMI_MAP_V_KMS = 100.0                     # velocity at which sigma/m is evaluated
+FERMI_ALPHA_CM3_PER_S = FERMI_SIGMA_V_ANCHOR_CM3_S / FERMI_SIGMA_M_ANCHOR_CM2_G ** 2
+
+_MAP_STATUS = {"inside_band": 0, "below_band": 0, "above_band": 0,
+               "preference_capped": 0, "last_sigma_v_cm3_s": None,
+               "alpha_cm3_per_s": FERMI_ALPHA_CM3_PER_S}
+
+# The combined dSph excess is a ~1.6-2.5 sigma LOCAL effect and this project
+# has NOT reproduced the look-elsewhere / blank-field trials correction (that
+# needs the 10.28 GB BlankFields archive, deliberately not downloaded).  So by
+# default the channel is used as an UPPER LIMIT only: a positive TS (the survey
+# mildly "liking" a signal) is capped to exactly 0.0 and never rewards a point
+# in the SIDM prior.  Set True only when a look-elsewhere-corrected profile is
+# available and its significance is stated alongside.
+FERMI_ALLOW_SIGNAL_PREFERENCE = False
+
+
+def get_fermi_map_status() -> dict:
+    """Counter of how often the SIDM->sigma_v mapping fell outside the analysed band."""
+    return dict(_MAP_STATUS)
+
+
+def sigma_v_from_sidm_cm3_s(sigma_m_0: float, a: float,
+                            v_kms: float = FERMI_MAP_V_KMS,
+                            alpha: float = FERMI_ALPHA_CM3_PER_S) -> float:
+    """Map the SIDM cross-section at velocity v to the annihilation proxy <sigma v>.
+
+    <sigma v> = alpha * (sigma/m at v)^2, alpha in cm^3/s per (cm^2/g)^2.
+    Returns 0.0 for a non-positive cross-section.
+    """
+    sigma_m_at_v = sigma_m_effective(sigma_m_0, a, v_kms)
+    if sigma_m_at_v <= 0:
+        return 0.0
+    return alpha * sigma_m_at_v ** 2
+
+
+def fermi_bridge_check(sigma_m_cm2_g: float, m_chi_GeV: float,
+                       m_phi_GeV: float | None = None) -> dict:
+    """Perturbative audit of the proxy: what a SINGLE coupling would imply.
+
+    Contact-interaction limit (mediator heavier than the momentum transfer),
+    one mediator and one coupling serving both observables:
+        sigma_T/m   = g^4 m_chi / (8 pi m_phi^4)
+        <sigma v>   = g^4 m_chi^2 / (2 pi m_phi^4)
+    Eliminating the coupling and the mediator mass gives
+        <sigma v>   = 4 m_chi (sigma/m)_natural        [GeV^-2]
+    with 1 cm^2/g = 4579 GeV^-3 and 1 GeV^-2 = 1.1674e-17 cm^3/s (v ~ c).
+    The coupling required by the SIDM side is also reported; g^4 > 100 is
+    non-perturbative, so the single-coupling reading is meaningless there —
+    which is why alpha is kept as a declared portal stand-in rather than a
+    prediction.
+    """
+    if m_phi_GeV is None:
+        m_phi_GeV = m_chi_GeV
+    GEV3_PER_CM2_G = 4579.0          # (sigma/m)[GeV^-3] = 4579 x (sigma/m)[cm^2/g]
+    CM3_S_PER_GEV2 = 1.1674e-17      # 0.3894e-27 cm^2 x 2.998e10 cm/s
+    sm_nat = sigma_m_cm2_g * GEV3_PER_CM2_G
+    g4 = 8.0 * math.pi * m_phi_GeV ** 4 * sm_nat / m_chi_GeV   # from sigma_T/m above
+    sv_nat = 4.0 * m_chi_GeV * sm_nat                          # coupling and m_phi eliminated
+    sv_cm3_s = sv_nat * CM3_S_PER_GEV2
+    return {
+        "sigma_m_cm2_g": sigma_m_cm2_g,
+        "m_chi_GeV": m_chi_GeV,
+        "m_phi_GeV": m_phi_GeV,
+        "sigma_m_GeV_minus3": sm_nat,
+        "implied_g_fourth": g4,
+        "implied_g": g4 ** 0.25,
+        "perturbative": bool(g4 < 100.0),
+        "single_coupling_sigma_v_cm3_s": sv_cm3_s,
+        "inside_fermi_band": bool(FERMI_SIGMA_V_BAND_CM3_S[0] <= sv_cm3_s <= FERMI_SIGMA_V_BAND_CM3_S[1]),
+    }
+
+
 def loglike_fermi_sidm(theta, m_chi_GeV: float = 50.0):
     """Fermi dwarf likelihood for SIDM using the REAL McDaniel+ 2024 TS profiles.
 
     Per R11 audit (2026-08-14): replaced the Gaussian proxy + 0.3-dex half-
     Gaussian upper-limit surrogate with the actual 2D TS profiles from
-    arXiv:2311.04982 (figshare DOI 10.6084/m9.figshare.24058650.v2,
-    CC BY 4.0).
+    arXiv:2311.04982 (figshare DOI 10.6084/m9.figshare.24058650.v2, CC BY 4.0).
 
-    Maps SIDM sigma/m to DM-DM annihilation cross-section <sigma*v>:
-      <sigma*v>_SIDM ~ alpha * (sigma/m_at_v)^2
-    where alpha is a model-dependent parameter (Roberts et al. 2024 give
-    alpha ~ 1e-3 for typical mediators at m_chi ~ 50 GeV).
+    Maps SIDM sigma/m to the annihilation proxy <sigma v> with the declared,
+    unit-carrying alpha above (FERMI_ALPHA_CM3_PER_S), and reports instead of
+    clamping whenever the mapped value leaves the analysed band.  See the block
+    comment above for the mapping's meaning and its limits.
 
-    Returns the REAL log-likelihood (in natural log units) from the
-    McDaniel+ 2024 combined TS profile, NOT a Gaussian surrogate.
+    Returns the REAL log-likelihood (natural log units) from the McDaniel+ 2024
+    combined TS profile: 0.0 when the survey cannot see the mapped cross-section.
     """
     from t32_real_likelihood import loglike_fermi_real
 
@@ -145,12 +265,25 @@ def loglike_fermi_sidm(theta, m_chi_GeV: float = 50.0):
     sigma_m_0 = 10 ** log_sigma_m_0
     if sigma_m_0 <= 0:
         return -np.inf
-    sigma_m_at_v = sigma_m_effective(sigma_m_0, a, 100.0)
-    if sigma_m_at_v <= 0:
+    sigma_v = sigma_v_from_sidm_cm3_s(sigma_m_0, a)
+    _MAP_STATUS["last_sigma_v_cm3_s"] = sigma_v
+    lo, hi = FERMI_SIGMA_V_BAND_CM3_S
+    if sigma_v <= 0:
         return -np.inf
-    alpha = 1.0e-3
-    sigma_v = alpha * sigma_m_at_v ** 2  # cm^3/s
-    return loglike_fermi_real(m_chi_GeV, sigma_v, channel="bb", use_J_prior=True)
+    if sigma_v < lo:
+        # Below the survey's sensitivity: the profile carries no information.
+        _MAP_STATUS["below_band"] += 1
+        return 0.0
+    if sigma_v > hi:
+        # Above the analysed ceiling: the profiles already exclude this region.
+        _MAP_STATUS["above_band"] += 1
+    else:
+        _MAP_STATUS["inside_band"] += 1
+    ll = loglike_fermi_real(m_chi_GeV, sigma_v, channel="bb", use_J_prior=True)
+    if not FERMI_ALLOW_SIGNAL_PREFERENCE and ll > 0.0:
+        _MAP_STATUS["preference_capped"] += 1
+        return 0.0
+    return ll
 
 
 def loglike_5channel_with_fermi(theta):
