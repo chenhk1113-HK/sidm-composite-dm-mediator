@@ -157,6 +157,7 @@ def main() -> int:
 
         gfiles = []
         verified_slices = []
+        cap_hits = 0          # jobs whose row count equals the anonymous outputLimit
         for rec in sorted(recs, key=lambda r: r["label"]):
             if rec.get("phase") != "COMPLETED":
                 continue
@@ -180,6 +181,10 @@ def main() -> int:
                 integrity_failures.append({"group": group, "label": rec["label"],
                                            "kind": "row_mismatch",
                                            "disk": rows_count, "manifest": rec.get("rows")})
+            if rows_count >= int(man.get("maxrec") or 10**9):
+                # the anonymous TAP outputLimit truncates the cone: the CSV is a
+                # censored count, not the true number of qualifying sources
+                cap_hits += 1
             # strong ADQL reproducibility: which cone slice is this file?
             ncone = int(rec.get("n_cones") or 1)
             radius = float(rec.get("cone_radius_deg") or man["cone_radius_deg"])
@@ -277,6 +282,10 @@ def main() -> int:
             "match_fraction_at_arcsec": {str(b): round(bins[b] / max(1, covered), 4)
                                           for b in ARC_BINS},
             "match_count_at_arcsec": {str(b): bins[b] for b in ARC_BINS},
+            "jobs_at_output_cap": cap_hits,
+            "search_area_deg2": round(sum((e - s) * math.pi * r * r
+                                          for _, s, e, r in verified_slices), 6),
+            "cone_radii_deg_used": sorted({r for _, _, _, r in verified_slices}),
         }
         totals["rows_raw"] += len(sids)
         pooled_nearest["field_control" if is_field else "stream_track"].extend(nn)
@@ -294,8 +303,21 @@ def main() -> int:
     sampled_all = []
     for _p in G.track_files():
         sampled_all.extend(G.sample_nodes(G.read_track(_p), G.CONES_PER_JOB))
-    rebuilt = G.field_positions(sampled_all, G.FIELD_CONES, G.FIELD_SEED)
     field_recs = {k: v for k, v in jobs.items() if v.get("field_control")}
+    delivered_idx = []
+    for k in field_recs:
+        base = k.split("#")[0]
+        if base.startswith("field_"):
+            try:
+                delivered_idx.append(int(base.split("_")[1]))
+            except ValueError:
+                continue
+    n_delivered_fields = (max(delivered_idx) + 1) if delivered_idx else 0
+    # rebuild the seeded sequence out to however many controls were actually
+    # delivered, so a grown null sample is checked against the same seed rather
+    # than against the fetcher's default constant
+    rebuilt = G.field_positions(sampled_all, max(n_delivered_fields, G.FIELD_CONES),
+                                G.FIELD_SEED)
     design_rows = []
     for i, (ra, dec) in enumerate(rebuilt):
         key = f"field_{i:02d}"
@@ -323,6 +345,9 @@ def main() -> int:
         design_sep.append(round(float(np.min(s)) / 3600.0, 4))
     field_design = {
         "n_fields": len(rebuilt),
+        "n_field_jobs_in_manifest": len(field_recs),
+        "n_fields_delivered": n_delivered_fields,
+        "fetcher_default_field_cones": G.FIELD_CONES,
         "seed": G.FIELD_SEED,
         "min_track_sep_declared_deg": G.FIELD_MIN_TRACK_SEP_DEG,
         "positions_reproducible_from_source": sum(1 for r in design_rows
@@ -431,6 +456,32 @@ def main() -> int:
                 sum(v["rows_distinct_source_id"] for v in streams.values()) / n_stream_cones, 2),
             "sources_per_field_control_cone": round(
                 sum(v["rows_distinct_source_id"] for v in fields.values()) / n_field_cones, 2),
+            # area-normalised density: the stream cones and the field cones do NOT
+            # share a search radius (0.2 deg parents vs 0.06 deg recovery children),
+            # so sources-per-cone is not a fair stream-vs-null comparison. Per square
+            # degree it is.
+            "search_area_stream_deg2": round(sum(v["search_area_deg2"] for v in streams.values()), 3),
+            "search_area_field_deg2": round(sum(v["search_area_deg2"] for v in fields.values()), 3),
+            "sources_per_deg2_stream_pooled": round(
+                sum(v["rows_distinct_source_id"] for v in streams.values())
+                / max(1e-9, sum(v["search_area_deg2"] for v in streams.values())), 2),
+            "sources_per_deg2_field_pooled": round(
+                sum(v["rows_distinct_source_id"] for v in fields.values())
+                / max(1e-9, sum(v["search_area_deg2"] for v in fields.values())), 2),
+            "sources_per_deg2_stream_median_per_group": (
+                round(statistics.median([v["rows_distinct_source_id"] / v["search_area_deg2"]
+                                         for v in streams.values() if v["search_area_deg2"] > 0]), 2)
+                if any(v["search_area_deg2"] > 0 for v in streams.values()) else None),
+            "sources_per_deg2_field_median_per_group": (
+                round(statistics.median([v["rows_distinct_source_id"] / v["search_area_deg2"]
+                                         for v in fields.values() if v["search_area_deg2"] > 0]), 2)
+                if any(v["search_area_deg2"] > 0 for v in fields.values()) else None),
+            "jobs_at_output_cap": {
+                "stream": sum(v["jobs_at_output_cap"] for v in streams.values()),
+                "field": sum(v["jobs_at_output_cap"] for v in fields.values()),
+                "note": "a job at the anonymous outputLimit is a CENSORED cone count; its "
+                        "sources-per-deg2 is a lower bound, not a measurement",
+            },
             "csv_columns": csv_header_seen,
             "distinct_solution_ids": sorted({s for v in group_reports.values()
                                              for s in v["solution_ids"]["values"]}),
@@ -462,6 +513,15 @@ def main() -> int:
     print("sources per cone: stream",
           report["totals"]["sources_per_covered_stream_cone"],
           "field control", report["totals"]["sources_per_field_control_cone"])
+    t = report["totals"]
+    print(f"area-normalised: searched {t['search_area_stream_deg2']:.2f} deg2 (stream) / "
+          f"{t['search_area_field_deg2']:.2f} deg2 (field); sources per deg2 stream "
+          f"{t['sources_per_deg2_stream_pooled']} (median per track "
+          f"{t['sources_per_deg2_stream_median_per_group']}), field control "
+          f"{t['sources_per_deg2_field_pooled']} (median per control "
+          f"{t['sources_per_deg2_field_median_per_group']})")
+    print(f"jobs censored by the TAP outputLimit: stream "
+          f"{t['jobs_at_output_cap']['stream']}, field {t['jobs_at_output_cap']['field']}")
     kc = report["totals"]["stream_kinematics_coverage"]
     print(f"kinematics in stream rows: radial velocity {kc['radial_velocity_non_null']:,}/"
           f"{kc['rows']:,}, proper motion {kc['proper_motion_error_non_null']:,}/{kc['rows']:,}")

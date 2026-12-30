@@ -1,7 +1,7 @@
 {
   "_meta": {
     "seed_note": "deterministic audit: no sampler, no RNG of its own, no fitted quantity, no credible interval required; reads the TAP CSVs and the fetcher's own deterministic cone construction",
-    "generated_utc": "2026-12-29T23:10:12Z",
+    "generated_utc": "2026-12-30T03:37:46Z",
     "manifest": "scripts\\gaia_dr4_cone_manifest.json",
     "tap_base": "https://gea.esac.esa.int/tap-server/tap",
     "cone_radius_deg_initial_pass": 0.2,
@@ -19,14 +19,14 @@
   },
   "totals": {
     "stream_tracks": 124,
-    "field_controls": 20,
+    "field_controls": 60,
     "sampled_stream_cones": 4960,
     "covered_stream_cones": 4960,
     "stream_coverage_fraction": 1.0,
-    "files": 426,
-    "bytes_on_disk": 316093364,
-    "rows_raw": 1289021,
-    "rows_distinct_source_id": 1288017,
+    "files": 466,
+    "bytes_on_disk": 336824759,
+    "rows_raw": 1373759,
+    "rows_distinct_source_id": 1372755,
     "rows_duplicate_source_id": 1004,
     "stream_cones_matched_at_arcsec": {
       "1.0": 9,
@@ -78,9 +78,9 @@
       }
     },
     "field_control_nearest_gaia_source_within_arcsec_fraction": {
-      "1.0": 0.0,
-      "3.0": 0.2,
-      "5.0": 0.25
+      "1.0": 0.0167,
+      "3.0": 0.0833,
+      "5.0": 0.1167
     },
     "stream_kinematics_coverage": {
       "rows": 1211493,
@@ -95,14 +95,25 @@
       "max": 138.4371
     },
     "field_cone_nearest_gaia_source_arcsec_pooled": {
-      "n": 20,
-      "median": 12.133,
+      "n": 60,
+      "median": 18.5896,
       "p90": 53.3925,
       "p99": 84.3938,
       "max": 84.3938
     },
     "sources_per_covered_stream_cone": 244.05,
-    "sources_per_field_control_cone": 3876.4,
+    "sources_per_field_control_cone": 2704.43,
+    "search_area_stream_deg2": 408.306,
+    "search_area_field_deg2": 7.54,
+    "sources_per_deg2_stream_pooled": 2964.66,
+    "sources_per_deg2_field_pooled": 21521.15,
+    "sources_per_deg2_stream_median_per_group": 3067.71,
+    "sources_per_deg2_field_median_per_group": 4722.91,
+    "jobs_at_output_cap": {
+      "stream": 0,
+      "field": 0,
+      "note": "a job at the anonymous outputLimit is a CENSORED cone count; its sources-per-deg2 is a lower bound, not a measurement"
+    },
     "csv_columns": [
       "source_id",
       "ra",
@@ -129,15 +140,18 @@
     ]
   },
   "field_control_design": {
-    "n_fields": 20,
+    "n_fields": 60,
+    "n_field_jobs_in_manifest": 60,
+    "n_fields_delivered": 60,
+    "fetcher_default_field_cones": 20,
     "seed": 20261229,
     "min_track_sep_declared_deg": 2.0,
-    "positions_reproducible_from_source": 20,
+    "positions_reproducible_from_source": 60,
     "cone_radius_used_deg": 0.2,
     "nearest_vendored_track_node_deg": {
       "n_vendored_track_nodes": 397805,
-      "min": 2.2901,
-      "median": 5.7782,
+      "min": 2.0158,
+      "median": 5.8624,
       "max": 19.2144
     },
     "per_field": [
@@ -320,6 +334,366 @@
         "manifest_dec": 6.042139,
         "position_matches_manifest": true,
         "nearest_track_node_deg": 6.9865
+      },
+      {
+        "label": "field_20",
+        "rebuilt_ra": 113.994663,
+        "rebuilt_dec": -61.69091,
+        "manifest_ra": 113.994663,
+        "manifest_dec": -61.69091,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 2.0158
+      },
+      {
+        "label": "field_21",
+        "rebuilt_ra": 299.212485,
+        "rebuilt_dec": -1.46687,
+        "manifest_ra": 299.212485,
+        "manifest_dec": -1.46687,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 7.0376
+      },
+      {
+        "label": "field_22",
+        "rebuilt_ra": 157.420164,
+        "rebuilt_dec": -24.613854,
+        "manifest_ra": 157.420164,
+        "manifest_dec": -24.613854,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 9.2793
+      },
+      {
+        "label": "field_23",
+        "rebuilt_ra": 41.718406,
+        "rebuilt_dec": 27.579504,
+        "manifest_ra": 41.718406,
+        "manifest_dec": 27.579504,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 6.2984
+      },
+      {
+        "label": "field_24",
+        "rebuilt_ra": 309.455717,
+        "rebuilt_dec": 60.964512,
+        "manifest_ra": 309.455717,
+        "manifest_dec": 60.964512,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 12.777
+      },
+      {
+        "label": "field_25",
+        "rebuilt_ra": 305.413041,
+        "rebuilt_dec": 16.732981,
+        "manifest_ra": 305.413041,
+        "manifest_dec": 16.732981,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 8.6223
+      },
+      {
+        "label": "field_26",
+        "rebuilt_ra": 203.147308,
+        "rebuilt_dec": -30.902683,
+        "manifest_ra": 203.147308,
+        "manifest_dec": -30.902683,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 4.4447
+      },
+      {
+        "label": "field_27",
+        "rebuilt_ra": 347.238032,
+        "rebuilt_dec": 38.84015,
+        "manifest_ra": 347.238032,
+        "manifest_dec": 38.84015,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 5.8363
+      },
+      {
+        "label": "field_28",
+        "rebuilt_ra": 351.660659,
+        "rebuilt_dec": 48.387015,
+        "manifest_ra": 351.660659,
+        "manifest_dec": 48.387015,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 12.3832
+      },
+      {
+        "label": "field_29",
+        "rebuilt_ra": 348.42577,
+        "rebuilt_dec": 14.043341,
+        "manifest_ra": 348.42577,
+        "manifest_dec": 14.043341,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 6.2789
+      },
+      {
+        "label": "field_30",
+        "rebuilt_ra": 10.314244,
+        "rebuilt_dec": 43.368083,
+        "manifest_ra": 10.314244,
+        "manifest_dec": 43.368083,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 10.9542
+      },
+      {
+        "label": "field_31",
+        "rebuilt_ra": 10.757459,
+        "rebuilt_dec": 50.551084,
+        "manifest_ra": 10.757459,
+        "manifest_dec": 50.551084,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 12.2921
+      },
+      {
+        "label": "field_32",
+        "rebuilt_ra": 14.764648,
+        "rebuilt_dec": -7.838967,
+        "manifest_ra": 14.764648,
+        "manifest_dec": -7.838967,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 2.5834
+      },
+      {
+        "label": "field_33",
+        "rebuilt_ra": 8.971833,
+        "rebuilt_dec": 21.82731,
+        "manifest_ra": 8.971833,
+        "manifest_dec": 21.82731,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 5.4943
+      },
+      {
+        "label": "field_34",
+        "rebuilt_ra": 214.778987,
+        "rebuilt_dec": -66.157797,
+        "manifest_ra": 214.778987,
+        "manifest_dec": -66.157797,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 7.6453
+      },
+      {
+        "label": "field_35",
+        "rebuilt_ra": 357.875903,
+        "rebuilt_dec": 25.370998,
+        "manifest_ra": 357.875903,
+        "manifest_dec": 25.370998,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 2.6666
+      },
+      {
+        "label": "field_36",
+        "rebuilt_ra": 32.136506,
+        "rebuilt_dec": 30.729879,
+        "manifest_ra": 32.136506,
+        "manifest_dec": 30.729879,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 5.2423
+      },
+      {
+        "label": "field_37",
+        "rebuilt_ra": 154.652153,
+        "rebuilt_dec": -9.122321,
+        "manifest_ra": 154.652153,
+        "manifest_dec": -9.122321,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 5.4342
+      },
+      {
+        "label": "field_38",
+        "rebuilt_ra": 17.944351,
+        "rebuilt_dec": 26.340191,
+        "manifest_ra": 17.944351,
+        "manifest_dec": 26.340191,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 3.55
+      },
+      {
+        "label": "field_39",
+        "rebuilt_ra": 337.645469,
+        "rebuilt_dec": 6.200667,
+        "manifest_ra": 337.645469,
+        "manifest_dec": 6.200667,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 12.3734
+      },
+      {
+        "label": "field_40",
+        "rebuilt_ra": 295.963774,
+        "rebuilt_dec": 36.951979,
+        "manifest_ra": 295.963774,
+        "manifest_dec": 36.951979,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 13.0952
+      },
+      {
+        "label": "field_41",
+        "rebuilt_ra": 230.773035,
+        "rebuilt_dec": -3.630201,
+        "manifest_ra": 230.773035,
+        "manifest_dec": -3.630201,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 3.7108
+      },
+      {
+        "label": "field_42",
+        "rebuilt_ra": 17.186592,
+        "rebuilt_dec": 51.156589,
+        "manifest_ra": 17.186592,
+        "manifest_dec": 51.156589,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 8.5111
+      },
+      {
+        "label": "field_43",
+        "rebuilt_ra": 201.0202,
+        "rebuilt_dec": -20.460167,
+        "manifest_ra": 201.0202,
+        "manifest_dec": -20.460167,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 4.934
+      },
+      {
+        "label": "field_44",
+        "rebuilt_ra": 311.108758,
+        "rebuilt_dec": -11.883799,
+        "manifest_ra": 311.108758,
+        "manifest_dec": -11.883799,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 8.6381
+      },
+      {
+        "label": "field_45",
+        "rebuilt_ra": 348.940656,
+        "rebuilt_dec": -4.632451,
+        "manifest_ra": 348.940656,
+        "manifest_dec": -4.632451,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 4.8288
+      },
+      {
+        "label": "field_46",
+        "rebuilt_ra": 47.171433,
+        "rebuilt_dec": -13.503593,
+        "manifest_ra": 47.171433,
+        "manifest_dec": -13.503593,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 11.7231
+      },
+      {
+        "label": "field_47",
+        "rebuilt_ra": 9.456759,
+        "rebuilt_dec": 8.138785,
+        "manifest_ra": 9.456759,
+        "manifest_dec": 8.138785,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 4.3679
+      },
+      {
+        "label": "field_48",
+        "rebuilt_ra": 256.123997,
+        "rebuilt_dec": 70.872595,
+        "manifest_ra": 256.123997,
+        "manifest_dec": 70.872595,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 3.9848
+      },
+      {
+        "label": "field_49",
+        "rebuilt_ra": 161.110097,
+        "rebuilt_dec": -34.679543,
+        "manifest_ra": 161.110097,
+        "manifest_dec": -34.679543,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 2.2865
+      },
+      {
+        "label": "field_50",
+        "rebuilt_ra": 50.069191,
+        "rebuilt_dec": 6.580566,
+        "manifest_ra": 50.069191,
+        "manifest_dec": 6.580566,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 2.5036
+      },
+      {
+        "label": "field_51",
+        "rebuilt_ra": 293.6367,
+        "rebuilt_dec": 39.91324,
+        "manifest_ra": 293.6367,
+        "manifest_dec": 39.91324,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 10.6716
+      },
+      {
+        "label": "field_52",
+        "rebuilt_ra": 12.320999,
+        "rebuilt_dec": 66.98429,
+        "manifest_ra": 12.320999,
+        "manifest_dec": 66.98429,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 14.3092
+      },
+      {
+        "label": "field_53",
+        "rebuilt_ra": 179.637272,
+        "rebuilt_dec": 27.804117,
+        "manifest_ra": 179.637272,
+        "manifest_dec": 27.804117,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 4.0409
+      },
+      {
+        "label": "field_54",
+        "rebuilt_ra": 33.193848,
+        "rebuilt_dec": -12.889147,
+        "manifest_ra": 33.193848,
+        "manifest_dec": -12.889147,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 7.7034
+      },
+      {
+        "label": "field_55",
+        "rebuilt_ra": 348.630194,
+        "rebuilt_dec": 17.968647,
+        "manifest_ra": 348.630194,
+        "manifest_dec": 17.968647,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 4.3064
+      },
+      {
+        "label": "field_56",
+        "rebuilt_ra": 41.855826,
+        "rebuilt_dec": 34.817517,
+        "manifest_ra": 41.855826,
+        "manifest_dec": 34.817517,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 3.8891
+      },
+      {
+        "label": "field_57",
+        "rebuilt_ra": 95.372161,
+        "rebuilt_dec": 55.775088,
+        "manifest_ra": 95.372161,
+        "manifest_dec": 55.775088,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 3.4523
+      },
+      {
+        "label": "field_58",
+        "rebuilt_ra": 307.481655,
+        "rebuilt_dec": 10.445484,
+        "manifest_ra": 307.481655,
+        "manifest_dec": 10.445484,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 7.4061
+      },
+      {
+        "label": "field_59",
+        "rebuilt_ra": 180.418817,
+        "rebuilt_dec": 32.716186,
+        "manifest_ra": 180.418817,
+        "manifest_dec": 32.716186,
+        "position_matches_manifest": true,
+        "nearest_track_node_deg": 6.212
       }
     ],
     "caveat": "the fetcher enforces the 2-degree separation against the 4,960 SAMPLED cone positions, not against every vendored track node; the nearest_vendored_track_node_deg numbers above audit the real separation"
@@ -383,7 +757,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_AAU-ATLAS.ibata2024": {
       "kind": "stream_track",
@@ -441,7 +820,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_AAU-AliqaUma.li2021": {
       "kind": "stream_track",
@@ -499,7 +883,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_ACS.ramos2021": {
       "kind": "stream_track",
@@ -557,7 +946,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Alpheus.grillmair2013": {
       "kind": "stream_track",
@@ -615,7 +1009,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Aquarius.williams2011": {
       "kind": "stream_track",
@@ -673,7 +1072,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_C-10.ibata2024": {
       "kind": "stream_track",
@@ -731,7 +1135,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_C-11.ibata2024": {
       "kind": "stream_track",
@@ -789,7 +1198,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_C-12.ibata2024": {
       "kind": "stream_track",
@@ -877,7 +1291,12 @@
         "1.0": 0,
         "3.0": 2,
         "5.0": 7
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_C-13.ibata2024": {
       "kind": "stream_track",
@@ -965,7 +1384,12 @@
         "1.0": 0,
         "3.0": 3,
         "5.0": 6
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_C-19.ibata2024": {
       "kind": "stream_track",
@@ -1053,7 +1477,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_C-20.ibata2024": {
       "kind": "stream_track",
@@ -1111,7 +1540,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 3
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_C-22.ibata2024": {
       "kind": "stream_track",
@@ -1169,7 +1603,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_C-23.ibata2024": {
       "kind": "stream_track",
@@ -1227,7 +1666,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_C-24.ibata2024": {
       "kind": "stream_track",
@@ -1285,7 +1729,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_C-25.ibata2024": {
       "kind": "stream_track",
@@ -1373,7 +1822,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_C-4.ibata2021": {
       "kind": "stream_track",
@@ -1431,7 +1885,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_C-5.ibata2021": {
       "kind": "stream_track",
@@ -1489,7 +1948,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_C-7.ibata2024": {
       "kind": "stream_track",
@@ -1577,7 +2041,12 @@
         "1.0": 1,
         "3.0": 2,
         "5.0": 7
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_C-8.ibata2021": {
       "kind": "stream_track",
@@ -1635,7 +2104,12 @@
         "1.0": 1,
         "3.0": 2,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_C-9.ibata2024": {
       "kind": "stream_track",
@@ -1693,7 +2167,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Cetus-New.yuan2021": {
       "kind": "stream_track",
@@ -1751,7 +2230,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Cetus-Palca.thomas2021": {
       "kind": "stream_track",
@@ -1809,7 +2293,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Cetus.yam2013": {
       "kind": "stream_track",
@@ -1867,7 +2356,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Elqui.shipp2019": {
       "kind": "stream_track",
@@ -1925,7 +2419,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Eridanus.myeong2017": {
       "kind": "stream_track",
@@ -1983,7 +2482,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Fimbulthul.ibata2021": {
       "kind": "stream_track",
@@ -2071,7 +2575,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_GD-1.ibata2024": {
       "kind": "stream_track",
@@ -2129,7 +2638,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Gaia-1.ibata2024": {
       "kind": "stream_track",
@@ -2187,7 +2701,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Gaia-10.ibata2024": {
       "kind": "stream_track",
@@ -2245,7 +2764,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Gaia-11.ibata2024": {
       "kind": "stream_track",
@@ -2333,7 +2857,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Gaia-12.ibata2024": {
       "kind": "stream_track",
@@ -2391,7 +2920,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Gaia-2.ibata2021": {
       "kind": "stream_track",
@@ -2449,7 +2983,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Gaia-6.ibata2024": {
       "kind": "stream_track",
@@ -2507,7 +3046,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Gaia-7.ibata2024": {
       "kind": "stream_track",
@@ -2565,7 +3109,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Gaia-8.ibata2024": {
       "kind": "stream_track",
@@ -2653,7 +3202,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Gaia-9.ibata2024": {
       "kind": "stream_track",
@@ -2711,7 +3265,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Gunnthra.ibata2021": {
       "kind": "stream_track",
@@ -2799,7 +3358,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 3
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Hermus.grillmair2014": {
       "kind": "stream_track",
@@ -2887,7 +3451,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Hrid.ibata2024": {
       "kind": "stream_track",
@@ -2975,7 +3544,12 @@
         "1.0": 1,
         "3.0": 3,
         "5.0": 6
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Hydrus.ibata2024": {
       "kind": "stream_track",
@@ -3033,7 +3607,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Hyllus.grillmair2014": {
       "kind": "stream_track",
@@ -3121,7 +3700,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Indus.ibata2024": {
       "kind": "stream_track",
@@ -3209,7 +3793,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 3
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Jet.ferguson2022": {
       "kind": "stream_track",
@@ -3297,7 +3886,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 6
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Jhelum-a.bonaca2019": {
       "kind": "stream_track",
@@ -3355,7 +3949,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Jhelum-b.bonaca2019": {
       "kind": "stream_track",
@@ -3413,7 +4012,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Jhelum.ibata2024": {
       "kind": "stream_track",
@@ -3471,7 +4075,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Kshir.ibata2024": {
       "kind": "stream_track",
@@ -3529,7 +4138,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Kwando.ibata2024": {
       "kind": "stream_track",
@@ -3587,7 +4201,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_LMS-1.ibata2024": {
       "kind": "stream_track",
@@ -3675,7 +4294,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Leiptr.ibata2024": {
       "kind": "stream_track",
@@ -3763,7 +4387,12 @@
         "1.0": 0,
         "3.0": 2,
         "5.0": 6
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_M2.ibata2024": {
       "kind": "stream_track",
@@ -3851,7 +4480,12 @@
         "1.0": 1,
         "3.0": 3,
         "5.0": 5
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_M3-Svol.yang2023": {
       "kind": "stream_track",
@@ -3909,7 +4543,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_M30.ibata2024": {
       "kind": "stream_track",
@@ -3967,7 +4606,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_M5.ibata2024": {
       "kind": "stream_track",
@@ -4025,7 +4669,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_M68-Fjorm.ibata2024": {
       "kind": "stream_track",
@@ -4083,7 +4732,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_M68.ibata2021": {
       "kind": "stream_track",
@@ -4171,7 +4825,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 5
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_M92.ibata2024": {
       "kind": "stream_track",
@@ -4259,7 +4918,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 3
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Molonglo.grillmair2017b": {
       "kind": "stream_track",
@@ -4317,7 +4981,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Monoceros.ramos2021": {
       "kind": "stream_track",
@@ -4405,7 +5074,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Murrumbidgee.grillmair2017b": {
       "kind": "stream_track",
@@ -4463,7 +5137,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_NGC1261.ibata2024": {
       "kind": "stream_track",
@@ -4521,7 +5200,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_NGC1261a.ibata2024": {
       "kind": "stream_track",
@@ -4579,7 +5263,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_NGC1261b.ibata2024": {
       "kind": "stream_track",
@@ -4637,7 +5326,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_NGC1851.ibata2024": {
       "kind": "stream_track",
@@ -4695,7 +5389,12 @@
         "1.0": 1,
         "3.0": 1,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_NGC2298.ibata2024": {
       "kind": "stream_track",
@@ -4783,7 +5482,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_NGC2808.ibata2024": {
       "kind": "stream_track",
@@ -4871,7 +5575,12 @@
         "1.0": 1,
         "3.0": 4,
         "5.0": 10
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_NGC288.ibata2024": {
       "kind": "stream_track",
@@ -4929,7 +5638,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_NGC3201-Gjoll.ibata2024": {
       "kind": "stream_track",
@@ -5017,7 +5731,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 3
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_NGC3201.ibata2021": {
       "kind": "stream_track",
@@ -5105,7 +5824,12 @@
         "1.0": 0,
         "3.0": 4,
         "5.0": 7
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_NGC5466.ibata2024": {
       "kind": "stream_track",
@@ -5163,7 +5887,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_NGC6101.ibata2024": {
       "kind": "stream_track",
@@ -5251,7 +5980,12 @@
         "1.0": 1,
         "3.0": 4,
         "5.0": 6
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_NGC6362.sollima2020": {
       "kind": "stream_track",
@@ -5339,7 +6073,12 @@
         "1.0": 0,
         "3.0": 4,
         "5.0": 6
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_NGC6397.ibata2024": {
       "kind": "stream_track",
@@ -5427,7 +6166,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 6
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_NGC7492.ibata2024": {
       "kind": "stream_track",
@@ -5485,7 +6229,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-1.ibata2024": {
       "kind": "stream_track",
@@ -5543,7 +6292,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-10.ibata2024": {
       "kind": "stream_track",
@@ -5601,7 +6355,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-11.ibata2024": {
       "kind": "stream_track",
@@ -5659,7 +6418,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-12.ibata2024": {
       "kind": "stream_track",
@@ -5747,7 +6511,12 @@
         "1.0": 1,
         "3.0": 4,
         "5.0": 6
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_New-13.ibata2024": {
       "kind": "stream_track",
@@ -5835,7 +6604,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 3
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_New-14.ibata2024": {
       "kind": "stream_track",
@@ -5923,7 +6697,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_New-15.ibata2024": {
       "kind": "stream_track",
@@ -5981,7 +6760,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-16.ibata2024": {
       "kind": "stream_track",
@@ -6069,7 +6853,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_New-17.ibata2024": {
       "kind": "stream_track",
@@ -6127,7 +6916,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-18.ibata2024": {
       "kind": "stream_track",
@@ -6185,7 +6979,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-19.ibata2024": {
       "kind": "stream_track",
@@ -6243,7 +7042,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-2.ibata2024": {
       "kind": "stream_track",
@@ -6301,7 +7105,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-20.ibata2024": {
       "kind": "stream_track",
@@ -6389,7 +7198,12 @@
         "1.0": 1,
         "3.0": 4,
         "5.0": 6
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_New-21.ibata2024": {
       "kind": "stream_track",
@@ -6477,7 +7291,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_New-22.ibata2024": {
       "kind": "stream_track",
@@ -6535,7 +7354,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-23.ibata2024": {
       "kind": "stream_track",
@@ -6623,7 +7447,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 3
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_New-24.ibata2024": {
       "kind": "stream_track",
@@ -6681,7 +7510,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-25.ibata2024": {
       "kind": "stream_track",
@@ -6739,7 +7573,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-26.ibata2024": {
       "kind": "stream_track",
@@ -6827,7 +7666,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 3
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_New-27.ibata2024": {
       "kind": "stream_track",
@@ -6885,7 +7729,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-3.ibata2024": {
       "kind": "stream_track",
@@ -6973,7 +7822,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_New-4.ibata2024": {
       "kind": "stream_track",
@@ -7061,7 +7915,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_New-5.ibata2024": {
       "kind": "stream_track",
@@ -7149,7 +8008,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_New-6.ibata2024": {
       "kind": "stream_track",
@@ -7237,7 +8101,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 3
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_New-7.ibata2024": {
       "kind": "stream_track",
@@ -7295,7 +8164,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-8.ibata2024": {
       "kind": "stream_track",
@@ -7353,7 +8227,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_New-9.ibata2024": {
       "kind": "stream_track",
@@ -7411,7 +8290,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_OmegaCen-Fimbulthul.ibata2024": {
       "kind": "stream_track",
@@ -7499,7 +8383,12 @@
         "1.0": 0,
         "3.0": 2,
         "5.0": 7
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Ophiuchus.ibata2024": {
       "kind": "stream_track",
@@ -7587,7 +8476,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Orinoco.grillmair2017": {
       "kind": "stream_track",
@@ -7645,7 +8539,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Orphan-Chenab.ibata2021": {
       "kind": "stream_track",
@@ -7703,7 +8602,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Pal15.myeong2017": {
       "kind": "stream_track",
@@ -7791,7 +8695,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Pal5.ibata2024": {
       "kind": "stream_track",
@@ -7849,7 +8758,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Parallel.weiss2018": {
       "kind": "stream_track",
@@ -7907,7 +8821,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Pegasus.perottoni2019": {
       "kind": "stream_track",
@@ -7995,7 +8914,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Perpendicular.weiss2018": {
       "kind": "stream_track",
@@ -8053,7 +8977,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Phlegethon.ibata2024": {
       "kind": "stream_track",
@@ -8111,7 +9040,12 @@
         "1.0": 0,
         "3.0": 2,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Phoenix.ibata2024": {
       "kind": "stream_track",
@@ -8169,7 +9103,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_SGP-S.ibata2024": {
       "kind": "stream_track",
@@ -8227,7 +9166,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Sagittarius.antoja2020": {
       "kind": "stream_track",
@@ -8315,7 +9259,12 @@
         "1.0": 0,
         "3.0": 3,
         "5.0": 4
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Slidr.ibata2024": {
       "kind": "stream_track",
@@ -8373,7 +9322,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Spectre.chandra2022": {
       "kind": "stream_track",
@@ -8431,7 +9385,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Svol.ibata2024": {
       "kind": "stream_track",
@@ -8519,7 +9478,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Sylgr.ibata2024": {
       "kind": "stream_track",
@@ -8577,7 +9541,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Tri-Pis.bonaca2012": {
       "kind": "stream_track",
@@ -8635,7 +9604,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_TucanaIII.ibata2024": {
       "kind": "stream_track",
@@ -8723,7 +9697,12 @@
         "1.0": 0,
         "3.0": 2,
         "5.0": 3
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     },
     "stream_Turranburra.shipp2019": {
       "kind": "stream_track",
@@ -8781,7 +9760,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Yangtze.yang2023": {
       "kind": "stream_track",
@@ -8839,7 +9823,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 2
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 5.026548,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "stream_Ylgr.ibata2024": {
       "kind": "stream_track",
@@ -8927,7 +9916,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.452389,
+      "cone_radii_deg_used": [
+        0.06
+      ]
     }
   },
   "field_groups": {
@@ -8987,7 +9981,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_01": {
       "kind": "field_control",
@@ -9045,7 +10044,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_02": {
       "kind": "field_control",
@@ -9103,7 +10107,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_03": {
       "kind": "field_control",
@@ -9161,7 +10170,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_04": {
       "kind": "field_control",
@@ -9219,7 +10233,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_05": {
       "kind": "field_control",
@@ -9277,7 +10296,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_06": {
       "kind": "field_control",
@@ -9335,7 +10359,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_07": {
       "kind": "field_control",
@@ -9393,7 +10422,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_08": {
       "kind": "field_control",
@@ -9451,7 +10485,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_09": {
       "kind": "field_control",
@@ -9509,7 +10548,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_10": {
       "kind": "field_control",
@@ -9567,7 +10611,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_11": {
       "kind": "field_control",
@@ -9625,7 +10674,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_12": {
       "kind": "field_control",
@@ -9683,7 +10737,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_13": {
       "kind": "field_control",
@@ -9741,7 +10800,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_14": {
       "kind": "field_control",
@@ -9799,7 +10863,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_15": {
       "kind": "field_control",
@@ -9857,7 +10926,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_16": {
       "kind": "field_control",
@@ -9915,7 +10989,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_17": {
       "kind": "field_control",
@@ -9973,7 +11052,12 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_18": {
       "kind": "field_control",
@@ -10031,7 +11115,12 @@
         "1.0": 0,
         "3.0": 1,
         "5.0": 1
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     },
     "field_19": {
       "kind": "field_control",
@@ -10089,7 +11178,2532 @@
         "1.0": 0,
         "3.0": 0,
         "5.0": 0
-      }
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_20": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_20",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_20.csv",
+          "bytes": 380636
+        }
+      ],
+      "rows_raw": 1549,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 1549,
+      "solution_ids": {
+        "n_records": 1549,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 1549,
+        "radial_velocity_non_null": 206,
+        "radial_velocity_fraction": 0.133,
+        "proper_motion_error_non_null": 1549,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 1549,
+        "median": 1.0027,
+        "max": 1.3725
+      },
+      "phot_g_mean_mag": {
+        "n": 1549,
+        "median": 18.573,
+        "max": 19.997
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 18.9372,
+        "mean": 18.9372,
+        "max": 18.9372
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_21": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_21",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_21.csv",
+          "bytes": 1092756
+        }
+      ],
+      "rows_raw": 4461,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 4461,
+      "solution_ids": {
+        "n_records": 4461,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 4461,
+        "radial_velocity_non_null": 319,
+        "radial_velocity_fraction": 0.0715,
+        "proper_motion_error_non_null": 4461,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 4461,
+        "median": 1.0029,
+        "max": 1.3756
+      },
+      "phot_g_mean_mag": {
+        "n": 4461,
+        "median": 18.752,
+        "max": 20.0
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 13.6648,
+        "mean": 13.6648,
+        "max": 13.6648
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_22": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_22",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_22.csv",
+          "bytes": 152556
+        }
+      ],
+      "rows_raw": 616,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 616,
+      "solution_ids": {
+        "n_records": 616,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 616,
+        "radial_velocity_non_null": 101,
+        "radial_velocity_fraction": 0.164,
+        "proper_motion_error_non_null": 616,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 616,
+        "median": 0.9987,
+        "max": 1.3918
+      },
+      "phot_g_mean_mag": {
+        "n": 616,
+        "median": 18.268,
+        "max": 19.997
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 8.5473,
+        "mean": 8.5473,
+        "max": 8.5473
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_23": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_23",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_23.csv",
+          "bytes": 118472
+        }
+      ],
+      "rows_raw": 484,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 484,
+      "solution_ids": {
+        "n_records": 484,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 484,
+        "radial_velocity_non_null": 85,
+        "radial_velocity_fraction": 0.1756,
+        "proper_motion_error_non_null": 484,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 484,
+        "median": 1.0014,
+        "max": 1.3752
+      },
+      "phot_g_mean_mag": {
+        "n": 484,
+        "median": 18.21,
+        "max": 19.992
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 23.3016,
+        "mean": 23.3016,
+        "max": 23.3016
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_24": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_24",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_24.csv",
+          "bytes": 653714
+        }
+      ],
+      "rows_raw": 2675,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 2675,
+      "solution_ids": {
+        "n_records": 2675,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 2675,
+        "radial_velocity_non_null": 255,
+        "radial_velocity_fraction": 0.0953,
+        "proper_motion_error_non_null": 2675,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 2675,
+        "median": 1.005,
+        "max": 1.3957
+      },
+      "phot_g_mean_mag": {
+        "n": 2675,
+        "median": 18.638,
+        "max": 19.999
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 15.9765,
+        "mean": 15.9765,
+        "max": 15.9765
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_25": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_25",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_25.csv",
+          "bytes": 1390164
+        }
+      ],
+      "rows_raw": 5698,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 5698,
+      "solution_ids": {
+        "n_records": 5698,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 5698,
+        "radial_velocity_non_null": 416,
+        "radial_velocity_fraction": 0.073,
+        "proper_motion_error_non_null": 5698,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 5698,
+        "median": 1.0035,
+        "max": 1.3937
+      },
+      "phot_g_mean_mag": {
+        "n": 5698,
+        "median": 18.698,
+        "max": 20.0
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 12.0517,
+        "mean": 12.0517,
+        "max": 12.0517
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_26": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_26",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_26.csv",
+          "bytes": 259916
+        }
+      ],
+      "rows_raw": 1055,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 1055,
+      "solution_ids": {
+        "n_records": 1055,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 1055,
+        "radial_velocity_non_null": 124,
+        "radial_velocity_fraction": 0.1175,
+        "proper_motion_error_non_null": 1055,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 1055,
+        "median": 1.0018,
+        "max": 1.33
+      },
+      "phot_g_mean_mag": {
+        "n": 1055,
+        "median": 18.548,
+        "max": 19.997
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 23.3554,
+        "mean": 23.3554,
+        "max": 23.3554
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_27": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_27",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_27.csv",
+          "bytes": 275571
+        }
+      ],
+      "rows_raw": 1122,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 1122,
+      "solution_ids": {
+        "n_records": 1122,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 1122,
+        "radial_velocity_non_null": 165,
+        "radial_velocity_fraction": 0.1471,
+        "proper_motion_error_non_null": 1122,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 1122,
+        "median": 0.9979,
+        "max": 1.3865
+      },
+      "phot_g_mean_mag": {
+        "n": 1122,
+        "median": 18.462,
+        "max": 20.0
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 19.8972,
+        "mean": 19.8972,
+        "max": 19.8972
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_28": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_28",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_28.csv",
+          "bytes": 647551
+        }
+      ],
+      "rows_raw": 2636,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 2636,
+      "solution_ids": {
+        "n_records": 2636,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 2636,
+        "radial_velocity_non_null": 308,
+        "radial_velocity_fraction": 0.1168,
+        "proper_motion_error_non_null": 2636,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 2636,
+        "median": 1.0176,
+        "max": 1.3845
+      },
+      "phot_g_mean_mag": {
+        "n": 2636,
+        "median": 18.444,
+        "max": 19.997
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 24.8528,
+        "mean": 24.8528,
+        "max": 24.8528
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_29": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_29",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_29.csv",
+          "bytes": 81862
+        }
+      ],
+      "rows_raw": 333,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 333,
+      "solution_ids": {
+        "n_records": 333,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 333,
+        "radial_velocity_non_null": 53,
+        "radial_velocity_fraction": 0.1592,
+        "proper_motion_error_non_null": 333,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 333,
+        "median": 0.9981,
+        "max": 1.3847
+      },
+      "phot_g_mean_mag": {
+        "n": 333,
+        "median": 18.448,
+        "max": 19.999
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 41.9439,
+        "mean": 41.9439,
+        "max": 41.9439
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_30": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_30",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_30.csv",
+          "bytes": 281503
+        }
+      ],
+      "rows_raw": 1151,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 1151,
+      "solution_ids": {
+        "n_records": 1151,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 1151,
+        "radial_velocity_non_null": 150,
+        "radial_velocity_fraction": 0.1303,
+        "proper_motion_error_non_null": 1151,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 1151,
+        "median": 1.0039,
+        "max": 1.3582
+      },
+      "phot_g_mean_mag": {
+        "n": 1151,
+        "median": 18.476,
+        "max": 19.999
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 18.5896,
+        "mean": 18.5896,
+        "max": 18.5896
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_31": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_31",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_31.csv",
+          "bytes": 535636
+        }
+      ],
+      "rows_raw": 2191,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 2191,
+      "solution_ids": {
+        "n_records": 2191,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 2191,
+        "radial_velocity_non_null": 241,
+        "radial_velocity_fraction": 0.11,
+        "proper_motion_error_non_null": 2191,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 2191,
+        "median": 1.014,
+        "max": 1.3936
+      },
+      "phot_g_mean_mag": {
+        "n": 2191,
+        "median": 18.491,
+        "max": 19.998
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 17.0462,
+        "mean": 17.0462,
+        "max": 17.0462
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_32": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_32",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_32.csv",
+          "bytes": 42538
+        }
+      ],
+      "rows_raw": 172,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 172,
+      "solution_ids": {
+        "n_records": 172,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 172,
+        "radial_velocity_non_null": 31,
+        "radial_velocity_fraction": 0.1802,
+        "proper_motion_error_non_null": 172,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 172,
+        "median": 1.0167,
+        "max": 1.3703
+      },
+      "phot_g_mean_mag": {
+        "n": 172,
+        "median": 18.214,
+        "max": 19.984
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 47.9673,
+        "mean": 47.9673,
+        "max": 47.9673
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_33": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_33",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_33.csv",
+          "bytes": 75957
+        }
+      ],
+      "rows_raw": 308,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 308,
+      "solution_ids": {
+        "n_records": 308,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 308,
+        "radial_velocity_non_null": 64,
+        "radial_velocity_fraction": 0.2078,
+        "proper_motion_error_non_null": 308,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 308,
+        "median": 1.0018,
+        "max": 1.3691
+      },
+      "phot_g_mean_mag": {
+        "n": 308,
+        "median": 18.159,
+        "max": 19.999
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 67.0615,
+        "mean": 67.0615,
+        "max": 67.0615
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_34": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_34",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_34.csv",
+          "bytes": 5396884
+        }
+      ],
+      "rows_raw": 22068,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 22068,
+      "solution_ids": {
+        "n_records": 22068,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 22068,
+        "radial_velocity_non_null": 1445,
+        "radial_velocity_fraction": 0.0655,
+        "proper_motion_error_non_null": 22068,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 22068,
+        "median": 1.0102,
+        "max": 1.3997
+      },
+      "phot_g_mean_mag": {
+        "n": 22068,
+        "median": 18.986,
+        "max": 20.0
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 0.5655,
+        "mean": 0.5655,
+        "max": 0.5655
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 1.0,
+        "3.0": 1.0,
+        "5.0": 1.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 1,
+        "3.0": 1,
+        "5.0": 1
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_35": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_35",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_35.csv",
+          "bytes": 96306
+        }
+      ],
+      "rows_raw": 391,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 391,
+      "solution_ids": {
+        "n_records": 391,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 391,
+        "radial_velocity_non_null": 74,
+        "radial_velocity_fraction": 0.1893,
+        "proper_motion_error_non_null": 391,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 391,
+        "median": 0.9993,
+        "max": 1.3856
+      },
+      "phot_g_mean_mag": {
+        "n": 391,
+        "median": 18.323,
+        "max": 19.995
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 8.6772,
+        "mean": 8.6772,
+        "max": 8.6772
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_36": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_36",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_36.csv",
+          "bytes": 117467
+        }
+      ],
+      "rows_raw": 479,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 479,
+      "solution_ids": {
+        "n_records": 479,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 479,
+        "radial_velocity_non_null": 84,
+        "radial_velocity_fraction": 0.1754,
+        "proper_motion_error_non_null": 479,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 479,
+        "median": 1.0019,
+        "max": 1.3796
+      },
+      "phot_g_mean_mag": {
+        "n": 479,
+        "median": 18.117,
+        "max": 19.994
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 25.2492,
+        "mean": 25.2492,
+        "max": 25.2492
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_37": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_37",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_37.csv",
+          "bytes": 87581
+        }
+      ],
+      "rows_raw": 356,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 356,
+      "solution_ids": {
+        "n_records": 356,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 356,
+        "radial_velocity_non_null": 52,
+        "radial_velocity_fraction": 0.1461,
+        "proper_motion_error_non_null": 356,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 356,
+        "median": 0.9975,
+        "max": 1.3831
+      },
+      "phot_g_mean_mag": {
+        "n": 356,
+        "median": 18.573,
+        "max": 19.996
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 17.8417,
+        "mean": 17.8417,
+        "max": 17.8417
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_38": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_38",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_38.csv",
+          "bytes": 84534
+        }
+      ],
+      "rows_raw": 346,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 346,
+      "solution_ids": {
+        "n_records": 346,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 346,
+        "radial_velocity_non_null": 48,
+        "radial_velocity_fraction": 0.1387,
+        "proper_motion_error_non_null": 346,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 346,
+        "median": 0.9998,
+        "max": 1.3841
+      },
+      "phot_g_mean_mag": {
+        "n": 346,
+        "median": 18.581,
+        "max": 20.0
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 42.4771,
+        "mean": 42.4771,
+        "max": 42.4771
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_39": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_39",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_39.csv",
+          "bytes": 100480
+        }
+      ],
+      "rows_raw": 411,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 411,
+      "solution_ids": {
+        "n_records": 411,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 411,
+        "radial_velocity_non_null": 58,
+        "radial_velocity_fraction": 0.1411,
+        "proper_motion_error_non_null": 411,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 411,
+        "median": 1.0031,
+        "max": 1.3689
+      },
+      "phot_g_mean_mag": {
+        "n": 411,
+        "median": 18.292,
+        "max": 20.0
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 24.4149,
+        "mean": 24.4149,
+        "max": 24.4149
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_40": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_40",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_40.csv",
+          "bytes": 3026876
+        }
+      ],
+      "rows_raw": 12395,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 12395,
+      "solution_ids": {
+        "n_records": 12395,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 12395,
+        "radial_velocity_non_null": 873,
+        "radial_velocity_fraction": 0.0704,
+        "proper_motion_error_non_null": 12395,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 12395,
+        "median": 1.0064,
+        "max": 1.3972
+      },
+      "phot_g_mean_mag": {
+        "n": 12395,
+        "median": 18.816,
+        "max": 20.0
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 9.651,
+        "mean": 9.651,
+        "max": 9.651
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_41": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_41",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_41.csv",
+          "bytes": 140598
+        }
+      ],
+      "rows_raw": 571,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 571,
+      "solution_ids": {
+        "n_records": 571,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 571,
+        "radial_velocity_non_null": 68,
+        "radial_velocity_fraction": 0.1191,
+        "proper_motion_error_non_null": 571,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 571,
+        "median": 1.0047,
+        "max": 1.3627
+      },
+      "phot_g_mean_mag": {
+        "n": 571,
+        "median": 18.527,
+        "max": 19.998
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 27.0663,
+        "mean": 27.0663,
+        "max": 27.0663
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_42": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_42",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_42.csv",
+          "bytes": 528728
+        }
+      ],
+      "rows_raw": 2157,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 2157,
+      "solution_ids": {
+        "n_records": 2157,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 2157,
+        "radial_velocity_non_null": 285,
+        "radial_velocity_fraction": 0.1321,
+        "proper_motion_error_non_null": 2157,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 2157,
+        "median": 1.0087,
+        "max": 1.3981
+      },
+      "phot_g_mean_mag": {
+        "n": 2157,
+        "median": 18.451,
+        "max": 20.0
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 8.5772,
+        "mean": 8.5772,
+        "max": 8.5772
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_43": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_43",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_43.csv",
+          "bytes": 131462
+        }
+      ],
+      "rows_raw": 533,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 533,
+      "solution_ids": {
+        "n_records": 533,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 533,
+        "radial_velocity_non_null": 71,
+        "radial_velocity_fraction": 0.1332,
+        "proper_motion_error_non_null": 533,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 533,
+        "median": 1.0017,
+        "max": 1.371
+      },
+      "phot_g_mean_mag": {
+        "n": 533,
+        "median": 18.533,
+        "max": 19.997
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 29.401,
+        "mean": 29.401,
+        "max": 29.401
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_44": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_44",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_44.csv",
+          "bytes": 309255
+        }
+      ],
+      "rows_raw": 1261,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 1261,
+      "solution_ids": {
+        "n_records": 1261,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 1261,
+        "radial_velocity_non_null": 104,
+        "radial_velocity_fraction": 0.0825,
+        "proper_motion_error_non_null": 1261,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 1261,
+        "median": 1.0013,
+        "max": 1.369
+      },
+      "phot_g_mean_mag": {
+        "n": 1261,
+        "median": 18.491,
+        "max": 20.0
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 21.757,
+        "mean": 21.757,
+        "max": 21.757
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_45": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_45",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_45.csv",
+          "bytes": 71451
+        }
+      ],
+      "rows_raw": 290,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 290,
+      "solution_ids": {
+        "n_records": 290,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 290,
+        "radial_velocity_non_null": 52,
+        "radial_velocity_fraction": 0.1793,
+        "proper_motion_error_non_null": 290,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 290,
+        "median": 1.0076,
+        "max": 1.323
+      },
+      "phot_g_mean_mag": {
+        "n": 290,
+        "median": 18.389,
+        "max": 19.996
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 20.0823,
+        "mean": 20.0823,
+        "max": 20.0823
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_46": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_46",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_46.csv",
+          "bytes": 47566
+        }
+      ],
+      "rows_raw": 193,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 193,
+      "solution_ids": {
+        "n_records": 193,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 193,
+        "radial_velocity_non_null": 25,
+        "radial_velocity_fraction": 0.1295,
+        "proper_motion_error_non_null": 193,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 193,
+        "median": 1.0162,
+        "max": 1.3163
+      },
+      "phot_g_mean_mag": {
+        "n": 193,
+        "median": 18.305,
+        "max": 19.983
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 42.861,
+        "mean": 42.861,
+        "max": 42.861
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_47": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_47",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_47.csv",
+          "bytes": 57971
+        }
+      ],
+      "rows_raw": 237,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 237,
+      "solution_ids": {
+        "n_records": 237,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 237,
+        "radial_velocity_non_null": 43,
+        "radial_velocity_fraction": 0.1814,
+        "proper_motion_error_non_null": 237,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 237,
+        "median": 1.0001,
+        "max": 1.3821
+      },
+      "phot_g_mean_mag": {
+        "n": 237,
+        "median": 18.142,
+        "max": 20.0
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 41.004,
+        "mean": 41.004,
+        "max": 41.004
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_48": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_48",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_48.csv",
+          "bytes": 108394
+        }
+      ],
+      "rows_raw": 442,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 442,
+      "solution_ids": {
+        "n_records": 442,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 442,
+        "radial_velocity_non_null": 65,
+        "radial_velocity_fraction": 0.1471,
+        "proper_motion_error_non_null": 442,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 442,
+        "median": 1.0114,
+        "max": 1.2868
+      },
+      "phot_g_mean_mag": {
+        "n": 442,
+        "median": 18.363,
+        "max": 19.998
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 28.3427,
+        "mean": 28.3427,
+        "max": 28.3427
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_49": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_49",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_49.csv",
+          "bytes": 281648
+        }
+      ],
+      "rows_raw": 1145,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 1145,
+      "solution_ids": {
+        "n_records": 1145,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 1145,
+        "radial_velocity_non_null": 136,
+        "radial_velocity_fraction": 0.1188,
+        "proper_motion_error_non_null": 1145,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 1145,
+        "median": 0.9987,
+        "max": 1.3827
+      },
+      "phot_g_mean_mag": {
+        "n": 1145,
+        "median": 18.488,
+        "max": 19.999
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 4.1823,
+        "mean": 4.1823,
+        "max": 4.1823
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 1.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 1
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_50": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_50",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_50.csv",
+          "bytes": 61552
+        }
+      ],
+      "rows_raw": 254,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 254,
+      "solution_ids": {
+        "n_records": 254,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 254,
+        "radial_velocity_non_null": 42,
+        "radial_velocity_fraction": 0.1654,
+        "proper_motion_error_non_null": 254,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 254,
+        "median": 1.0038,
+        "max": 1.3853
+      },
+      "phot_g_mean_mag": {
+        "n": 254,
+        "median": 18.319,
+        "max": 19.999
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 46.8849,
+        "mean": 46.8849,
+        "max": 46.8849
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_51": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_51",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_51.csv",
+          "bytes": 1520004
+        }
+      ],
+      "rows_raw": 6217,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 6217,
+      "solution_ids": {
+        "n_records": 6217,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 6217,
+        "radial_velocity_non_null": 532,
+        "radial_velocity_fraction": 0.0856,
+        "proper_motion_error_non_null": 6217,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 6217,
+        "median": 1.0043,
+        "max": 1.3872
+      },
+      "phot_g_mean_mag": {
+        "n": 6217,
+        "median": 18.702,
+        "max": 19.999
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 13.9818,
+        "mean": 13.9818,
+        "max": 13.9818
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_52": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_52",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_52.csv",
+          "bytes": 1003048
+        }
+      ],
+      "rows_raw": 4121,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 4121,
+      "solution_ids": {
+        "n_records": 4121,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 4121,
+        "radial_velocity_non_null": 291,
+        "radial_velocity_fraction": 0.0706,
+        "proper_motion_error_non_null": 4121,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 4121,
+        "median": 1.0023,
+        "max": 1.3907
+      },
+      "phot_g_mean_mag": {
+        "n": 4121,
+        "median": 18.904,
+        "max": 19.999
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 16.3329,
+        "mean": 16.3329,
+        "max": 16.3329
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_53": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_53",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_53.csv",
+          "bytes": 40009
+        }
+      ],
+      "rows_raw": 162,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 162,
+      "solution_ids": {
+        "n_records": 162,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 162,
+        "radial_velocity_non_null": 20,
+        "radial_velocity_fraction": 0.1235,
+        "proper_motion_error_non_null": 162,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 162,
+        "median": 1.0115,
+        "max": 1.3166
+      },
+      "phot_g_mean_mag": {
+        "n": 162,
+        "median": 18.746,
+        "max": 19.934
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 71.8875,
+        "mean": 71.8875,
+        "max": 71.8875
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_54": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_54",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_54.csv",
+          "bytes": 44404
+        }
+      ],
+      "rows_raw": 180,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 180,
+      "solution_ids": {
+        "n_records": 180,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 180,
+        "radial_velocity_non_null": 30,
+        "radial_velocity_fraction": 0.1667,
+        "proper_motion_error_non_null": 180,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 180,
+        "median": 1.0154,
+        "max": 1.2764
+      },
+      "phot_g_mean_mag": {
+        "n": 180,
+        "median": 18.157,
+        "max": 19.997
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 36.5932,
+        "mean": 36.5932,
+        "max": 36.5932
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_55": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_55",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_55.csv",
+          "bytes": 99870
+        }
+      ],
+      "rows_raw": 404,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 404,
+      "solution_ids": {
+        "n_records": 404,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 404,
+        "radial_velocity_non_null": 82,
+        "radial_velocity_fraction": 0.203,
+        "proper_motion_error_non_null": 404,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 404,
+        "median": 0.9967,
+        "max": 1.3686
+      },
+      "phot_g_mean_mag": {
+        "n": 404,
+        "median": 18.146,
+        "max": 19.998
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 55.9376,
+        "mean": 55.9376,
+        "max": 55.9376
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_56": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_56",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_56.csv",
+          "bytes": 209128
+        }
+      ],
+      "rows_raw": 856,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 856,
+      "solution_ids": {
+        "n_records": 856,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 856,
+        "radial_velocity_non_null": 125,
+        "radial_velocity_fraction": 0.146,
+        "proper_motion_error_non_null": 856,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 856,
+        "median": 1.0084,
+        "max": 1.3828
+      },
+      "phot_g_mean_mag": {
+        "n": 856,
+        "median": 18.325,
+        "max": 19.998
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 23.2236,
+        "mean": 23.2236,
+        "max": 23.2236
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_57": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_57",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_57.csv",
+          "bytes": 259453
+        }
+      ],
+      "rows_raw": 1064,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 1064,
+      "solution_ids": {
+        "n_records": 1064,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 1064,
+        "radial_velocity_non_null": 154,
+        "radial_velocity_fraction": 0.1447,
+        "proper_motion_error_non_null": 1064,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 1064,
+        "median": 0.9998,
+        "max": 1.3989
+      },
+      "phot_g_mean_mag": {
+        "n": 1064,
+        "median": 18.267,
+        "max": 19.998
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 45.0221,
+        "mean": 45.0221,
+        "max": 45.0221
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_58": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_58",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_58.csv",
+          "bytes": 870538
+        }
+      ],
+      "rows_raw": 3562,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 3562,
+      "solution_ids": {
+        "n_records": 3562,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 3562,
+        "radial_velocity_non_null": 319,
+        "radial_velocity_fraction": 0.0896,
+        "proper_motion_error_non_null": 3562,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 3562,
+        "median": 1.0056,
+        "max": 1.3927
+      },
+      "phot_g_mean_mag": {
+        "n": 3562,
+        "median": 18.597,
+        "max": 20.0
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 8.0409,
+        "mean": 8.0409,
+        "max": 8.0409
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
+    },
+    "field_59": {
+      "kind": "field_control",
+      "sampled_cones": 1,
+      "covered_cones": 1,
+      "coverage_fraction": 1.0,
+      "jobs_completed": 1,
+      "jobs_aborted": 0,
+      "files": [
+        {
+          "label": "field_59",
+          "file": "v0.3-prelim\\data\\external\\gaia_dr4\\field_cones\\field_59.csv",
+          "bytes": 47356
+        }
+      ],
+      "rows_raw": 192,
+      "rows_duplicate_source_id": 0,
+      "rows_distinct_source_id": 192,
+      "solution_ids": {
+        "n_records": 192,
+        "distinct": 1,
+        "values": [
+          "1636464728270176263"
+        ]
+      },
+      "kinematics": {
+        "rows_counted_incl_duplicates": 192,
+        "radial_velocity_non_null": 29,
+        "radial_velocity_fraction": 0.151,
+        "proper_motion_error_non_null": 192,
+        "proper_motion_fraction": 1.0
+      },
+      "ruwe": {
+        "n": 192,
+        "median": 1.0076,
+        "max": 1.2908
+      },
+      "phot_g_mean_mag": {
+        "n": 192,
+        "median": 18.142,
+        "max": 19.991
+      },
+      "cone_centre_nearest_gaia_arcsec": {
+        "n": 1,
+        "median": 73.145,
+        "mean": 73.145,
+        "max": 73.145
+      },
+      "match_fraction_at_arcsec": {
+        "1.0": 0.0,
+        "3.0": 0.0,
+        "5.0": 0.0
+      },
+      "match_count_at_arcsec": {
+        "1.0": 0,
+        "3.0": 0,
+        "5.0": 0
+      },
+      "jobs_at_output_cap": 0,
+      "search_area_deg2": 0.125664,
+      "cone_radii_deg_used": [
+        0.2
+      ]
     }
   }
 }

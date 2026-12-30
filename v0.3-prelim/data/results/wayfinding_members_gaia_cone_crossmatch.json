@@ -1,0 +1,280 @@
+{
+ "_meta": {
+  "generated_utc": "2026-12-30T05:53:59Z",
+  "members_file": "C:\\Users\\lamkuenai\\projects\\sidm-composite-dm-mediator\\v0.3-prelim\\data\\external\\wayfinding_ferguson2026\\stream_candidate_members.parquet",
+  "n_members": 2242,
+  "n_corpus_files_read": 466,
+  "n_corpus_rows": 1373759,
+  "n_corpus_distinct_source_id": 1360647,
+  "n_completed_manifest_jobs": 466,
+  "corpus_cuts_declared_by_fetcher": {
+   "ruwe_max": 1.4,
+   "phot_g_mean_mag_max": 20.0
+  },
+  "deterministic_note": "no RNG, no fit, no sampler: exact set membership counts. Wilson intervals are finite-sample intervals on coverage proportions, not credible intervals.",
+  "members_have_no_radial_velocity": true
+ },
+ "totals": {
+  "members_in_corpus": 7,
+  "coverage_fraction": 0.003122,
+  "coverage_wilson95": [
+   0.001513,
+   0.006431
+  ]
+ },
+ "by_section": {
+  "Additional candidates": {
+   "total": 557,
+   "in_corpus": 2,
+   "fraction": 0.003591,
+   "wilson95": [
+    0.000985,
+    0.012996
+   ]
+  },
+  "Strong candidates": {
+   "total": 1013,
+   "in_corpus": 4,
+   "fraction": 0.003949,
+   "wilson95": [
+    0.001537,
+    0.010109
+   ]
+  },
+  "Recovered known stream (not in Table 1)": {
+   "total": 158,
+   "in_corpus": 0,
+   "fraction": 0.0,
+   "wilson95": [
+    0.0,
+    0.023736
+   ]
+  },
+  "Extensions of known streams": {
+   "total": 514,
+   "in_corpus": 1,
+   "fraction": 0.001946,
+   "wilson95": [
+    0.000344,
+    0.010937
+   ]
+  }
+ },
+ "by_stream": {
+  "Ravi ext.": {
+   "total": 397,
+   "in_corpus": 1,
+   "fraction": 0.002519
+  },
+  "Retaruke": {
+   "total": 217,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Mfolozi": {
+   "total": 181,
+   "in_corpus": 1,
+   "fraction": 0.005525
+  },
+  "Yaqui": {
+   "total": 163,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Tian+24 stream (recovered)": {
+   "total": 158,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Schuylkill": {
+   "total": 150,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Potomac": {
+   "total": 124,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Yahara": {
+   "total": 90,
+   "in_corpus": 2,
+   "fraction": 0.022222
+  },
+  "Patuxent": {
+   "total": 86,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Snoqualmie": {
+   "total": 82,
+   "in_corpus": 1,
+   "fraction": 0.012195
+  },
+  "Phoenix ext.": {
+   "total": 79,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Brazos": {
+   "total": 70,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Skagit": {
+   "total": 65,
+   "in_corpus": 1,
+   "fraction": 0.015385
+  },
+  "Monongahela": {
+   "total": 63,
+   "in_corpus": 1,
+   "fraction": 0.015873
+  },
+  "Soan": {
+   "total": 56,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Mula Mutha": {
+   "total": 49,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Allegheny": {
+   "total": 43,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "SGP-S ext.": {
+   "total": 38,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Anacostia": {
+   "total": 36,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Bandon": {
+   "total": 33,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Magothy": {
+   "total": 31,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Spiti": {
+   "total": 17,
+   "in_corpus": 0,
+   "fraction": 0.0
+  },
+  "Skykomish": {
+   "total": 14,
+   "in_corpus": 0,
+   "fraction": 0.0
+  }
+ },
+ "matched_members": [
+  {
+   "gaia_source_id": 3569085112505233024,
+   "stream_name": "Monongahela",
+   "section": "Additional candidates",
+   "in_groups": [
+    "Gaia-7.ibata2024"
+   ],
+   "n_cones_containing": 1,
+   "ruwe_in_corpus": 1.020759,
+   "phot_g_mean_mag_in_corpus": 19.890799,
+   "member_phot_g_mean_mag": 19.890798568725586,
+   "member_parallax_mas": 0.07110224782777233,
+   "member_parallax_error_mas": 0.3178854286670685
+  },
+  {
+   "gaia_source_id": 6588375657632344192,
+   "stream_name": "Ravi ext.",
+   "section": "Extensions of known streams",
+   "in_groups": [
+    "New-22.ibata2024"
+   ],
+   "n_cones_containing": 1,
+   "ruwe_in_corpus": 0.97465533,
+   "phot_g_mean_mag_in_corpus": 17.132599,
+   "member_phot_g_mean_mag": 17.132598876953125,
+   "member_parallax_mas": -0.11781195579063515,
+   "member_parallax_error_mas": 0.05774609372019768
+  },
+  {
+   "gaia_source_id": 6563634786287040512,
+   "stream_name": "Mfolozi",
+   "section": "Strong candidates",
+   "in_groups": [
+    "Jhelum-b.bonaca2019"
+   ],
+   "n_cones_containing": 1,
+   "ruwe_in_corpus": 1.0257825,
+   "phot_g_mean_mag_in_corpus": 19.07595,
+   "member_phot_g_mean_mag": 19.075950622558594,
+   "member_parallax_mas": 0.14713925915299952,
+   "member_parallax_error_mas": 0.17114105820655823
+  },
+  {
+   "gaia_source_id": 6597041900908269696,
+   "stream_name": "Snoqualmie",
+   "section": "Strong candidates",
+   "in_groups": [
+    "New-25.ibata2024"
+   ],
+   "n_cones_containing": 1,
+   "ruwe_in_corpus": 1.0181404,
+   "phot_g_mean_mag_in_corpus": 19.780779,
+   "member_phot_g_mean_mag": 19.780778884887695,
+   "member_parallax_mas": 0.4043322102876951,
+   "member_parallax_error_mas": 0.2710634171962738
+  },
+  {
+   "gaia_source_id": 6831724411520125312,
+   "stream_name": "Yahara",
+   "section": "Strong candidates",
+   "in_groups": [
+    "Phlegethon.ibata2024"
+   ],
+   "n_cones_containing": 1,
+   "ruwe_in_corpus": 0.9562698,
+   "phot_g_mean_mag_in_corpus": 19.919191,
+   "member_phot_g_mean_mag": 19.919191360473633,
+   "member_parallax_mas": 0.15905669373503117,
+   "member_parallax_error_mas": 0.31880685687065125
+  },
+  {
+   "gaia_source_id": 6840995115608720640,
+   "stream_name": "Yahara",
+   "section": "Strong candidates",
+   "in_groups": [
+    "Phlegethon.ibata2024"
+   ],
+   "n_cones_containing": 1,
+   "ruwe_in_corpus": 0.99476385,
+   "phot_g_mean_mag_in_corpus": 19.972527,
+   "member_phot_g_mean_mag": 19.97252655029297,
+   "member_parallax_mas": 0.18934990939783727,
+   "member_parallax_error_mas": 0.3643198013305664
+  },
+  {
+   "gaia_source_id": 5470504930156613120,
+   "stream_name": "Skagit",
+   "section": "Additional candidates",
+   "in_groups": [
+    "field_12"
+   ],
+   "n_cones_containing": 1,
+   "ruwe_in_corpus": 0.9898304,
+   "phot_g_mean_mag_in_corpus": 18.909811,
+   "member_phot_g_mean_mag": 18.90981101989746,
+   "member_parallax_mas": -0.13534588232218486,
+   "member_parallax_error_mas": 0.14328330755233765
+  }
+ ]
+}

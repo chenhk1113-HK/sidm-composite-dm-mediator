@@ -1,0 +1,354 @@
+{
+ "_meta": {
+  "generated_utc": "2026-12-30T06:56:09Z",
+  "manifest": "C:\\Users\\lamkuenai\\projects\\sidm-composite-dm-mediator\\scripts\\gaia_dr4_wayfinding_members_manifest.json",
+  "jobs": [
+   {
+    "label": "members_01",
+    "phase": "COMPLETED",
+    "rows_delivered": 399,
+    "ids_requested": 400,
+    "md5": "605006f97f2aa9a8dabd67050ed8120e",
+    "adql_sha256": "79adbae92fc8547f26d42a1743a6177f76963758cb5b7be170469cb313ec491f",
+    "job_url": "221495dd-041d-11f2-97d3-bc97e148b76b-O",
+    "truncated": false
+   },
+   {
+    "label": "members_02",
+    "phase": "COMPLETED",
+    "rows_delivered": 400,
+    "ids_requested": 400,
+    "md5": "70f883bfafb0382c2c5d051d95785173",
+    "adql_sha256": "c138a7c9030458245dcf094ee45284f63881047cde432280e16eb0454e8e108a",
+    "job_url": "2b031e04-041d-11f2-97d3-bc97e148b76b-O",
+    "truncated": false
+   },
+   {
+    "label": "members_03",
+    "phase": "COMPLETED",
+    "rows_delivered": 400,
+    "ids_requested": 400,
+    "md5": "8585fd5b6f1cdc11abb0fa4764ca9a8d",
+    "adql_sha256": "cc6b85d584bc0d176d1163f621b98edc4d73317043259b00df32a2fb2aa4826a",
+    "job_url": "2f946661-041d-11f2-97d3-bc97e148b76b-O",
+    "truncated": false
+   },
+   {
+    "label": "members_04",
+    "phase": "COMPLETED",
+    "rows_delivered": 400,
+    "ids_requested": 400,
+    "md5": "4109997fc994ef319adfa7721449662c",
+    "adql_sha256": "b2e5e97166c0e90fd93511fe1142c4211ffd62d32bebaed1917ff0a727ba7594",
+    "job_url": "37a64a38-041d-11f2-97d3-bc97e148b76b-O",
+    "truncated": false
+   },
+   {
+    "label": "members_05",
+    "phase": "COMPLETED",
+    "rows_delivered": 400,
+    "ids_requested": 400,
+    "md5": "64d5f9de50078b3c6ed73e0a7272a53c",
+    "adql_sha256": "fa076f22b559880f2e3ca414bea60c2b709a346d46ffc1cd34287d2aa85bd41e",
+    "job_url": "3e24209a-041d-11f2-97d3-bc97e148b76b-O",
+    "truncated": false
+   },
+   {
+    "label": "members_06",
+    "phase": "COMPLETED",
+    "rows_delivered": 242,
+    "ids_requested": 242,
+    "md5": "4c74a5ca5d0d33b2187423176a3dfa6c",
+    "adql_sha256": "e68e1d06987f9e9c2a11732db5d5bce7b042a20ca69b2743a1d43d74e889e56a",
+    "job_url": "478b342a-041d-11f2-97d3-bc97e148b76b-O",
+    "truncated": false
+   }
+  ],
+  "n_published_members": 2241,
+  "n_resolved_in_dr4": 2241,
+  "query_policy": "no quality cuts applied in the TAP query",
+  "corpus_cuts_tested": {
+   "ruwe_lt": 1.4,
+   "phot_g_mean_mag_lt": 20.0
+  },
+  "deterministic_note": "deterministic exact counts over delivered rows; Wilson intervals are finite-sample widths on coverage proportions, not credible intervals.",
+  "member_ids_missing_in_dr4": []
+ },
+ "coverage": {
+  "resolved_fraction": {
+   "k": 2241,
+   "n": 2241,
+   "fraction": 1.0,
+   "wilson95": [
+    0.998289,
+    1.0
+   ]
+  },
+  "pass_ruwe_only": {
+   "k": 2241,
+   "n": 2241,
+   "fraction": 1.0,
+   "wilson95": [
+    0.998289,
+    1.0
+   ]
+  },
+  "pass_mag_only": {
+   "k": 995,
+   "n": 2241,
+   "fraction": 0.443998,
+   "wilson95": [
+    0.42354,
+    0.464648
+   ]
+  },
+  "pass_both_corpus_cuts": {
+   "k": 995,
+   "n": 2241,
+   "fraction": 0.443998,
+   "wilson95": [
+    0.42354,
+    0.464648
+   ]
+  },
+  "radial_velocity_measured": {
+   "k": 0,
+   "n": 2241,
+   "fraction": 0.0,
+   "wilson95": [
+    0.0,
+    0.001711
+   ]
+  },
+  "proper_motion_errors_present": {
+   "k": 2241,
+   "n": 2241,
+   "fraction": 1.0,
+   "wilson95": [
+    0.998289,
+    1.0
+   ]
+  },
+  "parallax_present": {
+   "k": 2241,
+   "n": 2241,
+   "fraction": 1.0,
+   "wilson95": [
+    0.998289,
+    1.0
+   ]
+  },
+  "parallax_over_error_ge_5": {
+   "k": 0,
+   "n": 2241,
+   "fraction": 0.0,
+   "wilson95": [
+    0.0,
+    0.001711
+   ]
+  },
+  "solution_id_present": {
+   "k": 2241,
+   "n": 2241,
+   "fraction": 1.0,
+   "wilson95": [
+    0.998289,
+    1.0
+   ]
+  }
+ },
+ "value_ranges": {
+  "ruwe_max": 1.1785,
+  "phot_g_mean_mag_min_median_max": [
+   16.589,
+   20.128,
+   21.004
+  ]
+ },
+ "by_stream": {
+  "Ravi ext.": {
+   "published": 397,
+   "resolved": 397,
+   "pass_ruwe": 397,
+   "pass_mag": 98,
+   "pass_both": 98,
+   "radial_velocity": 0
+  },
+  "Retaruke": {
+   "published": 217,
+   "resolved": 217,
+   "pass_ruwe": 217,
+   "pass_mag": 121,
+   "pass_both": 121,
+   "radial_velocity": 0
+  },
+  "Mfolozi": {
+   "published": 181,
+   "resolved": 181,
+   "pass_ruwe": 181,
+   "pass_mag": 84,
+   "pass_both": 84,
+   "radial_velocity": 0
+  },
+  "Yaqui": {
+   "published": 163,
+   "resolved": 163,
+   "pass_ruwe": 163,
+   "pass_mag": 89,
+   "pass_both": 89,
+   "radial_velocity": 0
+  },
+  "Tian+24 stream (recovered)": {
+   "published": 158,
+   "resolved": 158,
+   "pass_ruwe": 158,
+   "pass_mag": 77,
+   "pass_both": 77,
+   "radial_velocity": 0
+  },
+  "Schuylkill": {
+   "published": 150,
+   "resolved": 150,
+   "pass_ruwe": 150,
+   "pass_mag": 45,
+   "pass_both": 45,
+   "radial_velocity": 0
+  },
+  "Potomac": {
+   "published": 123,
+   "resolved": 123,
+   "pass_ruwe": 123,
+   "pass_mag": 36,
+   "pass_both": 36,
+   "radial_velocity": 0
+  },
+  "Yahara": {
+   "published": 90,
+   "resolved": 90,
+   "pass_ruwe": 90,
+   "pass_mag": 57,
+   "pass_both": 57,
+   "radial_velocity": 0
+  },
+  "Patuxent": {
+   "published": 86,
+   "resolved": 86,
+   "pass_ruwe": 86,
+   "pass_mag": 50,
+   "pass_both": 50,
+   "radial_velocity": 0
+  },
+  "Snoqualmie": {
+   "published": 82,
+   "resolved": 82,
+   "pass_ruwe": 82,
+   "pass_mag": 45,
+   "pass_both": 45,
+   "radial_velocity": 0
+  },
+  "Phoenix ext.": {
+   "published": 79,
+   "resolved": 79,
+   "pass_ruwe": 79,
+   "pass_mag": 47,
+   "pass_both": 47,
+   "radial_velocity": 0
+  },
+  "Brazos": {
+   "published": 70,
+   "resolved": 70,
+   "pass_ruwe": 70,
+   "pass_mag": 35,
+   "pass_both": 35,
+   "radial_velocity": 0
+  },
+  "Skagit": {
+   "published": 65,
+   "resolved": 65,
+   "pass_ruwe": 65,
+   "pass_mag": 31,
+   "pass_both": 31,
+   "radial_velocity": 0
+  },
+  "Monongahela": {
+   "published": 63,
+   "resolved": 63,
+   "pass_ruwe": 63,
+   "pass_mag": 30,
+   "pass_both": 30,
+   "radial_velocity": 0
+  },
+  "Soan": {
+   "published": 56,
+   "resolved": 56,
+   "pass_ruwe": 56,
+   "pass_mag": 15,
+   "pass_both": 15,
+   "radial_velocity": 0
+  },
+  "Mula Mutha": {
+   "published": 49,
+   "resolved": 49,
+   "pass_ruwe": 49,
+   "pass_mag": 28,
+   "pass_both": 28,
+   "radial_velocity": 0
+  },
+  "Allegheny": {
+   "published": 43,
+   "resolved": 43,
+   "pass_ruwe": 43,
+   "pass_mag": 18,
+   "pass_both": 18,
+   "radial_velocity": 0
+  },
+  "SGP-S ext.": {
+   "published": 38,
+   "resolved": 38,
+   "pass_ruwe": 38,
+   "pass_mag": 20,
+   "pass_both": 20,
+   "radial_velocity": 0
+  },
+  "Anacostia": {
+   "published": 36,
+   "resolved": 36,
+   "pass_ruwe": 36,
+   "pass_mag": 17,
+   "pass_both": 17,
+   "radial_velocity": 0
+  },
+  "Bandon": {
+   "published": 33,
+   "resolved": 33,
+   "pass_ruwe": 33,
+   "pass_mag": 17,
+   "pass_both": 17,
+   "radial_velocity": 0
+  },
+  "Magothy": {
+   "published": 31,
+   "resolved": 31,
+   "pass_ruwe": 31,
+   "pass_mag": 14,
+   "pass_both": 14,
+   "radial_velocity": 0
+  },
+  "Spiti": {
+   "published": 17,
+   "resolved": 17,
+   "pass_ruwe": 17,
+   "pass_mag": 11,
+   "pass_both": 11,
+   "radial_velocity": 0
+  },
+  "Skykomish": {
+   "published": 14,
+   "resolved": 14,
+   "pass_ruwe": 14,
+   "pass_mag": 10,
+   "pass_both": 10,
+   "radial_velocity": 0
+  }
+ }
+}
