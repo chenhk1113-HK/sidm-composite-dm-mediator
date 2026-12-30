@@ -1,20 +1,20 @@
 {
   "generated_by": "scripts/seed_interval_audit.py",
-  "generated_at": "2026-12-29T23:21:30+00:00",
+  "generated_at": "2026-12-30T09:34:59+00:00",
   "conduct_date": "2026-11-11",
   "counts": {
-    "total": 514,
-    "stochastic": 193,
-    "seed": 17,
-    "interval": 152,
-    "both": 15,
+    "total": 518,
+    "stochastic": 194,
+    "seed": 18,
+    "interval": 154,
+    "both": 16,
     "legacy_gap": 178,
     "forward_violation": 0,
     "allowlisted_nonresult": 2,
     "corrupt": 1,
     "corrupt_allowlisted": 1,
     "date_from_artifact": 91,
-    "date_from_git": 416,
+    "date_from_git": 420,
     "date_from_mtime": 7
   },
   "forward_rule_violations": [],
@@ -253,7 +253,7 @@
       "seed": true,
       "interval": true,
       "run_date": "2026-12-30",
-      "date_basis": "filesystem mtime (weak evidence)"
+      "date_basis": "git commit date"
     },
     {
       "file": "h3_convergence_nlive1000.json",
@@ -800,6 +800,13 @@
       "interval": false,
       "run_date": "2026-08-14",
       "date_basis": "git commit date"
+    },
+    {
+      "file": "t32_fermi_blankfield_independent_pairing.json",
+      "seed": true,
+      "interval": true,
+      "run_date": "2026-12-30",
+      "date_basis": "filesystem mtime (weak evidence)"
     },
     {
       "file": "t32_fermi_dwarf_channel.json",

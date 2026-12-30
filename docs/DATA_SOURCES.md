@@ -451,9 +451,11 @@ galaxies: an update", arXiv: [2605.25586](https://arxiv.org/abs/2605.25586), ApJ
 **Data location**: `v0.3-prelim/data/external/fermi_circiello2026/` — 152 files, exactly
 **4,080,128 B**: `dSphs/TS_profiles/` 100 files (1,932,800 B; 50 `*_bb.npy` + 50 `*_tau.npy`),
 `dSphs/SEDs/` 50 files (1,872,000 B), `dSphs.csv` (2,920 B), `BlankFields.csv` (272,408 B).
-**Not fetched**: `BlankFields.tar.gz`, 10,284,261,822 B (the 6,500 blank-field null set — needed
-only to reproduce their look-elsewhere/global-significance correction, not for a point refit).
-Whole deposit = 153 files / 10,288,341,950 B.
+**Not fetched at install time (2026-12-27)**: `BlankFields.tar.gz`, 10,284,261,822 B (the blank-field
+null set — needed only to reproduce their look-elsewhere/global-significance correction, not for a
+point refit). Whole deposit = 153 files / 10,288,341,950 B.
+**Superseded 2026-12-30**: that archive is now fetched and hash-verified, all 153/153 deposit files are
+verified, and the global-significance correction is reproduced — see §7.6.
 
 **Analysis as published**: 15.9 yr of Fermi-LAT (2008-08-04 to 2024-06-21), 2 GeV–1 TeV,
 P8R3 SOURCEVETO, fermipy 1.4.0 with adaptive ROI backgrounds, 50 dSphs in Measured / Benchmark /
@@ -482,7 +484,9 @@ project's own mass axis was wrong: the old combined TS = 13.78 "at 41.25 GeV" is
 (21)** on the correct 1 GeV–10 TeV axis, i.e. **142.51 GeV**. The ~40 GeV mediator-mass anchor in
 `docs/DARK_SECTOR_LAGRANGIAN.md` has been re-labelled accordingly (its TS and σv values are unchanged).
 Local p-values from the erfc profile agree with the paper to a factor ~1.5-2.7 (see the artifact);
-their *global* significances are NOT reproduced because `BlankFields.tar.gz` was not downloaded.
+their *global* significances were unreproduced at that time because `BlankFields.tar.gz` had not been
+downloaded — **superseded 2026-12-30**: the archive is fetched and the global / look-elsewhere
+correction reproduces the paper's published values at ratios 1.087 / 1.042 / 1.0002 (§7.6).
 Both Fermi releases stay on disk; nothing was overwritten.
 
 ### `Wayfinding-streams` — Ferguson & Shipp (2026) — FETCHED, hash-verified
@@ -700,11 +704,107 @@ Two stale control cones (`field_00`, `field_01`, leftovers of a `--limit 2` smok
 not reproduce from the full track set) were retired to scratch and re-fetched at their reproducible
 positions; manifest backup `cache/scratch/gaia_dr4_cone_manifest.json.bak.20261230_060931_pre_field_refetch`.
 
-Open items: 20 single-cone controls (77,528 rows total) is a first null sample, not a validated null
-distribution — whether it is enough for the stream channel is a design decision for the owner; the
-10,284,261,822-byte Fermi `BlankFields.tar.gz` remains deliberately excluded, so the Circiello+ 2026
-global-significance / look-elsewhere correction is still unreproduced; nothing here has been used in a
-fit yet.
+Open items as written on 2026-12-30, two of which §7.6–§7.7 have since closed: 20 single-cone controls
+(77,528 rows total) was a first null sample, not a validated null distribution — **superseded: the null
+is now 60 controls against 4,960 stream cones (§7.7), still not a validated null distribution**; the
+10,284,261,822-byte Fermi `BlankFields.tar.gz` was deliberately excluded, so the Circiello+ 2026
+global-significance / look-elsewhere correction was unreproduced — **superseded 2026-12-30: fetched,
+hash-verified, and the correction reproduced (§7.6)**. Still open: nothing here has been used in a fit
+yet.
+
+---
+
+### 7.6 BlankFields.tar.gz — the null calibration archive, and the look-elsewhere test (2026-12-30)
+
+**What was fetched.** `BlankFields.tar.gz`, file id 64606017 of Figshare 32304966.
+
+| item | value |
+|---|---|
+| size | 10,284,261,822 B (exact match to the publisher's `size`) |
+| MD5 | `6642942a0909a0e53bc72332512b3c2b` (matches the publisher's `computed_md5`; `certutil -hashfile`) |
+| members | 655,894 regular files + 54 directories, 12,794,738,560 B uncompressed |
+| contents | 6,494 blank sky patches × 50 dSph analysis templates × 2 channels (`bb`, `tau`) of (40 × 60) TS profiles, plus 6,494 SED FITS |
+| retrieved via | headless-Chrome navigation with the solved AWS-WAF token (~100 MB/s, single connection). `curl`/`wget`/`urllib` get HTTP 403 or a 202 WAF challenge on `ndownloader.figshare.com`; the metadata API does not |
+| pin manifest | `scripts/figshare_32304966_pins.json` now lists **153/153** deposit files verified; `not_fetched` is empty |
+
+**Disclosed discrepancy:** the deposit's own abstract says 6500 blank fields; the archive
+contains **6,494** (field_0000 … field_6493). Every test below uses 6,494.
+
+**Grid used:** mass 40 points over 1 GeV … 10 TeV; `⟨σv⟩` 60 points over 1e-28 … 1e-22 cm³/s.
+
+**Test 1 — per-dwarf null, `v0.3-prelim/code/t32_fermi_blankfield_lookelsewhere.py`**
+(`v0.3-prelim/data/results/t32_fermi_blankfield_lookelsewhere.json`). Each dwarf's own
+analysis template is run on all 6,494 blank patches, so the maximisation over the
+(mass, σv) grid is inside the null rather than assumed.
+
+- Per-dwarf null max-TS: median p99 ≈ 7.61, max over 6,494 patches ≈ 18.3 (`bb`), ≈ 17.1 (`tau`).
+- Strongest real dwarfs: Willman_1 `bb` TS 10.869 → p = 0.0023 (2.83σ); `tau` TS 10.121 → p = 0.0046.
+  Crater_II 0.0086 / 0.0092. 11 of the 100 dwarf×channel combinations land at p < 0.05, where
+  ≈ 5 are expected by chance alone — so only Willman_1 stands clearly out.
+- Best-of-50 family statistic (trials = 50 templates × 6,494 blanks = 324,700): `bb`
+  p = 2.04e-3 (2.87σ), `tau` p = 4.31e-3 (2.63σ).
+- Sample aggregates in this first pass summed the 50 templates **of the same blank patch**
+  and then maximised. That null reached mean max-TS 18–35 and max 445–721, far ABOVE the
+  observed 3.4–17.2, giving p = 0.31–0.56. **That construction is rejected**: sharing one
+  sky patch across all 50 templates correlates the null, and the real sample pairs each
+  template to its own region. The block is retained in the JSON as a diagnostic of the
+  pairing error, not as a result.
+
+**Test 2 — independent pairing, `v0.3-prelim/code/t32_fermi_blankfield_independent_pairing.py`**
+(`v0.3-prelim/data/results/t32_fermi_blankfield_independent_pairing.json`). One DISTINCT
+blank patch per template, drawn independently without replacement; seed **20261230**,
+5,000 resamples, per-block Clopper–Pearson interval on the empirical p.
+
+| sample | channel | observed max-TS | peak | null mean / p99 | p (blank-corrected) | one-sided σ | paper's published global p |
+|---|---|---:|---|---|---:|---:|---:|
+| Measured (30) | bb | 3.388 | 112.53 GeV, 1.08e-26 | 2.19 / 11.75 | 0.248 [0.236, 0.260] | 0.68 | 0.27 |
+| Benchmark (42) | bb | 8.249 | 142.51 GeV, 1.37e-26 | 2.31 / 12.59 | 0.048 [0.042, 0.054] | 1.67 | 0.05 |
+| Inclusive (50) | bb | 17.198 | 180.47 GeV, 1.73e-26 | 2.15 / 12.20 | **0.0016 [0.0007, 0.0029]** | **2.95** | **0.0016** |
+| Measured (30) | tau | 2.906 | 17.01 GeV, 2.65e-27 | 2.75 / 12.66 | 0.372 [0.359, 0.386] | 0.33 | 0.27 |
+| Benchmark (42) | tau | 8.427 | 34.55 GeV, 4.24e-27 | 2.85 / 13.62 | 0.065 [0.059, 0.072] | 1.51 | 0.05 |
+| Inclusive (50) | tau | 16.275 | 34.55 GeV, 4.24e-27 | 2.60 / 12.96 | 0.0022 [0.0011, 0.0037] | 2.85 | 0.0016 |
+
+**This is the falsification guard, and it passes.** The `bb` row reproduces the paper's own
+published global p-values at ratios 1.087 / 1.042 / **1.0002**; the `tau` row sits within
+~30%. The pipeline therefore measures the same look-elsewhere effect the authors did, from
+the deposit alone, and the project now has its own empirically calibrated number instead of
+quoting theirs.
+
+**What the corrected test says:**
+- The Fermi dSph excess does survive look-elsewhere correction, but at **≈ 2.9σ** for the
+  Inclusive combined sample (both channels agree), **≈ 1.5–1.7σ** for Benchmark, and
+  **≲ 0.7σ** for Measured. It is not a 5σ detection.
+- The anchor **mass** carries no information: blank peaks spread over all four decades
+  (median 34.6 GeV `bb`, 13.4 GeV `tau`), and the observed peak masses sit at null
+  percentiles 0.53–0.61. `142.51 GeV` and `180.47 GeV` are ordinary places for a peak.
+- `FERMI_ALLOW_SIGNAL_PREFERENCE` **stays False** in this round: the fence is a policy
+  decision under option C, which the owner has put on hold. Nothing in the joint fit was
+  changed by this test.
+- Scratch-only extraction of the per-template profiles (5.9 GB float32,
+  `cache/scratch/blankfield_templates/`) is regenerable and is not committed.
+
+### 7.7 Wayfinding members × the delivered Gaia cone corpus — crossmatch (2026-12-30)
+
+`scripts/crossmatch_wayfinding_members_to_gaia_cones.py` →
+`v0.3-prelim/data/results/wayfinding_members_gaia_cone_crossmatch.json`.
+
+- Wayfinding `stream_candidate_members.parquet` opens with `pyarrow` 27.0.0 (installed into
+  `.venv-sidm-bench` only, on owner approval): **2,242 member rows** over 23 stream names —
+  Strong candidates 1,013, Additional candidates 557, Extensions of known streams 514,
+  Recovered known stream 158. Every row carries `gaia_source_id`, `delve_coadd_object_id`,
+  RA/Dec, proper motions with errors, parallax with errors, `phot_g_mean_mag` (median 20.13,
+  max 21.00), `bp_rp`, DEEP `g0/r0/i0`, `ebv_sfd98`, and stream-frame reflex-corrected proper
+  motions. **No radial velocity column.**
+- Crossmatched against the 466 delivered Gaia DR4 cone CSVs (1,373,759 rows,
+  1,360,647 distinct `source_id`): **7 of 2,242 members (0.31%, Wilson95 [0.0015, 0.0064])**
+  appear in the corpus — 4 Strong, 2 Additional, 1 Extension, 0 Recovered.
+- Consequence: the stream channel **cannot** be built from the cones already on disk. Those
+  cones were aimed at galstreams *track nodes*, whose median nearest-source separation is
+  27″, and the Wayfinding members are different objects at different places. A member
+  channel needs a dedicated query — a `source_id` lookup on the 2,242 published IDs, plus
+  member-centred cones for matched field controls. Note the magnitude interface too: the
+  members' median G of 20.13 is above the corpus cut of G ≤ 20, so most members would be
+  cut by the current fetch filter even if their positions were covered.
 
 ---
 

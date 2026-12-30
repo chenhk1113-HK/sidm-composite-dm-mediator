@@ -24,6 +24,7 @@
   "categories": {
     "live_clean": [
       "config.py",
+      "scripts/analyze_gaia_cones.py",
       "scripts/apply_n18_review_fixes.py",
       "scripts/apply_round2_paper_fixes.py",
       "scripts/apply_round2_paper_fixes_part2.py",
@@ -33,6 +34,7 @@
       "scripts/audit_citation_provenance.py",
       "scripts/audit_claims.py",
       "scripts/audit_doc_anchors.py",
+      "scripts/audit_gaia_wayfinding_members.py",
       "scripts/audit_glyph_coverage.py",
       "scripts/audit_glyph_coverage_mutation_proof.py",
       "scripts/audit_hierarchy_chain.py",
@@ -59,6 +61,7 @@
       "scripts/check_fabrication.py",
       "scripts/compare_reviews.py",
       "scripts/constants.py",
+      "scripts/crossmatch_wayfinding_members_to_gaia_cones.py",
       "scripts/doc_version.py",
       "scripts/downsample_for_reference.py",
       "scripts/drift_guard.py",
@@ -68,10 +71,14 @@
       "scripts/fH_pairing_registry.py",
       "scripts/fetch_external_data.sh",
       "scripts/fetch_fermi_mcdaniel.py",
+      "scripts/fetch_gaia_stream_field_cones.py",
+      "scripts/fetch_gaia_wayfinding_members.py",
       "scripts/fetch_sparc.py",
       "scripts/figshare_24058650_pins.json",
+      "scripts/figshare_32304966_pins.json",
       "scripts/fix_47_71.py",
       "scripts/fix_markup.py",
+      "scripts/gaia_dr4_cone_manifest.json",
       "scripts/galstreams_pins.py",
       "scripts/gate_pytest_selection.py",
       "scripts/generate_a15.py",
@@ -79,6 +86,7 @@
       "scripts/layer2_f_H_from_concerto.py",
       "scripts/load_standing_numbers.py",
       "scripts/local_model.py",
+      "scripts/lz_dec2026_kinematics.py",
       "scripts/lz_kiv_check.py",
       "scripts/make_kb_summaries.py",
       "scripts/multi_UFD_heldout_test.py",
@@ -199,6 +207,7 @@
       "scripts/verify_reference.py",
       "scripts/verify_release_gate.py",
       "scripts/walk_paper_tables.py",
+      "scripts/zenodo_24979644_pins.json",
       "tests/test_batch_utils.py",
       "tests/test_ch04_width_regression.py",
       "tests/test_config_centralization.py",
@@ -272,6 +281,7 @@
       "v0.3-prelim/tests/test_kiss_sidm_scalings.py",
       "v0.3-prelim/tests/test_known_physics_limits.py",
       "v0.3-prelim/tests/test_lsb_core_channel.py",
+      "v0.3-prelim/tests/test_lz_dec2026_kinematics.py",
       "v0.3-prelim/tests/test_lz_magnetic_moment.py",
       "v0.3-prelim/tests/test_markup_balance_cg4.py",
       "v0.3-prelim/tests/test_model_provenance_date_guard.py",
@@ -379,6 +389,7 @@
       "v0.3-prelim/tests/test_t30_lz_real.py",
       "v0.3-prelim/tests/test_t31_halo_mass.py",
       "v0.3-prelim/tests/test_t32_fermi.py",
+      "v0.3-prelim/tests/test_t32_fermi_axis_and_mapping.py",
       "v0.3-prelim/tests/test_t32_real_likelihood.py",
       "v0.3-prelim/tests/test_t36_sashimi_config_matrix.py",
       "v0.3-prelim/tests/test_t37_beta_seg_robustness.py",
@@ -490,6 +501,11 @@
       {
         "path": "scripts/build_round5_report_pdfs.py",
         "host_path_lines": 2,
+        "code_lines_with_host_path": 0
+      },
+      {
+        "path": "scripts/gaia_dr4_wayfinding_members_manifest.json",
+        "host_path_lines": 1,
         "code_lines_with_host_path": 0
       },
       {
@@ -1186,6 +1202,14 @@
         "host_path_lines": 1
       },
       {
+        "path": "v0.3-prelim/code/t32_fermi_blankfield_independent_pairing.py",
+        "host_path_lines": 1
+      },
+      {
+        "path": "v0.3-prelim/code/t32_fermi_blankfield_lookelsewhere.py",
+        "host_path_lines": 1
+      },
+      {
         "path": "v0.3-prelim/code/t32_fermi_dwarf_channel.py",
         "host_path_lines": 1
       },
@@ -1565,6 +1589,10 @@
       },
       {
         "path": "docs/CLAWSGO_REVIEW_RESPONSE.md",
+        "host_path_lines": 2
+      },
+      {
+        "path": "docs/DATA_SOURCES.md",
         "host_path_lines": 2
       },
       {
@@ -2258,6 +2286,10 @@
         "host_path_lines": 7
       },
       {
+        "path": "v0.3-prelim/data/results/gaia_dr4_wayfinding_members_audit.json",
+        "host_path_lines": 1
+      },
+      {
         "path": "v0.3-prelim/data/results/kiss_sidm_canonical_simulation_N1e5.json",
         "host_path_lines": 1
       },
@@ -2286,11 +2318,35 @@
         "host_path_lines": 1
       },
       {
+        "path": "v0.3-prelim/data/results/t32_fermi_blankfield_independent_pairing.json",
+        "host_path_lines": 1
+      },
+      {
+        "path": "v0.3-prelim/data/results/t32_fermi_blankfield_lookelsewhere.json",
+        "host_path_lines": 1
+      },
+      {
         "path": "v0.3-prelim/data/results/t38_dwarf_kiss_sidm_higher_N.json",
         "host_path_lines": 1
       },
       {
         "path": "v0.3-prelim/data/results/t41_v21_pj011646_alma_slope_refit.json",
+        "host_path_lines": 1
+      },
+      {
+        "path": "v0.3-prelim/data/results/t41_v21_pj011646_alma_slope_refit_centerfree.json",
+        "host_path_lines": 1
+      },
+      {
+        "path": "v0.3-prelim/data/results/t41_v21_pj011646_alma_slope_refit_centerfree_mpfixed.json",
+        "host_path_lines": 1
+      },
+      {
+        "path": "v0.3-prelim/data/results/t41_v21_pj011646_alma_slope_refit_centerfree_multipole.json",
+        "host_path_lines": 1
+      },
+      {
+        "path": "v0.3-prelim/data/results/t41_v21_pj011646_alma_slope_refit_centerfree_multipole_amax05.json",
         "host_path_lines": 1
       },
       {
@@ -2320,6 +2376,10 @@
       {
         "path": "v0.3-prelim/data/results/t88b_ablation_20260904_111705.json",
         "host_path_lines": 4
+      },
+      {
+        "path": "v0.3-prelim/data/results/wayfinding_members_gaia_cone_crossmatch.json",
+        "host_path_lines": 1
       },
       {
         "path": "v0.3-prelim/data/snapshots_t215_safe/snap_000.jld2",
@@ -2545,13 +2605,13 @@
     "other": []
   },
   "counts": {
-    "live_clean": 462,
-    "live_prose_only": 4,
+    "live_clean": 473,
+    "live_prose_only": 5,
     "pinned_source": 3,
     "pinned_exception": 3,
-    "historical_frozen_code": 242,
-    "docs_prose": 179,
-    "data_artifact": 79,
+    "historical_frozen_code": 244,
+    "docs_prose": 180,
+    "data_artifact": 87,
     "other": 0
   },
   "patterns": [
