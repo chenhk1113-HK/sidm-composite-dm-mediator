@@ -2653,3 +2653,81 @@ proto-clusters" rests on three densities, not fifteen independent measurements.
 0.05 cm²/g makes 15 of 15 entries fall below the live limit, so the guard fires as intended. Diagnostic
 only — the summary carries an explicit "NOT wired into any likelihood" note and no likelihood reads these
 functions. Full reading: `docs/DATA_SOURCES.md` section 7.12 addendum.
+
+## F54 — Kitazawa's R_c is Di Paolo+ 2019's core radius verbatim, but its rho_s is not Di Paolo's density (FOUND 2026-12-31, MEASURED, DISCLOSED)
+
+**Where it came from.** F53 closed by naming the measurement that would settle the LSB tension:
+"independent rho_s determinations for these five galaxies, which is an observational task". This
+round went and looked for them.
+
+**Source fetched and read end-to-end.** Di Paolo, Salucci & Erkurt 2019, MNRAS 490, 5451-5477,
+DOI 10.1093/mnras/stz2700. Venue confirmed against the Crossref API, not memory; the arXiv export
+API returns no journal_ref for this id. arXiv:1805.07165v2, 28 pages, 7,425,942 bytes,
+sha256 2347cbf1f63d4753a7772f6facfb3b9bf87c61cbce5b8dc591bd1b108eeb4173.
+KB entry: `docs/papers/to_verify/1805.07165_dipaolo_2019_urc_lsbg_iv.md`.
+A fetch line was added to `docs/papers/download_papers.sh` (PDFs are gitignored, so without it a
+clone cannot reproduce the read — the F41 defect class).
+
+**Measured.** Di Paolo's Table G1 gives a distinct Burkert central density rho_0 for each galaxy:
+
+| galaxy | R_c (kpc) | log rho_0 (g/cm^3) | rho_0 (Msun/kpc^3) |
+|---|---|---|---|
+| F561-1  | 25 | -25.15 | 1.046e6 |
+| F563-V1 | 14 | -25.30 | 7.405e5 |
+| F571-V1 | 21 | -24.83 | 2.185e6 |
+| F574-1  | 34 | -24.91 | 1.818e6 |
+| F574-2  | 33 | -25.57 | 3.977e5 |
+
+Spread across the five: **5.50x**. Kitazawa uses one rho_s per scenario, so his spread is **1.00x**.
+
+**The substitution is visible in the numbers.** Kitazawa's R_c column is Di Paolo's R_c **verbatim** —
+25, 14, 21, 34, 33, all five identical. His rho_s is **not** Di Paolo's. He kept the measured radius
+and replaced the measured density with a cosmology-derived value from his own eq. (20),
+`rho_s = A (1 + delta) rho_m(z)`, with A = 100/10/5 and delta = 10/4/24. That substitution is
+precisely what made five galaxies look like one measurement — F53's structural point, now with a cause.
+
+**Alignment verified, not assumed.** A first transcription of the PDF's split column blocks mis-aligned
+three rows and was discarded. The re-read table was checked on **all 59 rows** against the paper's own
+eq. (9), `Log R_c = 0.60 + 1.42 Log R_d`: zero rows out of tolerance, worst deviation **0.0376 dex**.
+
+**Two limits that travel with these numbers.**
+
+1. **rho_0 is not rho_s.** Di Paolo's rho_0 is the Burkert CENTRAL density — the profile's value at
+   r = 0. Kitazawa's rho_s is the NFW SCALE density, whose profile diverges at r = 0. Different
+   profiles, different quantities. Converting one to the other needs a profile assumption, and
+   Kitazawa's whole calculation is NFW-based. **These are not drop-in replacements.**
+2. **rho_0 is itself a denormalisation, not an individual fit.** The paper computes it from eqs.
+   (6)+(11)+(12) applied to each galaxy's measured R_d and V_opt, inheriting the coadded model of
+   that galaxy's V_opt bin. So each galaxy does not get its own independent fit.
+
+**Net: better numbers, not independent measurements. No standing number changes.**
+
+**Direction-of-tension check only — NOT a result.** Forcing rho_0 into the sigma/m requirement where
+rho_s belongs is physically invalid, so it was run purely to ask whether F53's direction survives the
+density assumption. It does: the requirement stays **108x to 3131x** above the live 0.2 cm^2/g ceiling.
+That substitution is **not** recorded as a result and must not be quoted.
+
+**Second defect found in the same read (REPAIRED).** Di Paolo's Table B1 gives the per-galaxy
+rotation-curve source: F561-1, F563-V1, F571-V1 and F574-2 are de Blok, McGaugh & van der Hulst 1996
+(MNRAS 283, 18), but **F574-1 is Swaters, Madore & Trewhella 2000** (ApJ 531, L107). The Kitazawa KB
+entry had attributed all five to de Blok 1996; corrected in that entry this round.
+
+**Third defect found in the same audit (REPAIRED).** The registry's Kitazawa-catalogue row claimed the
+NFW mass check corroborated it "within 4%". Measured across all 15 scenario x halo rows, M(<R_c)/M_dyn
+spans **0.9146-1.0373**, so the worst deviation is **8.5%**. The 4% figure was never measured. The
+README's own 0.92-1.04 range agrees with the measurement; the registry row contradicted the README and
+the README was right.
+
+**Fourth defect (REPAIRED).** `docs/V19_2_F_REFERENCE_DATA_REGISTRY.md` gave the LSB test file as
+`tests/test_lsb_core_channel.py` with 27 tests; the file lives at `v0.3-prelim/tests/` and collects
+**37**. `CURRENT.md` said 32. Both corrected.
+
+**Fifth correction (REPAIRED).** README, CURRENT and the Kitazawa KB entry quoted the sigma/m
+requirement as 24-82 cm^2/g, which is the z=2.45 scenario alone. Across all 15 entries the range is
+**10.3-97.6**; the 10.3 minimum sits in the z=7.88 scenario, where the assumed density is highest.
+F53's addendum already carried the correct figure; the front pages did not.
+
+**Reproduce.** `docs/papers/to_verify/1805.07165_dipaolo_2019_urc_lsbg_iv.{pdf,md}`;
+`docs/papers/download_papers.sh`; `v0.3-prelim/code/channels_lsb_core.py`
+(`KITAZAWA_LSB_TABLE`, `KITAZAWA_SCENARIOS`, `sigma_required_all_scenarios`).
+Full reading: `docs/DATA_SOURCES.md` section 7.13.

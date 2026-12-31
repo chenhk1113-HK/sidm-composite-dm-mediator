@@ -119,6 +119,22 @@ for pair in "2605.05588|2605.05588_kitazawa_2026_lsb_cores.pdf" "2509.24270|2509
   fi
 done
 
+# --- 2026-12-31 (F54): the SOURCE paper for the five Kitazawa 2026 LSB galaxies ---
+# Di Paolo, Salucci & Erkurt 2019, MNRAS 490, 5451 (DOI 10.1093/mnras/stz2700).
+# Uncited KB read: it supplies the R_c values Kitazawa takes verbatim, and its
+# per-galaxy Burkert central densities rho_0 (Table G1) are what F54 compares against.
+# No SIDM content. Downloaded as v2 (28 pp, 7,425,942 bytes,
+# sha256 2347cbf1f63d4753a7772f6facfb3b9bf87c61cbce5b8dc591bd1b108eeb4173).
+for pair in "1805.07165v2|1805.07165_dipaolo_2019_urc_lsbg_iv.pdf"; do
+  url_id="${pair%%|*}"; out="${pair##*|}"
+  if [ -f "$out" ]; then
+    echo "  [skip] $out already exists"
+  else
+    curl -sL "https://arxiv.org/pdf/${url_id}" -o "$out"
+    echo "  Downloaded ${url_id} -> $out ($(stat -c%s "$out" 2>/dev/null || stat -f%z "$out") bytes)"
+  fi
+done
+
 # --- 2026-11-17 (option-4 intake from kaggle.docx): local DM density reference ---
 # Cited-candidate only. Gives a citable band for the uncited rho_sun = 0.4 GeV/cm^3
 # assumption in t196_v18_lz_event_rate.py:68 and dampe_cre_forward_model.py:105.

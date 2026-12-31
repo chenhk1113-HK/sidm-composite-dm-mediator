@@ -325,8 +325,10 @@ decision):
 - `v0.3-prelim/code/t13_v2_lsb_ablation.py` — dynesty ablation against T13_v2
 - `v0.3-prelim/code/t13_v2_12channel_2025_2026.py` — MODIFIED: seed pinned,
   results path made repo-relative, Channel 14 (LSB) added to the ladder
-- `tests/test_lsb_core_channel.py` — 27 tests, all passing (70 passing with the
-  neighbouring channel tests)
+- `v0.3-prelim/tests/test_lsb_core_channel.py` — 37 tests, all passing (70 passing with the
+  neighbouring channel tests). Corrected 2026-12-31: the path was wrong (the file moved into
+  `v0.3-prelim/tests/` so the release gate's pytest layer runs it) and the count was stale
+  (27 -> 32 -> 37 as `TestSigmaRequirementAllScenarios` added 5).
 - `v0.3-prelim/data/results/t13_v2_lsb_ablation_2026-11-13.json` (+ 2 replica
   seeds `..._replica_seed20261114.json`, `..._replica_seed20261115.json`)
 - `v0.3-prelim/data/results/t13_v2_12channel_2025_2026.json` — REGENERATED with
@@ -349,7 +351,7 @@ decision):
 | NGC 5963 halo-lifetime limit | **sigma_0 <~ 0.08** (Upsilon*=1.2), **0.05** (Upsilon*=1.0) | §4.3 | VERIFIED |
 | NGC 5963 observed core | r_c = **0.42–0.95 kpc**, rho_0 = **0.38–1.75 M_sun pc^-3** | Table 1 | VERIFIED |
 | NGC 5963 decompressed halo | c' = **15.6**, V_200' = **109 km/s** | Table 1 | VERIFIED |
-| Kitazawa 2026 catalogue | 5 LSBGs, rho_s = 1.8e6 M_sun kpc^-3, r_s = 3.9–13.0 kpc, nu_s = 38–128 km/s | arXiv:2605.05588 Table 1 | VERIFIED and independently corroborated by an NFW mass check (within 4%) |
+| Kitazawa 2026 catalogue | 5 LSBGs, rho_s = 1.8e6 M_sun kpc^-3, r_s = 3.9–13.0 kpc, nu_s = 38–128 km/s | arXiv:2605.05588 Table 1 | VERIFIED and independently corroborated by an NFW mass check. **Corrected 2026-12-31:** the check spans M(<R_c)/M_dyn = 0.9146–1.0373 over all 15 scenario×halo rows, so the worst deviation is **8.5%, not the "within 4%" this row previously claimed**. The 4% figure was never measured. **Also disclosed (F54):** rho_s is a proto-cluster assumption (paper eq. 20), not a per-galaxy measurement, while R_c is Di Paolo+ 2019's value verbatim — see arXiv:1805.07165 |
 | **Kitazawa 2026 printed t_core** | **DO NOT QUOTE** | Tables 2–7 | **FAILED CROSS-CHECK: recomputed values are ~10^3 larger than printed, on 30/30 entries (3 proto-cluster scenarios x 2 cross sections x 5 galaxies); ratios 952–1072** |
 
 ### Defect found this round — arXiv:2605.05588 timescales are internally inconsistent

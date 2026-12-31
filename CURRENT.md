@@ -250,14 +250,18 @@ ladder and one literature verdict. Full record: `docs/V19_2_F_REFERENCE_DATA_REG
   no journal reference, no erratum) is cited **as a cautionary audit only**. Its printed
   core-formation times are 10^3 smaller than its own equations produce — 30/30 entries across all
   six tables (ratios 952-1072) — while its catalogue passes an NFW mass check (M(<R_c)/M_dyn =
-  0.92-1.04, 15/15 rows), so the defect is the time column, not the halos. Recomputed, the same
-  halos need sigma/m >~ 24-82 cm^2/g to form their cores in 11-13 Gyr. Never cited as evidence for
-  sigma/m ~ 0.1 cm^2/g, nor as an exclusion of 1 cm^2/g. Audit code:
+  0.9146-1.0373 over all 15 scenario x halo rows, worst deviation 8.5%), so the defect is the time
+  column, not the halos. Recomputed, the same halos need sigma/m >~ 10.3-97.6 cm^2/g to form their
+  cores in 11-13 Gyr (24.5-81.7 in the z=2.45 scenario alone). Never cited as evidence for
+  sigma/m ~ 0.1 cm^2/g, nor as an exclusion of 1 cm^2/g. **F54 (2026-12-31):** its R_c column is
+  Di Paolo+ 2019's core radius verbatim while its rho_s is a proto-cluster assumption (paper eq. 20),
+  not a per-galaxy measurement. Audit code:
   `channels_lsb_core.kitazawa_unit_adjudication()`.
 * **HONEST LIMIT:** for the same halos at sigma/m = 1 cm^2/g, four published timing conventions
   give 0.3, 7, 270-900 and 2,300-13,800 Gyr. LSB data support an UPPER bound; they do not yet
   support a lower bound.
-* **Tests:** `v0.3-prelim/tests/test_lsb_core_channel.py`, 32 tests, moved into the gated test
+* **Tests:** `v0.3-prelim/tests/test_lsb_core_channel.py`, 37 tests (was 32 before the
+  three-scenario round added `TestSigmaRequirementAllScenarios`), moved into the gated test
   directory so the release gate's pytest layer runs them.
 
 ## Standing: `ReviewResponse-2026-11-11` — claim sync and a reproducibility contract (no VERSION change)

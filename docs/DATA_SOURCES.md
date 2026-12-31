@@ -1069,10 +1069,11 @@ cm/s, product → 1/s).
 
 **What it now shows.** With the conventions reconciled, forming these LSB cores within the adopted 11 Gyr
 lookback requires σ/m of **24.5-81.7 cm²/g** (formation), 207-691 (Yang) or 237-790 (collapse). The
-project's canonical σ/m₀ MAP is 0.055 cm²/g, about **446× below** the lowest requirement. The live LSB
-channel (`loglike_lsb_ngc5963_core`, carried by `t13_v2_12channel_2025_2026.py`) says σ/m must be **below**
-0.2 cm²/g. Those two statements contradict each other by roughly a factor of 100, so at least one input is
-wrong.
+project's canonical σ/m₀ MAP is 0.055 cm²/g, about **446× below** the lowest requirement — but that is
+the z=2.45 scenario alone. The live LSB channel (`loglike_lsb_ngc5963_core`, carried by
+`t13_v2_12channel_2025_2026.py`) says σ/m must be **below** 0.2 cm²/g. Those two statements contradict
+each other by roughly a factor of 100, so at least one input is wrong. **The addendum below extends the
+requirement to all three scenarios and corrects the overall figure to 186×; read 446× as z=2.45-scoped.**
 
 **The most likely culprit is visible in the data: all five halos carry the IDENTICAL scale density
 ρ_s = 1.8e6 M☉/kpc³.** They are not five independent measurements — they are one density with five scale
@@ -1131,6 +1132,68 @@ proto-clusters" rests on three densities, not fifteen independent measurements.
 0.05 cm²/g makes 15 of 15 entries fall below the live limit, so the guard fires as intended. Diagnostic
 only — the summary carries an explicit "NOT wired into any likelihood" note and no likelihood reads these
 functions.
+
+### 7.13 Kitazawa's R_c is Di Paolo+ 2019's core radius verbatim, but its ρ_s is not Di Paolo's density (2026-12-31, finding F54)
+
+**What was asked.** §7.12 closed by saying the measurement that would settle the LSB tension is
+"independent ρ_s determinations for these five galaxies, which is an observational task". This round
+went and looked for them.
+
+**The source paper was fetched and read end-to-end.** Di Paolo, Salucci & Erkurt 2019,
+MNRAS **490**, 5451–5477, DOI `10.1093/mnras/stz2700` (venue confirmed against the Crossref API, not
+memory; the arXiv export API returns no `journal_ref`). arXiv:1805.07165v2, 28 pages, 7,425,942 bytes,
+sha256 `2347cbf1f63d4753a7772f6facfb3b9bf87c61cbce5b8dc591bd1b108eeb4173`. KB entry:
+`docs/papers/to_verify/1805.07165_dipaolo_2019_urc_lsbg_iv.md`. A fetch line was added to
+`docs/papers/download_papers.sh` so a clone can reproduce it (PDFs are gitignored).
+
+**It gives a distinct density for each of the five galaxies.**
+
+| galaxy | R_c (kpc) | log ρ₀ (g/cm³) | ρ₀ (M☉/kpc³) |
+|---|---|---|---|
+| F561-1  | 25 | -25.15 | 1.046e6 |
+| F563-V1 | 14 | -25.30 | 7.405e5 |
+| F571-V1 | 21 | -24.83 | 2.185e6 |
+| F574-1  | 34 | -24.91 | 1.818e6 |
+| F574-2  | 33 | -25.57 | 3.977e5 |
+
+**Spread across the five: 5.50×.** Kitazawa uses one ρ_s per scenario, so his spread is 1.00×.
+
+**The substitution is visible in the numbers.** Kitazawa's `R_c` column is Di Paolo's `R_c`
+**verbatim** — 25, 14, 21, 34, 33, all five identical. His ρ_s is **not** Di Paolo's. He kept the
+measured radius and replaced the measured density with a cosmology-derived value from his own eq. (20),
+`ρ_s = A (1 + δ) ρ_m(z)`, with A = 100/10/5 and δ = 10/4/24. That substitution is precisely what made
+five galaxies look like one measurement, which is §7.12's structural point — now with a cause.
+
+**Alignment was verified, not assumed.** A first transcription of the PDF's split column blocks
+mis-aligned three rows and was discarded. The re-read table was checked on **all 59 rows** against the
+paper's own eq. (9), `Log R_c = 0.60 + 1.42 Log R_d`: zero rows out of tolerance, worst deviation
+**0.0376 dex**.
+
+**Two limits that travel with these numbers.**
+
+1. **ρ₀ is not ρ_s.** Di Paolo's ρ₀ is the **Burkert central density** — the profile's value at r = 0.
+   Kitazawa's ρ_s is the **NFW scale density**, whose profile diverges at r = 0. Different profiles,
+   different quantities. Converting one to the other needs a profile assumption, and Kitazawa's whole
+   calculation is NFW-based. **These are not drop-in replacements.**
+2. **ρ₀ is itself a denormalisation, not an individual fit.** The paper computes it from eqs. (6)+(11)+(12)
+   applied to each galaxy's measured R_d and V_opt, inheriting the coadded model of that galaxy's V_opt
+   bin. So each galaxy does not get its own independent fit.
+
+**Net: better numbers, not independent measurements.** No standing number changes.
+
+**Direction-of-tension check only (NOT a result).** Forcing ρ₀ into the σ/m requirement where ρ_s belongs
+is physically invalid, so it was run purely to test whether F53's direction survives the density
+assumption. It does: the requirement stays **108× to 3131×** above the live 0.2 cm²/g ceiling. That
+substitution is **not** recorded as a result and must not be quoted.
+
+**Also corrected this round, same five galaxies.** Di Paolo's Table B1 gives the per-galaxy rotation-curve
+source: F561-1, F563-V1, F571-V1 and F574-2 are de Blok, McGaugh & van der Hulst 1996 (MNRAS 283, 18),
+but **F574-1 is Swaters, Madore & Trewhella 2000** (ApJ 531, L107). The Kitazawa KB entry had attributed
+all five to de Blok 1996.
+
+**Reproduce.** `docs/papers/to_verify/1805.07165_dipaolo_2019_urc_lsbg_iv.pdf` and its `.md`;
+`docs/papers/download_papers.sh`; `v0.3-prelim/code/channels_lsb_core.py`
+(`KITAZAWA_LSB_TABLE`, `KITAZAWA_SCENARIOS`). Finding: `docs/INTEGRITY_FINDINGS_2026-11-04.md` F54.
 
 ---
 
