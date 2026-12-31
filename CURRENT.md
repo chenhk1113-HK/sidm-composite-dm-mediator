@@ -574,7 +574,11 @@ now asserts the v0.8 MAP (**383 GeV / 513 MeV / 0.74σ**), so this line, the doc
 joint galaxy-scale range **RE-ISSUED 2026-11-13 — the 0.06–0.68 cm²/g span is stale, see the re-issue note below**; the baryon-coupling ceiling < 3 × 10⁻¹¹; the v19.2-E A.2 5-param
 best fit at **5 of 8 channels PASS** (2 marginal, 1 fail) — a count over 8 velocity **slots** drawn from
 4 independent sources, 5 of them being velocity bins of a single Horigome+ 2025 dSph+UFD analysis (see
-`v0.3-prelim/code/T205_full_likelihood_published.py::OBS_PUBLISHED`); and the honest headline — the project has **not**
+`v0.3-prelim/code/T205_full_likelihood_published.py::OBS_PUBLISHED`); **grouped by source (finding F52,
+2026-12-31) those 4 sources are 3 independent published measurements plus 1 internal anchor — Horigome+
+2025 4 PASS / 1 MARGINAL, Randall+ 2008 1 MARGINAL, Lelli+ 2016 1 FAIL, and Cloud-9 v=28 1 PASS as this
+project's own model output (F21) rather than a measurement, so 1 of the 3 independent published
+measurements passes; the bins were not merged and the fit was not re-run (decision D6)**; and the honest headline — the project has **not**
 proven that dark matter self-interacts and has **not** derived a working particle model from first
 principles (the v19.2-F Phase 3 FAIL below stands).
 
