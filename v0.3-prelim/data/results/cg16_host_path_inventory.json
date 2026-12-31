@@ -390,6 +390,7 @@
       "v0.3-prelim/tests/test_t31_halo_mass.py",
       "v0.3-prelim/tests/test_t32_fermi.py",
       "v0.3-prelim/tests/test_t32_fermi_axis_and_mapping.py",
+      "v0.3-prelim/tests/test_t32_fermi_mcdaniel_proxy_null.py",
       "v0.3-prelim/tests/test_t32_real_likelihood.py",
       "v0.3-prelim/tests/test_t36_sashimi_config_matrix.py",
       "v0.3-prelim/tests/test_t37_beta_seg_robustness.py",
@@ -1211,6 +1212,10 @@
       },
       {
         "path": "v0.3-prelim/code/t32_fermi_dwarf_channel.py",
+        "host_path_lines": 1
+      },
+      {
+        "path": "v0.3-prelim/code/t32_fermi_mcdaniel_proxy_null.py",
         "host_path_lines": 1
       },
       {
@@ -2334,6 +2339,10 @@
         "host_path_lines": 1
       },
       {
+        "path": "v0.3-prelim/data/results/t32_fermi_mcdaniel_proxy_null.json",
+        "host_path_lines": 1
+      },
+      {
         "path": "v0.3-prelim/data/results/t38_dwarf_kiss_sidm_higher_N.json",
         "host_path_lines": 1
       },
@@ -2613,13 +2622,13 @@
     "other": []
   },
   "counts": {
-    "live_clean": 473,
+    "live_clean": 474,
     "live_prose_only": 5,
     "pinned_source": 3,
     "pinned_exception": 3,
-    "historical_frozen_code": 244,
+    "historical_frozen_code": 245,
     "docs_prose": 182,
-    "data_artifact": 87,
+    "data_artifact": 88,
     "other": 0
   },
   "patterns": [

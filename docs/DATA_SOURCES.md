@@ -865,6 +865,56 @@ in `docs/NEW_DATA_SWEEP_2026-11-03.md`.
 
 ---
 
+### 7.9 McDaniel-grid blank-field null — built as a PROXY, and what it shows (2026-12-31)
+
+`v0.3-prelim/code/t32_fermi_mcdaniel_proxy_null.py` → `v0.3-prelim/data/results/t32_fermi_mcdaniel_proxy_null.json`
+(seed `20261231`, 5000 resamples, bb, McDaniel J-prior). Regression lock:
+`v0.3-prelim/tests/test_t32_fermi_mcdaniel_proxy_null.py` (14 tests).
+
+**Why a proxy at all.** The look-elsewhere correction in §7.6 was computed on the **Circiello 2026**
+grid (50 templates) — the only deposit that ships `BlankFields.tar.gz`. The SIDM-side Fermi channel
+(`t32_real_likelihood.loglike_fermi_real`) reads the **McDaniel 2024** grid (55 dwarfs), which has no
+blank-field archive. So the corrected p-value does not transfer, and `FERMI_ALLOW_SIGNAL_PREFERENCE`
+stays `False`. This script builds the only null the data allow: each McDaniel dwarf is paired with the
+blank-field profiles of its sky-position-matched Circiello template.
+
+**Match map.** All 50 Circiello templates match a McDaniel dwarf (separation 0.0000°, |Δlog₁₀J| < 0.01).
+Matching is by sky position, not name — the two deposits spell the same dwarfs differently
+(`Coma_Berenices` vs `Berenices`, roman vs arabic numerals), and a name-only match silently loses real
+pairs. Five McDaniel dwarfs have no blank-field template: `Hydra_2`, `Sculptor`, `Segue_2`,
+`Triangulum_2`, `Tucana_3`.
+
+**Results (bb).**
+
+| block | observed TS | peak mass | p | CP95 | σ |
+|---|---:|---:|---:|---|---:|
+| validation — Circiello observed, Circiello null | 17.1976 | 180.47 GeV | 0.0022 | [0.00109, 0.00368] | 2.85 |
+| matched baseline — same construction, second RNG block | 17.1976 | 180.47 GeV | 0.0014 | [0.00055, 0.00262] | 2.99 |
+| **proxy — McDaniel observed, Circiello null** | 14.9377 | **8.38 GeV** | 0.0028 | [0.00152, 0.00444] | 2.77 |
+
+The validation block reproduces the accepted §7.6 Inclusive_bb p (0.0016, CP95 [0.00068, 0.00289]) inside
+its interval, so the machinery measures what it claims to. **But read the first two rows together: at a
+FIXED observed TS, p moves 0.0014 → 0.0022 between RNG blocks.** The margin to any threshold is not
+comfortable, and a single p-value quoted without its interval overstates what 5000 resamples can resolve.
+
+**Why it cannot certify.** Over the 50 matched dwarfs the two analyses share **no identical profile**:
+median max|ΔTS| = 28.19, max 86.29, median cell correlation 0.9355, median ratio McD-max/Circ-max 0.949.
+A null built from one analysis cannot certify another whose per-dwarf TS differs by more than the
+aggregate TS being tested.
+
+**New robustness finding — the channel's headline peak is not stable.** Dropping the five dwarfs that
+have no blank-field template moves the McDaniel aggregate peak from **142.51 GeV (TS 13.78, all 55)** to
+**8.38 GeV (TS 14.94, the 50 matched)** — a 17× mass shift with a *higher* TS. This is independent
+support for retiring the `m_χ = 142.5 GeV` canonical row (see `docs/DARK_SECTOR_LAGRANGIAN.md` §6).
+
+**Not a σ/m constraint, and not a licence.** These are annihilation-plane (m_χ, ⟨σv⟩) profiles.
+Converting to σ/m needs the project's declared α bridge, which is circular by construction
+(√(⟨σv⟩_peak/α) returns the anchor) and is wired into no standing fit — the canonical T205 8-channel
+likelihood has no Fermi term, and the t41 v0.8 map's Fermi term calls the deprecated Gaussian proxy and
+returns exactly 0.0 at both its MAP and its median.
+
+---
+
 ## Citation hygiene notes
 
 When extending this work, please verify any citation against the original

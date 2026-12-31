@@ -1,13 +1,13 @@
 {
   "generated_by": "scripts/seed_interval_audit.py",
-  "generated_at": "2026-12-30T18:59:01+00:00",
+  "generated_at": "2026-12-31T03:58:03+00:00",
   "conduct_date": "2026-11-11",
   "counts": {
-    "total": 520,
-    "stochastic": 195,
-    "seed": 19,
-    "interval": 155,
-    "both": 17,
+    "total": 521,
+    "stochastic": 196,
+    "seed": 20,
+    "interval": 156,
+    "both": 18,
     "legacy_gap": 178,
     "forward_violation": 0,
     "allowlisted_nonresult": 2,
@@ -15,7 +15,7 @@
     "corrupt_allowlisted": 1,
     "date_from_artifact": 91,
     "date_from_git": 426,
-    "date_from_mtime": 3
+    "date_from_mtime": 4
   },
   "forward_rule_violations": [],
   "corrupt_artifacts": [
@@ -814,6 +814,13 @@
       "interval": false,
       "run_date": "2026-08-14",
       "date_basis": "git commit date"
+    },
+    {
+      "file": "t32_fermi_mcdaniel_proxy_null.json",
+      "seed": true,
+      "interval": true,
+      "run_date": "2026-12-31",
+      "date_basis": "filesystem mtime (weak evidence)"
     },
     {
       "file": "t32_wayfinding_stream_member_fit.json",
