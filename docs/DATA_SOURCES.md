@@ -915,6 +915,66 @@ returns exactly 0.0 at both its MAP and its median.
 
 ---
 
+### 7.10 What the Fermi annihilation data actually says about the SIDM model (2026-12-31)
+
+Findings F50 and F51. All numbers below were produced by probes against the repo's own modules and
+constants, not recalled.
+
+**The two observables are different physics.** Fermi measures the thermally averaged annihilation
+cross-section ⟨σv⟩ (cm³/s) and m_χ in the annihilation plane. The SIDM channels measure σ/m (cm²/g) at
+halo velocities. Bounce has no kinematic threshold; annihilation requires each product to be no heavier
+than m_χ — `t39_tier3_epsilon_alpha_joint_fit.sigma_v_from_dark_photon` enforces this and returns a
+1e-30 floor when m_A' ≥ 2m_χ. At equal coupling, bounce is the more likely process by ~1/v_rel:
+at ⟨σv⟩ = 1e-26 cm³/s and σ/m = 1 cm²/g (m_χ = 100 GeV), σ_scatter/σ_annihilate = 1.8e10 at 10 km/s
+and 1.8e11 at 100 km/s. Per particle in a dwarf core (n ~ 1e-2 cm⁻³, v ~ 15 km/s, σ/m = 1): one bounce
+every ~1.2e10 yr, one annihilation every ~3.2e20 yr.
+
+**The contact-limit single-coupling relation.** One mediator and one coupling ties the two with no free
+parameter: ⟨σv⟩ = 4 m_χ (σ/m), with 1 cm²/g = 4579 GeV⁻³ and 1 GeV⁻² = 1.1674e-17 cm³/s.
+
+| σ/m (cm²/g) | m_χ (GeV) | implied ⟨σv⟩ (cm³/s) | vs Fermi ceiling 1e-22 |
+|---:|---:|---:|---|
+| 0.0265 | 50 | 2.833e-13 | +9.5 dex |
+| 0.0265 | 142.51 | 8.075e-13 | +9.9 dex |
+| 0.1 | 50 | 1.069e-12 | +10.0 dex |
+| 0.1 | 142.51 | 3.047e-12 | +10.5 dex |
+| 0.1 | 461.15 | 9.860e-12 | +11.0 dex |
+| 0.2265 | 142.51 | 6.902e-12 | +10.8 dex |
+| 1.0 | 142.51 | 3.047e-11 | +11.5 dex |
+
+**Inverted** — the σ/m a Fermi limit would allow under the same reading:
+
+| m_χ (GeV) | limit 1e-26 cm³/s | limit 1e-22 cm³/s | vs our canonical 0.1 |
+|---:|---:|---:|---|
+| 50 | ≤ 9.354e-16 | ≤ 9.354e-12 | 14.0 decades below |
+| 142.51 | ≤ 3.282e-16 | ≤ 3.282e-12 | 14.5 decades below |
+| 461.15 | ≤ 1.014e-16 | ≤ 1.014e-12 | 15.0 decades below |
+
+**Why the model is not excluded.** Paper §10.3: "The two-mediator framework decouples annihilation from
+self-scattering." With two mediators the coupling that sets the bounce and the coupling that sets the
+destruction are separate, and the relation above does not apply. That decoupling — not a numerical
+margin — is what keeps the model alive against Fermi. The single-coupling reading is already ruled out
+by the §10 no-go theorems (T184).
+
+**F51 — the α bridge is not the contact relation.** The codebase mapping is ⟨σv⟩ = α(σ/m)² with
+α = 1.366e-24 cm³/s per (cm²/g)²: quadratic in σ/m, independent of m_χ. The contact relation is linear
+in σ/m and proportional to m_χ. At the declared anchor (σ/m = 0.1 cm²/g, m_χ = 142.51 GeV) they differ
+by **14.4 decades** (1.366e-26 vs 3.047e-12 cm³/s). The bridge must not be described as the contact limit
+with a declared constant. It remains a declared stand-in and is wired into no standing fit.
+
+**F50 — the retired "3 dex safety margin".** `docs/DARK_SECTOR_LAGRANGIAN.md` §6 claimed the mediator is
+invisible to gamma-ray constraints with a "3 dex safety margin". The audit above puts the canonical σ/m
+10.0–11.0 decades ABOVE the band ceiling, so the direction of the margin was wrong. Sentence rewritten
+in place; the corrected framing names the decoupling as the reason the model survives.
+
+**Not complementary, independent.** Because the model decouples the two, Fermi constrains the
+annihilation portal at fixed m_χ and carries no σ/m information; the eight halo channels constrain
+σ/m(v) at v = 3–500 km/s and predict nothing Fermi sees. The cost is falsifiability: a model where two
+measurements constrain the same parameter would be stronger science, and that model is the one the
+no-go theorems already exclude.
+
+---
+
 ## Citation hygiene notes
 
 When extending this work, please verify any citation against the original

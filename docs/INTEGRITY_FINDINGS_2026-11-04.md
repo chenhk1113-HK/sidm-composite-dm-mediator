@@ -2430,3 +2430,67 @@ out to git about 150 times — one `git cat-file --batch-check` call resolves ev
 `git cat-file tag` per annotated tag — and runs in 12 s standalone. A batch output whose line count disagrees with its
 input falls back to one call per token rather than guessing the pairing, because a silently mis-paired census is the
 defect this file exists to catch.
+
+---
+
+## F50 — the "3 dex safety margin" from gamma-ray constraints has the wrong sign (FOUND 2026-12-31, REPAIRED)
+
+**Claim in the doc.** `docs/DARK_SECTOR_LAGRANGIAN.md` §6 "Key takeaway" stated the SIDM mediator is
+"essentially invisible to direct-detection and gamma-ray constraints (72 dex and 3 dex safety margins
+respectively)", and called that the headline finding of the project.
+
+**What was measured.** The single-coupling contact-limit relation ties the two observables with no free
+parameter: `<sigma v> = 4 m_chi (sigma/m)`, with 1 cm^2/g = 4579 GeV^-3 and 1 GeV^-2 = 1.1674e-17 cm^3/s.
+Evaluated at the canonical `sigma/m = 0.1 cm^2/g`:
+
+| m_chi (GeV) | implied <sigma v> (cm^3/s) | vs the analysed Fermi band ceiling 1e-22 |
+|---:|---:|---|
+| 50 | 1.069e-12 | +10.0 dex |
+| 142.51 | 3.047e-12 | +10.5 dex |
+| 461.15 | 9.860e-12 | +11.0 dex |
+
+Inverted, a Fermi limit of 1e-26 cm^3/s would allow only `sigma/m <= 9.354e-16` (50 GeV),
+`3.282e-16` (142.51 GeV) and `1.014e-16 cm^2/g` (461.15 GeV) — 14.0 to 15.0 decades BELOW the canonical
+value. The margin therefore runs the opposite way to the sentence: the canonical cross-section is ten
+decades OUTSIDE the band, not three decades inside it.
+
+**Why the model is not excluded anyway.** Paper §10.3 states that "the two-mediator framework decouples
+annihilation from self-scattering". With two mediators the coupling that sets the bounce and the coupling
+that sets the destruction are separate, so the relation above does not apply. The decoupling — not a
+numerical margin — is what keeps the model alive against Fermi. The single-coupling reading is already
+ruled out by the §10 no-go theorems (T184).
+
+**Repair.** The sentence was rewritten in place: the 72 dex direct-detection margin is retained, the
+gamma-ray half is retired, and the corrected framing names the decoupling as the reason the model
+survives. No physics number changed; no fit was re-run.
+
+**Numbers and provenance.** `docs/DATA_SOURCES.md` §7.10 carries the full table, the inversion, and the
+rate comparison. Every value was produced by a probe against the repo's own constants, not recalled.
+
+---
+
+## F51 — the declared-alpha bridge is not the contact-limit relation (FOUND 2026-12-31, DISCLOSED)
+
+**What the code does.** `t32_fermi_dwarf_channel.py` maps the SIDM cross-section to the annihilation
+proxy with `<sigma v> = FERMI_ALPHA_CM3_PER_S * (sigma/m)^2`, alpha = 1.366e-24 cm^3/s per (cm^2/g)^2,
+calibrated so the anchor `sigma/m = 0.1 cm^2/g` reproduces the profile peak 1.366e-26 cm^3/s.
+
+**What the physics relation is.** In the contact limit with ONE mediator and ONE coupling the two
+observables are tied with no free parameter: `<sigma v> = 4 m_chi (sigma/m)`.
+
+**The defect.** The two have different functional forms. The codebase mapping is QUADRATIC in sigma/m
+and INDEPENDENT of m_chi. The contact relation is LINEAR in sigma/m and PROPORTIONAL to m_chi. At the
+declared anchor (`sigma/m = 0.1 cm^2/g`, `m_chi = 142.51 GeV`) they disagree by **14.4 decades**:
+1.366e-26 cm^3/s (bridge) against 3.047e-12 cm^3/s (contact). So the alpha mapping cannot be described
+as "the contact limit with a declared constant" — it has the wrong scaling in both sigma/m and m_chi.
+
+**Not repaired, and why.** Repairing it would mean either wiring the contact relation into a fit — which
+would exclude the canonical sigma/m by 14-15 decades, see F50 — or leaving the bridge unwired, which is
+the state it is already in. The bridge is a declared stand-in, not a prediction, and it is called by no
+likelihood that feeds a standing number: the canonical T205 8-channel likelihood has zero Fermi terms,
+and the t41 v0.8 map's Fermi term calls the deprecated Gaussian proxy and returns exactly 0.0 at both its
+MAP and its median. So the honest action is disclosure, not a silent rewrite.
+
+**Scope of the finding.** This is a description defect, not a numerical one. Nothing in the repo computes
+a wrong number from the bridge; the risk is a reader taking the bridge for a physical prediction.
+`docs/DARK_SECTOR_LAGRANGIAN.md` §5.4 now carries the comparison.

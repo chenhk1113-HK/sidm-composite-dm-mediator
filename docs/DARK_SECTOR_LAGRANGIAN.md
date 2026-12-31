@@ -307,6 +307,14 @@ $$
 $$
 where $(\sigma/m)_{\rm at\,v}$ is the SIDM cross-section at $v = 100\,{\rm km/s}$. Again, the $\alpha$ absorbs the geometric factors. The units are $\alpha \in {\rm cm}^3/{\rm s}$ (see §4.3 #5 — the dimensional caveat).
 
+**The declared-$\alpha$ mapping is NOT the contact-limit relation (added 2026-12-31, finding F51).** In the contact limit with one mediator and one coupling the two observables are tied with no free parameter:
+
+$$\langle\sigma v\rangle = 4\,m_\chi\,(\sigma/m) \qquad\text{(contact limit, single coupling)}$$
+
+That is **linear** in $\sigma/m$ and **proportional** to $m_\chi$. The codebase mapping $\langle\sigma v\rangle = \alpha(\sigma/m)^2$ is **quadratic** in $\sigma/m$ and **independent** of $m_\chi$. At the declared anchor $(\sigma/m)=0.1\,{\rm cm^2/g}$, $m_\chi=142.51\,{\rm GeV}$ the two disagree by **14.4 decades** ($1.366\times10^{-26}$ vs $3.047\times10^{-12}\,{\rm cm^3/s}$). So the $\alpha$ mapping must not be described as "the contact limit with a declared constant" — it has the wrong scaling in both $\sigma/m$ and $m_\chi$, and it remains a declared stand-in wired into no standing fit.
+
+Under the single-coupling reading the canonical $\sigma/m = 0.1\,{\rm cm^2/g}$ implies $\langle\sigma v\rangle = 1.07\times10^{-12}$ ($m_\chi=50$), $3.05\times10^{-12}$ ($142.51$) and $9.86\times10^{-12}\,{\rm cm^3/s}$ ($461.15$) — **10.0 to 11.0 decades above** the analysed Fermi band ceiling of $10^{-22}\,{\rm cm^3/s}$. Inverted, a Fermi limit of $10^{-26}\,{\rm cm^3/s}$ would allow only $\sigma/m \le 9.35\times10^{-16}$, $3.28\times10^{-16}$ and $1.01\times10^{-16}\,{\rm cm^2/g}$ — 14.0 to 15.0 decades below the canonical value. The model is not excluded because the two-mediator framework (§10.3) decouples annihilation from self-scattering; under the one-mediator reading it would be, and that reading is already ruled out by the §10 no-go theorems. Full numbers: `docs/DATA_SOURCES.md` §7.10.
+
 ### 5.5 Mediator-mass ↔ velocity-index connection (T40, T41)
 
 The Yukawa velocity index $a$ is **derived** from $(m_\phi, m_\chi, g_\chi)$:
@@ -333,7 +341,7 @@ These are the canonical numerical values from the most recent joint-fit runs (D1
 | $\sigma_{\rm SI}$ | $\sim 2\times 10^{-18}\,{\rm cm}^2$ (mediator-portal at $m_\chi = 40$ GeV) | T30 HEPData 155182 | 72 dex below LZ limit — **mediator decoupled from SM** |
 | $\Lambda_{\rm dark}$ | $\sim 1$ GeV (phenomenological) | T53 | NOT from lattice (see §7.2, G14) |
 
-**Key takeaway:** the canonical values say the SIDM mediator is **essentially invisible to direct-detection and gamma-ray constraints** (72 dex and 3 dex safety margins respectively). This is the headline finding of the project — the composite SIDM model survives these constraints by **decoupling** the mediator from the Standard Model, NOT by some clever cancellation.
+**Key takeaway:** the canonical values say the SIDM mediator is **essentially invisible to direct detection** (72 dex below the LZ limit). The gamma-ray half of the old sentence is **retired (2026-12-31, finding F50)**: it claimed a "3 dex safety margin" from gamma-ray constraints, but the single-coupling contact-limit audit puts the canonical σ/m **10.0–11.0 decades ABOVE** the analysed Fermi band ceiling, not three decades inside it — see §5.4 and `docs/DATA_SOURCES.md` §7.10. The model survives the gamma-ray constraint by **decoupling annihilation from self-scattering** (two-mediator framework, paper §10.3), NOT by a numerical margin and NOT by some clever cancellation. Under the one-mediator reading, where the two are the same parameter, Fermi would exclude the canonical σ/m by 14–15 decades; that reading is already ruled out by the §10 no-go theorems.
 
 ---
 
