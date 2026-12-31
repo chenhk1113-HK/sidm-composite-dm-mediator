@@ -361,7 +361,12 @@ def main() -> int:
     limits = [
         "not a sigma/m constraint: these are annihilation-plane (m_chi, sigma_v) profiles; converting to "
         "sigma/m requires the project's mediator model (alpha), which is a separate audit item",
-        "no look-elsewhere / trials-factor correction reproduced (needs BlankFields.tar.gz, deliberately not downloaded)",
+        "look-elsewhere / trials-factor correction is NOT reproduced for THIS refit's own grid: "
+        "BlankFields.tar.gz was downloaded on 2026-12-30 and the independent-pairing correction "
+        "WAS run, but on this paper's 50-template Circiello grid only "
+        "(t32_fermi_blankfield_independent_pairing.json). The McDaniel 2024 grid the T32 SIDM "
+        "channel reads has no blank-field archive, and the two grids are not the same analysis "
+        "(47 shared dwarfs, 0 identical profiles, median max|dTS| 27.2)",
         "no re-run of the canonical joint fits; no canonical artifact overwritten",
     ]
     result["not_done"] = limits

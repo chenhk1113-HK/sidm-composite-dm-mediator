@@ -151,8 +151,13 @@ def main() -> int:
         },
         "single_coupling_bridge_audit": bridge,
         "not_established": [
-            "Global / look-elsewhere significance: the blank-field null set (BlankFields.tar.gz, "
-            "10.28 GB) was deliberately not downloaded, so only LOCAL TS values are reproduced.",
+            "Global / look-elsewhere significance on THIS (McDaniel 2024, 55-dwarf) grid: "
+            "the blank-field null set (BlankFields.tar.gz, 10.28 GB) was downloaded on "
+            "2026-12-30 and the correction IS reproduced, but only on the CIRCIELLO 2026 "
+            "grid (50 templates, the only deposit that ships blank fields) -- see "
+            "t32_fermi_blankfield_independent_pairing.json. The two grids are not the same "
+            "analysis (47 shared dwarfs, 0 identical profiles, median max|dTS| 27.2), so "
+            "that p-value does not transfer to this grid.",
             "The single-coupling contact bridge is an ORDER-OF-MAGNITUDE audit of how far the "
             "annihilation channel sits from the direct-detection portal, not a prediction; the "
             "coupling it implies is non-perturbative for m_phi above a few GeV.",

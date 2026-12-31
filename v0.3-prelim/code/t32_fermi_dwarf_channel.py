@@ -178,13 +178,31 @@ _MAP_STATUS = {"inside_band": 0, "below_band": 0, "above_band": 0,
                "preference_capped": 0, "last_sigma_v_cm3_s": None,
                "alpha_cm3_per_s": FERMI_ALPHA_CM3_PER_S}
 
-# The combined dSph excess is a ~1.6-2.5 sigma LOCAL effect and this project
-# has NOT reproduced the look-elsewhere / blank-field trials correction (that
-# needs the 10.28 GB BlankFields archive, deliberately not downloaded).  So by
-# default the channel is used as an UPPER LIMIT only: a positive TS (the survey
-# mildly "liking" a signal) is capped to exactly 0.0 and never rewards a point
-# in the SIDM prior.  Set True only when a look-elsewhere-corrected profile is
-# available and its significance is stated alongside.
+# WHY THE CHANNEL IS STILL AN UPPER LIMIT ONLY (updated 2026-12-31).
+#
+# The blank-field look-elsewhere correction this comment used to say was
+# missing has since been REPRODUCED: the 10.28 GB BlankFields.tar.gz archive
+# was downloaded (MD5 6642942a0909a0e53bc72332512b3c2b, figshare file
+# 64606017) and the independent-pairing null was run at seed 20261230 with
+# 5000 resamples.  Result:
+# v0.3-prelim/data/results/t32_fermi_blankfield_independent_pairing.json
+#   Inclusive (50 templates) bb : TS 17.20, p = 0.0016, 2.95 sigma
+#   Inclusive (50 templates) tau: TS 16.27, p = 0.0022, 2.85 sigma
+#   Benchmark (42)              bb : p = 0.048, 1.67 sigma
+#   Measured  (30)              bb : p = 0.248, 0.68 sigma
+#
+# That correction does NOT license lifting the cap here, for one reason: it
+# was computed on the CIRCIELLO 2026 grid (50 templates, the only deposit
+# that ships blank fields), while the likelihood this channel calls reads the
+# MCDANIEL 2024 grid (55 dwarfs, no blank-field archive).  The two deposits
+# are NOT the same analysis -- measured 2026-12-31 over the 47 shared dwarfs:
+# 0 identical profiles, median max|dTS| = 27.2, median cell correlation 0.935.
+# A null built from one analysis cannot certify the other.
+#
+# So the cap stays: a positive TS (the survey mildly "liking" a signal) is
+# capped to exactly 0.0 and never rewards a point in the SIDM prior.  Set True
+# only when a blank-field null exists for THIS grid and its significance is
+# stated alongside.
 FERMI_ALLOW_SIGNAL_PREFERENCE = False
 
 

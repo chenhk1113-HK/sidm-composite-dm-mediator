@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generated_utc": "2026-12-29T16:57:28Z",
+    "generated_utc": "2026-12-31T03:28:29Z",
     "generator": "v0.3-prelim/code/t32_fermi_axis_correction.py",
     "kind": "deterministic grid re-derivation; no sampler, no seed, no bootstrap",
     "regression_tests": [
@@ -192,7 +192,7 @@
     }
   },
   "not_established": [
-    "Global / look-elsewhere significance: the blank-field null set (BlankFields.tar.gz, 10.28 GB) was deliberately not downloaded, so only LOCAL TS values are reproduced.",
+    "Global / look-elsewhere significance on THIS (McDaniel 2024, 55-dwarf) grid: the blank-field null set (BlankFields.tar.gz, 10.28 GB) was downloaded on 2026-12-30 and the correction IS reproduced, but only on the CIRCIELLO 2026 grid (50 templates, the only deposit that ships blank fields) -- see t32_fermi_blankfield_independent_pairing.json. The two grids are not the same analysis (47 shared dwarfs, 0 identical profiles, median max|dTS| 27.2), so that p-value does not transfer to this grid.",
     "The single-coupling contact bridge is an ORDER-OF-MAGNITUDE audit of how far the annihilation channel sits from the direct-detection portal, not a prediction; the coupling it implies is non-perturbative for m_phi above a few GeV.",
     "The Fermi channel constrains the mediator mass through the annihilation channel; it is NOT a direct sigma/m constraint, and the anchor-calibrated alpha must not be read as a measurement.",
     "Whether the corrected 142.51 GeV cell changes other canonical conclusions has not been re-derived here; this file records the axis, the peaks and the mapping only."
