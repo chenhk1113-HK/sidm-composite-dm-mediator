@@ -2494,3 +2494,48 @@ MAP and its median. So the honest action is disclosure, not a silent rewrite.
 **Scope of the finding.** This is a description defect, not a numerical one. Nothing in the repo computes
 a wrong number from the bridge; the risk is a reader taking the bridge for a physical prediction.
 `docs/DARK_SECTOR_LAGRANGIAN.md` §5.4 now carries the comparison.
+
+---
+
+## F52 — the "5 of 8 pass" headline counts slots, not independent measurements (FOUND 2026-12-31, MEASURED, DISCLOSED)
+
+**Owner decision 2026-12-31: "look into it".** This is an audit. The canonical fit is NOT re-run and NOT
+changed: `T205_full_likelihood_published.channel_independence_summary()` records
+`refit_status: "NOT refitted - merging the bins would change the canonical fit (owner declined)"`, and
+that decision stands.
+
+**What was measured.** `INDEPENDENT_SOURCE_OF_SLOT` (decision D6, 2026-11-07) maps each velocity slot to
+its source. Calling the repo's own `channel_independence_summary()` returns: 8 velocity slots, 4 distinct
+sources, **3 independent external sources**, 1 internal slot. Grouped, with verdicts at the canonical
+v19.2-E A.2 fit:
+
+| source | slots | verdicts | kind |
+|---|---|---|---|
+| Horigome+ 2025 (one combined dSph+UFD analysis, Table II) | UFD v=3, v=5, v=7, v=10, dSph v=15 | 4 PASS / 1 MARGINAL | external measurement |
+| INTERNAL model output (F21) | Cloud-9 v=28 | 1 PASS | NOT a measurement |
+| Lelli+ 2016 (SPARC) | SPARC v=100 | 1 FAIL | external measurement |
+| Randall+ 2008 (Bullet Cluster) | Cluster v=500 | 1 MARGINAL | external measurement |
+
+**The inflation.** The headline string is "8 constrained channel slots, published-sigma_unc likelihood:
+5 PASS / 2 MARGINAL / 1 FAIL". Counted by independent source it is **1 of 3 independent published
+measurements passes** (Horigome+ 2025), 1 is marginal (Randall+ 2008), 1 fails (Lelli+ 2016 SPARC); the
+one remaining PASS is the Cloud-9 slot, which is this project's own model output (F21), not published
+data. Four of the five PASS slots are four velocity bins of a single analysis, and the fifth is an
+internal anchor. The code comment already says it: "the five bins share their systematics and are ONE
+independent source here".
+
+**Why it is disclosed and not repaired.** Merging the bins would change the canonical fit, and the owner
+declined that when D6 was taken. Nothing here is a wrong number — the slot count is correct, the verdicts
+are correct, and the grouping has been declared in code since 2026-11-07. The defect is presentational:
+the headline count invites a reader to infer eight independent checks. The honest repair is to state the
+grouped reading next to the headline, which `docs/DATA_SOURCES.md` §7.11 now does.
+
+**What this does NOT say.** It does not say the model fails. The Horigome source does pass, and passing
+at four of its five velocity bins is a real result. It changes no fitted parameter, no channel verdict,
+and not the canonical count string. It says the number of independent confirmations is smaller than the
+slot count suggests.
+
+**Also recorded this round (owner decision 2026-12-31, "appendix"):** the declared-alpha annihilation
+bridge was moved out of the §6 canonical-values table in `docs/DARK_SECTOR_LAGRANGIAN.md` into a new
+**Appendix A**, so it is no longer read as a canonical parameter. The mapping, its constant and its code
+path are unchanged; only its position changed. See F51 for why it is not a physical relation.

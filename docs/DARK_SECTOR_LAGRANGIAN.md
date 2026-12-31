@@ -337,7 +337,7 @@ These are the canonical numerical values from the most recent joint-fit runs (D1
 | $m_\phi$ | unconstrained by current data | `t41_mediator_mass_joint_fit.py` | See §7.1 |
 | $g_\chi$ | unconstrained by current data | T41 | Free parameter, weakly constrained by SIDM-bumpy |
 | $\varepsilon$ | $\sim 10^{-54}$ (T39 fit, decoupled) | T39 line 7 | Must be tiny to satisfy LZ |
-| $\alpha$ | declared stand-in $1.366\times 10^{-24}\,{\rm cm^3/s}$ (T32 mapping) | `t32_fermi_dwarf_channel.py` | Not a prediction. $\langle\sigma v\rangle=\alpha\,(\sigma/m)^2$ with $\alpha$ calibrated so the anchor $(\sigma/m)_0=0.1\,{\rm cm^2/g}$ reproduces the profile peak; the Fermi dSph result constrains the **annihilation** channel, not $\sigma/m$ directly. The old "$\alpha\sim10^{-15}$, must be tiny to satisfy Fermi" line was a mapping artifact — see §6 of `docs/DATA_SOURCES.md` and `v0.3-prelim/data/results/t32_fermi_axis_correction.json` |
+| $\alpha$ | **moved to Appendix A (owner decision 2026-12-31)** — not a canonical value | `t32_fermi_dwarf_channel.py` | The declared stand-in that maps the SIDM cross-section to the annihilation proxy. It is not a prediction, it is not the contact-limit relation (see §5.4 and finding F51), and it is wired into no standing fit. Retired from the canonical-values table so it is not read as a measured parameter; the full statement is in **Appendix A** |
 | $\sigma_{\rm SI}$ | $\sim 2\times 10^{-18}\,{\rm cm}^2$ (mediator-portal at $m_\chi = 40$ GeV) | T30 HEPData 155182 | 72 dex below LZ limit — **mediator decoupled from SM** |
 | $\Lambda_{\rm dark}$ | $\sim 1$ GeV (phenomenological) | T53 | NOT from lattice (see §7.2, G14) |
 
@@ -467,3 +467,46 @@ Switching to Benchmark C requires:
 3. Re-deriving $\sigma_T(v)$ for the composite $\rho_d$ mediator with form-factor suppression.
 
 This is deferred to v0.5+ and should not be attempted in v0.3-prelim.
+
+---
+
+## Appendix A — the declared-$\alpha$ annihilation bridge (owner decision 2026-12-31: appendix, not headline)
+
+**Why this is an appendix.** The mapping below was listed in the §6 canonical-values table as
+$\alpha = 1.366\times10^{-24}\,{\rm cm^3/s}$. It is a **declared stand-in**, not a measured parameter and
+not a prediction, and the owner moved it here so it is not read as a canonical value. Nothing about the
+physics changed: the mapping, its constant, and its code path are identical to what they were.
+
+**What it is.** `t32_fermi_dwarf_channel.py` maps the SIDM cross-section to the annihilation proxy with
+
+$$\langle\sigma v\rangle = \alpha \times (\sigma/m)_{\rm at\,v}^2, \qquad \alpha = \frac{\langle\sigma v\rangle_{\rm anchor}}{(\sigma/m)_{\rm anchor}^2} = \frac{1.366\times10^{-26}}{(0.1)^2}\;{\rm cm^3/s\ per\ (cm^2/g)^2}$$
+
+evaluated at $v = 100\,{\rm km/s}$, so the project's fiducial anchor $\sigma/m = 0.1\,{\rm cm^2/g}$
+reproduces the profile peak $1.366\times10^{-26}\,{\rm cm^3/s}$. **The constant was calibrated backwards**
+— chosen so the two line up, not derived from the UV model.
+
+**It is not the contact-limit relation (finding F51).** With one mediator and one coupling the two
+observables are tied with no free parameter, $\langle\sigma v\rangle = 4 m_\chi (\sigma/m)$, which is
+*linear* in $\sigma/m$ and *proportional* to $m_\chi$. The mapping above is *quadratic* in $\sigma/m$
+and *independent* of $m_\chi$. At the declared anchor they disagree by **14.4 decades**
+($1.366\times10^{-26}$ vs $3.047\times10^{-12}\,{\rm cm^3/s}$). See §5.4.
+
+**It constrains the annihilation portal, not $\sigma/m$.** The Fermi dSph result is a statement about
+$(m_\chi, \langle\sigma v\rangle)$ in the annihilation plane. The eight halo channels constrain
+$\sigma/m(v)$ at $v = 3$–$500\,{\rm km/s}$. Under the two-mediator framework (paper §10.3) these are
+separate knobs, so neither predicts the other.
+
+**It is wired into no standing fit.** `loglike_fermi_sidm` is called only by t32's own `main()`, the
+Circiello refit, the axis correction, the exposure audit, one t39 docstring line, and the tests. The
+canonical T205 8-channel likelihood has zero Fermi terms, and the t41 v0.8 map's Fermi term calls the
+deprecated Gaussian proxy and returns exactly 0.0 at both its MAP and its median.
+
+**What the old text said, kept for the record.** The row previously read "declared stand-in
+$1.366\times10^{-24}\,{\rm cm^3/s}$ (T32 mapping)" with the note that the older
+"$\alpha\sim10^{-15}$, must be tiny to satisfy Fermi" line was a mapping artifact. Both statements
+remain true; the row simply no longer sits among the canonical values.
+
+**Records.** `docs/DATA_SOURCES.md` §7.2 (the mapping fix), §7.10 (what the Fermi data actually says
+about the model); `v0.3-prelim/data/results/t32_fermi_axis_correction.json`;
+`v0.3-prelim/data/results/t32_fermi_channel_exposure_audit.json`;
+`docs/INTEGRITY_FINDINGS_2026-11-04.md` F50 and F51.

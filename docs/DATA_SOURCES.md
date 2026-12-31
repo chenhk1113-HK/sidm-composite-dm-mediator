@@ -975,6 +975,56 @@ no-go theorems already exclude.
 
 ---
 
+### 7.11 How much the "5 of 8 pass" headline is inflated by repeated measurements (2026-12-31, finding F52)
+
+**Owner decision 2026-12-31: "look into it".** This is an audit only. The canonical fit is **not**
+re-run and **not** changed — `T205_full_likelihood_published.channel_independence_summary()` records
+`refit_status: "NOT refitted - merging the bins would change the canonical fit (owner declined)"`,
+and that decision stands.
+
+**What the code already declares (decision D6, 2026-11-07).** `INDEPENDENT_SOURCE_OF_SLOT` maps each of
+the 8 velocity slots to its source. Measured by calling the repo's own function:
+
+| | count |
+|---|---:|
+| velocity slots | 8 |
+| distinct sources | 4 |
+| independent **external** sources | 3 |
+| internal (non-measurement) slots | 1 |
+
+**The 8 slots, grouped by source, with their verdicts at the canonical v19.2-E A.2 fit:**
+
+| source | slots | verdicts | kind |
+|---|---|---|---|
+| Horigome+ 2025 (arXiv:2503.13650, one combined dSph+UFD analysis, Table II) | UFD v=3, v=5, v=7, v=10, dSph v=15 | 4 PASS / 1 MARGINAL | external measurement |
+| INTERNAL model output (F21) | Cloud-9 v=28 | 1 PASS | **not a measurement** |
+| Lelli+ 2016 (SPARC) | SPARC v=100 | 1 FAIL | external measurement |
+| Randall+ 2008 (Bullet Cluster) | Cluster v=500 | 1 MARGINAL | external measurement |
+
+**The inflation.** The headline reads "8 constrained channel slots … 5 PASS / 2 MARGINAL / 1 FAIL".
+Counted by independent source instead of by slot, it is:
+
+- **1 of 3 independent published measurements passes** (Horigome+ 2025), 1 is marginal (Randall+ 2008),
+  1 fails (Lelli+ 2016 SPARC);
+- the one remaining PASS is the Cloud-9 slot, which is **this project's own model output** (finding F21),
+  not published data.
+
+Four of the five PASS slots are therefore four velocity bins of a single analysis, and the fifth is an
+internal anchor. The five Horigome bins share their systematics — the code comment says so explicitly:
+"the five bins share their systematics and are ONE independent source here".
+
+**What this does NOT say.** It does not say the model fails; the Horigome source does pass, and passing
+at four of its five velocity bins is a real result. It does not change any fitted parameter, any
+channel verdict, or the canonical count string. It says the *number of independent confirmations* is
+smaller than the slot count suggests.
+
+**Where the grouped reading is already available.** `T205_full_likelihood_published.channel_independence_summary()`
+returns `n_slots`, `n_distinct_sources`, `n_external_independent_sources`, `n_internal_slots`,
+`slots_by_source`, `correlated_groups` and a `reading` string. Nothing new was computed; this section
+records the reading the code has produced since D6, next to the headline it qualifies.
+
+---
+
 ## Citation hygiene notes
 
 When extending this work, please verify any citation against the original
