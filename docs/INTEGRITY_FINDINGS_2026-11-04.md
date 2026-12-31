@@ -2539,3 +2539,81 @@ slot count suggests.
 bridge was moved out of the §6 canonical-values table in `docs/DARK_SECTOR_LAGRANGIAN.md` into a new
 **Appendix A**, so it is no longer read as a canonical parameter. The mapping, its constant and its code
 path are unchanged; only its position changed. See F51 for why it is not a physical relation.
+
+---
+
+## F53 — the "four LSB timescale conventions" are three constants and one misattributed formula (FOUND 2026-12-31, MEASURED, DISCLOSED)
+
+**Owner decision 2026-12-31: "file".** Analysis only. No likelihood, no fitted parameter, no channel
+verdict and no count string changes. The canonical 8-channel fit does not import the affected module
+(verified: `T205_full_likelihood_published.py` contains 0 occurrences of `gravothermal` and 0 of
+`channels_extended`), so nothing in the standing numbers moves.
+
+**What was claimed.** `docs/DATA_SOURCES.md` section 7.5 and the `channels_lsb_core.py` docstring state
+that four published timescale conventions give 0.3, 7, 270-900 and 2,300-13,800 Gyr for the same five
+Kitazawa halos at sigma/m = 1 cm^2/g, "which is why no LSB core-formation timescale can pin sigma/m at
+these densities".
+
+**What was measured.** Evaluating all four on the same five halos and testing each pairwise ratio for
+constancy across halos:
+
+| comparison | ratio | spread across the 5 halos | verdict |
+|---|---|---|---|
+| Yang+ 2024 eq. 2.2 / ours (30 t_r) | 8.4609 | 0.00% | CONSTANT |
+| Balberg+ 2002 own t_coll (290 t_r) / ours | 9.6667 | exact | CONSTANT |
+| printed x 1e3 / ours | 0.9661 | 6.20% | near-constant |
+| repo "12.7" form / ours | 0.0156 | 116.67% | VARIES |
+
+Three of the four share ONE halo scaling and differ only by a constant prefactor. The 1e3 factor on the
+printed column is the units slip already diagnosed on 2026-11-13. The residual factor ~10 is not a
+disagreement at all: **30 t_r is when the core FORMS and 290 t_r is when the core COLLAPSES** — two
+different physical events. Balberg+ 2002's abstract states t_coll ~= 290 t_r; the Kitazawa criterion is
+30 t_r,0. Both are correct about different things.
+
+**The fourth is not a published convention.** The repo's `12.7` form returns **6.9943 Gyr for all five
+halos** despite their scale radii spanning 3.9-13.0 kpc, because it contains no r_s dependence at all:
+`t_core = 12.7/sigma x (rho_s/1e7)^-1 x t_dyn` with `t_dyn = 1/sqrt(4 pi G rho_s)`. Measured directly,
+`nu_s x t_dyn = r_s` to a constant 1.02266 on all five halos, i.e. r_s cancels identically. The other three
+conventions all carry r_s.
+
+**The constant is misattributed.** Extracting the text operators from the local primary PDF
+(`docs/papers/verified/0110561_balberg_2002.pdf`, 56,155 chars recovered): the token `12.7` occurs
+**0 times**; `290` occurs **11 times**. Balberg+ 2002 eq. (3) is `t_r = 1/(a rho v sigma)` and the paper's
+collapse statement is t_coll ~= 290 t_r. The repo labels the 12.7 prefactor "Balberg+ 2002" in three
+places (`gravothermal.py`, `channels_lsb_core.py`, and the Sanchez-Salcedo 2005 KB cross-reference).
+
+**Verified before believing it.** An independent implementation of Balberg eq. (3) reproduces the paper's
+own printed reference value (1.40e9 yr at rho_c = 1e-24 g/cm^3, v_c = 1e7 cm/s, sigma = 1 cm^2/g) to
+**0.30%**, and 290 t_r at that reference gives **29.5 Hubble times**, matching the paper's "longer than
+the Hubble time" / "exceeds ten". The repo's own `sigma_min_for_core_formation()` agrees with an
+independent `t_core_form_gyr(1.0)/11.0` to **0.00%** on all five halos. Units traced end to end
+(rho [Msun/kpc^3] -> g/cm^3, sigma [cm^2/g] -> 1/cm, nu [km/s] -> cm/s, product -> 1/s).
+
+**What it now shows.** With the conventions reconciled, forming these LSB cores within the adopted 11 Gyr
+lookback requires sigma/m of **24.5-81.7 cm^2/g** (formation criterion), 207-691 (Yang) or 237-790
+(collapse). The project's canonical sigma/m_0 MAP is 0.055 cm^2/g, about **446x below** the lowest
+requirement. Meanwhile the live LSB channel (`loglike_lsb_ngc5963_core`, carried by
+`t13_v2_12channel_2025_2026.py`) says sigma/m must be **below** 0.2 cm^2/g. Those two statements
+contradict each other by roughly a factor of 100, so at least one input is wrong.
+
+**The most likely culprit is visible in the data: all five halos carry the IDENTICAL scale density
+rho_s = 1.8e6 Msun/kpc^3.** They are not five independent measurements — they are one density with five
+scale radii. That is not enough to establish a lower bound, which is why the repo's existing stance in
+`docs/DATA_SOURCES.md` section 7.5 ("LSB data support an UPPER bound; they do not yet support a lower
+bound") is CORRECT and now has a measured reason rather than an appeal to convention scatter.
+
+**Not repaired, by design.** The 12.7 constant is left in place: it is not in the canonical likelihood, it
+is not in the live LSB channel (which uses Sanchez-Salcedo's own `t_rc = 0.8 Gyr / (sigma/1 cm^2/g)` form),
+and replacing it would change diagnostic outputs without changing any standing number. The misattribution
+is recorded rather than silently corrected so the provenance question stays visible.
+
+**What this closes.** It removes the need for the expensive deferred N-body item: the collapse TIME is not
+what is in dispute — the halo PARAMETERS are. A longer simulation would measure a quantity whose inputs are
+the weak link. The measurement that would settle it is independent rho_s determinations for these five
+galaxies, which is an observational task, not a computational one.
+
+**Reproduce.** `v0.3-prelim/code/channels_lsb_core.py` (`KITAZAWA_LSB_TABLE`, `t_r0_gyr`, `t_core_form_gyr`,
+`kitazawa_balberg_t_core_gyr`, `kitazawa_unit_adjudication`);
+`v0.3-prelim/code/gravothermal_yang2024.py` (`collapse_time_SI_gyr`);
+`v0.3-prelim/code/gravothermal.py` (`gravothermal_r_core`);
+`docs/papers/verified/0110561_balberg_2002.pdf`. Full reading: `docs/DATA_SOURCES.md` section 7.12.
