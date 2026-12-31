@@ -1096,6 +1096,42 @@ galaxies, which is an observational task, not a computational one.
 (`collapse_time_SI_gyr`); `v0.3-prelim/code/gravothermal.py` (`gravothermal_r_core`);
 `docs/papers/verified/0110561_balberg_2002.pdf`. Finding: `docs/INTEGRITY_FINDINGS_2026-11-04.md` F53.
 
+**Addendum 2026-12-31 — the σ/m requirement extended to all three scenarios.** The 1e3 audit above already
+covered all 30 printed entries across the paper's three proto-cluster scenarios, but the σ/m **requirement**
+did not: `sigma_min_for_core_formation` was reachable only through `kitazawa_lsb_rows`, which iterates
+`KITAZAWA_LSB_TABLE` (z=2.45) alone. F53's headline of 24.5-81.7 cm²/g was therefore a single-scenario
+number. Two new functions, `sigma_required_all_scenarios()` and `sigma_required_summary()`, evaluate the
+requirement at each scenario's own adopted age:
+
+| scenario | ρ_s (M☉/kpc³) | age | σ/m required (cm²/g) | lowest ÷ project value |
+|---|---|---|---|---|
+| z=2.45 (A=100) | 1.8e6 | 11 Gyr | 24.5 – 81.7 | 446× |
+| z=7.66 (A=10) | 1.3e6 | 13 Gyr | 29.3 – 97.6 | 533× |
+| z=7.88 (A=5) | 3.6e6 | 13 Gyr | **10.3** – 32.9 | 186× |
+
+**The direction holds in all 15 entries; the magnitude does not.** Every one of the 15 scenario×halo entries
+requires σ/m above the live LSB ceiling of 0.2 cm²/g, so the factor-~100 contradiction is not a
+single-scenario artifact. But the overall minimum is **10.3 cm²/g, not 24.5** — it sits in the z=7.88
+scenario, where the assumed density is highest. F53's 446× figure should be read as the z=2.45 value; the
+correct overall statement is 186× at the most favourable density the paper considers. The conclusion is
+unchanged in direction and weaker in magnitude than the single-scenario number implied.
+
+**Monotonicity, as a check rather than a claim.** σ_req falls as ρ_s rises at fixed age, because
+t_r,0 = 1/(a ρ ν σ) with ν = √(4πGρ r_s²). The measured ordering z=7.88 < z=2.45 and z=7.88 < z=7.66
+matches that, and is pinned by a test.
+
+**ρ_s is shared within each scenario, not just the first.** The paper states the density "is taken to be
+the same for all five galaxies", and the repo's three scenario blocks confirm it: one distinct ρ_s value
+per scenario (1.8e6 / 1.3e6 / 3.6e6), five scale radii each. So F53's structural point generalises — each
+scenario contributes ONE density and five radii, and the paper's "consistency across all three
+proto-clusters" rests on three densities, not fifteen independent measurements.
+
+**Locked by 5 new tests** in `v0.3-prelim/tests/test_lsb_core_channel.py::TestSigmaRequirementAllScenarios`
+(32 → 37 in that file). The lock was falsified before trusting it: forcing the requirement down to
+0.05 cm²/g makes 15 of 15 entries fall below the live limit, so the guard fires as intended. Diagnostic
+only — the summary carries an explicit "NOT wired into any likelihood" note and no likelihood reads these
+functions.
+
 ---
 
 ## Citation hygiene notes

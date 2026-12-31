@@ -384,6 +384,70 @@ KITAZAWA_SCENARIOS = (
 # ~8 t_core, and collapse sets in at ~450 t_r,0 = 15 t_core.
 KITAZAWA_COLLAPSE_IN_T_CORE = 450.0 / KITAZAWA_CORE_RELAXATIONS   # = 15.0
 
+# The live LSB channel's ceiling (Sanchez-Salcedo+ 2005, NGC 5963, 95% CL).
+# Used only to test the DIRECTION of the per-scenario requirement below; it is
+# not an input to any likelihood here.
+NGC5963_LIVE_LIMIT_CM2G = 0.2
+
+
+def sigma_required_all_scenarios() -> list[dict]:
+    """Minimum sigma/m for core formation in every scenario x halo.
+
+    F53 reported the requirement from the z=2.45 scenario only, because
+    `sigma_min_for_core_formation` was reached only through `kitazawa_lsb_rows`,
+    which iterates `KITAZAWA_LSB_TABLE` (z=2.45).  The paper sets initial
+    conditions from THREE proto-clusters, each with its own rho_s and its own
+    age, and its headline rests on the consistency across all three.  This
+    evaluates the requirement at each scenario's own age so the conclusion can
+    be tested against the density assumption rather than resting on one of them.
+
+    Diagnostic only: nothing here enters a likelihood.
+    """
+    out = []
+    for sc in KITAZAWA_SCENARIOS:
+        age = sc["age_gyr"]
+        for (name, r_s, rho_s, _t1, _t01) in sc["rows"]:
+            out.append({
+                "scenario": sc["label"],
+                "A": sc["A"],
+                "age_gyr": age,
+                "name": name,
+                "r_s_kpc": r_s,
+                "rho_s_msun_kpc3": rho_s,
+                "t_core_gyr_at_sigma_1": t_core_form_gyr(1.0, rho_s, r_s),
+                "sigma_required_cm2_g": sigma_min_for_core_formation(
+                    rho_s, r_s, age),
+                "exceeds_live_limit": bool(
+                    sigma_min_for_core_formation(rho_s, r_s, age)
+                    > NGC5963_LIVE_LIMIT_CM2G),
+            })
+    return out
+
+
+def sigma_required_summary() -> dict:
+    """Per-scenario and overall spread of the core-formation requirement."""
+    rows = sigma_required_all_scenarios()
+    by_scenario = {}
+    for r in rows:
+        by_scenario.setdefault(r["scenario"], []).append(
+            r["sigma_required_cm2_g"])
+    overall = [r["sigma_required_cm2_g"] for r in rows]
+    return {
+        "n_entries": len(rows),
+        "n_scenarios": len(by_scenario),
+        "overall_min_cm2_g": min(overall),
+        "overall_max_cm2_g": max(overall),
+        "per_scenario": {
+            k: {"min_cm2_g": min(v), "max_cm2_g": max(v), "n": len(v)}
+            for k, v in by_scenario.items()
+        },
+        "n_exceeding_live_limit": sum(1 for r in rows if r["exceeds_live_limit"]),
+        "live_limit_cm2_g": NGC5963_LIVE_LIMIT_CM2G,
+        "note": ("diagnostic only — the requirement is the minimum sigma/m that "
+                 "forms a core within each scenario's own adopted age; it is "
+                 "NOT wired into any likelihood"),
+    }
+
 
 def reproduce_all_kitazawa_tables() -> list[dict]:
     """Audit all six printed tables (3 scenarios x 2 cross sections x 5 LSBs).

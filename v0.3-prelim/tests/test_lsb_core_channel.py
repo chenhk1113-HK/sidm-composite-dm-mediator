@@ -242,6 +242,78 @@ class TestKitazawaAllScenarios:
 
 
 # ---------------------------------------------------------------------------
+# 6. Core-formation REQUIREMENT across all three scenarios (F53 extension,
+#    added 2026-12-31).  The 1e3 audit above already covered all 30 printed
+#    entries; the sigma/m REQUIREMENT did not — it was reachable only through
+#    kitazawa_lsb_rows, which iterates the z=2.45 table alone.  These tests
+#    lock the requirement so a future session cannot quietly narrow it back to
+#    one scenario, and so a "fix" that made the requirement disappear would
+#    fail loudly rather than silently change the conclusion.
+# ---------------------------------------------------------------------------
+class TestSigmaRequirementAllScenarios:
+    def test_covers_every_scenario_and_halo(self):
+        rows = lsb.sigma_required_all_scenarios()
+        assert len(rows) == 15, len(rows)
+        scenarios = {r["scenario"] for r in rows}
+        assert scenarios == {"z=2.45 (A=100)", "z=7.66 (A=10)", "z=7.88 (A=5)"}
+        for sc in lsb.KITAZAWA_SCENARIOS:
+            got = [r for r in rows if r["scenario"] == sc["label"]]
+            assert len(got) == 5, (sc["label"], len(got))
+            # each scenario must be evaluated at ITS OWN adopted age
+            assert all(r["age_gyr"] == sc["age_gyr"] for r in got), sc["label"]
+
+    def test_requirement_exceeds_the_live_limit_in_every_entry(self):
+        """The negative/structural result, locked.
+
+        F53 reported a factor ~100 contradiction between the requirement and
+        the live LSB ceiling, measured on z=2.45 only.  If this test fails,
+        either the catalogue changed or someone "fixed" the requirement down —
+        both need re-adjudication, not a silent pass.
+        """
+        rows = lsb.sigma_required_all_scenarios()
+        assert all(r["exceeds_live_limit"] for r in rows), [
+            (r["scenario"], r["name"], r["sigma_required_cm2_g"])
+            for r in rows if not r["exceeds_live_limit"]
+        ]
+        s = lsb.sigma_required_summary()
+        assert s["n_exceeding_live_limit"] == s["n_entries"] == 15
+        assert s["live_limit_cm2_g"] == 0.2
+
+    def test_requirement_is_not_a_single_scenario_artifact(self):
+        """The lowest requirement overall must not be the z=2.45 one.
+
+        F53's headline (24.5 cm^2/g, 446x the project value) came from z=2.45.
+        The overall minimum sits in a different scenario, so the headline
+        number was scenario-specific even though the DIRECTION is not.
+        """
+        s = lsb.sigma_required_summary()
+        assert s["overall_min_cm2_g"] < s["per_scenario"]["z=2.45 (A=100)"]["min_cm2_g"]
+        assert s["overall_min_cm2_g"] == pytest.approx(10.3, abs=0.15)
+        assert s["overall_max_cm2_g"] == pytest.approx(97.6, abs=0.15)
+        # every scenario's own floor is still far above the live ceiling
+        for label, v in s["per_scenario"].items():
+            assert v["min_cm2_g"] > 10.0 * s["live_limit_cm2_g"], (label, v)
+
+    def test_higher_density_scenario_needs_less_cross_section(self):
+        """Monotonicity in rho_s at fixed age: t_r,0 = 1/(a rho nu sigma) and
+        nu = sqrt(4 pi G rho r_s^2), so sigma_req falls as rho rises.
+
+        z=7.88 (rho_s 3.6e6) must sit below z=2.45 (1.8e6) and z=7.66 (1.3e6).
+        """
+        s = lsb.sigma_required_summary()
+        assert (s["per_scenario"]["z=7.88 (A=5)"]["min_cm2_g"]
+                < s["per_scenario"]["z=2.45 (A=100)"]["min_cm2_g"])
+        assert (s["per_scenario"]["z=7.88 (A=5)"]["min_cm2_g"]
+                < s["per_scenario"]["z=7.66 (A=10)"]["min_cm2_g"])
+
+    def test_summary_is_marked_diagnostic_only(self):
+        """The requirement must not be mistaken for a fitted or wired quantity."""
+        s = lsb.sigma_required_summary()
+        assert "diagnostic only" in s["note"]
+        assert "NOT wired into any likelihood" in s["note"]
+
+
+# ---------------------------------------------------------------------------
 # 5. Production adoption (Channel 14 in the T13_v2 ladder, adopted 2026-11-13)
 # ---------------------------------------------------------------------------
 class TestProductionAdoption:
