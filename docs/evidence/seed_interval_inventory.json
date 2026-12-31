@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/seed_interval_audit.py",
-  "generated_at": "2026-12-31T03:58:03+00:00",
+  "generated_at": "2026-12-31T04:03:53+00:00",
   "conduct_date": "2026-11-11",
   "counts": {
     "total": 521,
@@ -14,8 +14,8 @@
     "corrupt": 1,
     "corrupt_allowlisted": 1,
     "date_from_artifact": 91,
-    "date_from_git": 426,
-    "date_from_mtime": 4
+    "date_from_git": 427,
+    "date_from_mtime": 3
   },
   "forward_rule_violations": [],
   "corrupt_artifacts": [
@@ -820,7 +820,7 @@
       "seed": true,
       "interval": true,
       "run_date": "2026-12-31",
-      "date_basis": "filesystem mtime (weak evidence)"
+      "date_basis": "git commit date"
     },
     {
       "file": "t32_wayfinding_stream_member_fit.json",
