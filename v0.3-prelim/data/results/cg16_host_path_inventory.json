@@ -1893,6 +1893,10 @@
         "host_path_lines": 3
       },
       {
+        "path": "docs/evidence/gate_run_dipaolo_source_20261231.txt",
+        "host_path_lines": 3
+      },
+      {
         "path": "docs/evidence/gate_run_euclid_lens_census_20261128.txt",
         "host_path_lines": 3
       },
@@ -2639,7 +2643,7 @@
     "pinned_source": 3,
     "pinned_exception": 3,
     "historical_frozen_code": 245,
-    "docs_prose": 185,
+    "docs_prose": 186,
     "data_artifact": 88,
     "other": 0
   },
