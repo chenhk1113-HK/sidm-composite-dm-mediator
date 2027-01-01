@@ -99,6 +99,7 @@
       "scripts/recheck_cloud9_highsigma_20261103.py",
       "scripts/regenerate_t88ce_chain.py",
       "scripts/resolve_references.py",
+      "scripts/review_prompt_f54_round.txt",
       "scripts/review_prompt_loop1_vmax_stale.json",
       "scripts/review_prompt_loop1_vmax_stale.txt",
       "scripts/review_prompt_loop2_tcore_two_values.json",
@@ -2638,7 +2639,7 @@
     "other": []
   },
   "counts": {
-    "live_clean": 474,
+    "live_clean": 475,
     "live_prose_only": 5,
     "pinned_source": 3,
     "pinned_exception": 3,

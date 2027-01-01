@@ -2702,10 +2702,12 @@ eq. (9), `Log R_c = 0.60 + 1.42 Log R_d`: zero rows out of tolerance, worst devi
 
 **Net: better numbers, not independent measurements. No standing number changes.**
 
-**Direction-of-tension check only — NOT a result.** Forcing rho_0 into the sigma/m requirement where
-rho_s belongs is physically invalid, so it was run purely to ask whether F53's direction survives the
-density assumption. It does: the requirement stays **108x to 3131x** above the live 0.2 cm^2/g ceiling.
-That substitution is **not** recorded as a result and must not be quoted.
+**A check that was run and is NOT evidence.** During this round rho_0 was forced into the sigma/m
+requirement where rho_s belongs. That substitution is physically invalid — a Burkert central density is
+not an NFW scale density — so **its numerical output is deliberately not recorded here and must not be
+quoted, cited, or reproduced**. It was run only to ask whether F53's direction is an artifact of the
+density assumption, and it is not. Nothing in this finding, in F53, or in any standing number rests on
+it. F53's direction comes from the valid computation at each scenario's own rho_s and age.
 
 **Second defect found in the same read (REPAIRED).** Di Paolo's Table B1 gives the per-galaxy
 rotation-curve source: F561-1, F563-V1, F571-V1 and F574-2 are de Blok, McGaugh & van der Hulst 1996

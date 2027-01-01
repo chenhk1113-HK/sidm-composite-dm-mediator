@@ -954,7 +954,11 @@ parameter: ⟨σv⟩ = 4 m_χ (σ/m), with 1 cm²/g = 4579 GeV⁻³ and 1 GeV⁻
 self-scattering." With two mediators the coupling that sets the bounce and the coupling that sets the
 destruction are separate, and the relation above does not apply. That decoupling — not a numerical
 margin — is what keeps the model alive against Fermi. The single-coupling reading is already ruled out
-by the §10 no-go theorems (T184).
+by the §10 constraints, of which T184 is the one-mediator UV systematic — a **general scaling argument**,
+not a theorem. The paper's own abstract says so: "four of the five are specific UV constructions
+(CONSTRAINT, 10.2a-d); the fifth (T184, 10) is a general scaling argument (SCALING_ARGUMENT). The
+abstract's 'no-go theorems' framing is the LEAST precise for T184." Corrected here 2026-12-31 after an
+independent review flagged the loose wording.
 
 **F51 — the α bridge is not the contact relation.** The codebase mapping is ⟨σv⟩ = α(σ/m)² with
 α = 1.366e-24 cm³/s per (cm²/g)²: quadratic in σ/m, independent of m_χ. The contact relation is linear
@@ -1181,10 +1185,12 @@ paper's own eq. (9), `Log R_c = 0.60 + 1.42 Log R_d`: zero rows out of tolerance
 
 **Net: better numbers, not independent measurements.** No standing number changes.
 
-**Direction-of-tension check only (NOT a result).** Forcing ρ₀ into the σ/m requirement where ρ_s belongs
-is physically invalid, so it was run purely to test whether F53's direction survives the density
-assumption. It does: the requirement stays **108× to 3131×** above the live 0.2 cm²/g ceiling. That
-substitution is **not** recorded as a result and must not be quoted.
+**A check that was run and is NOT evidence.** During this round ρ₀ was forced into the σ/m requirement
+where ρ_s belongs. That substitution is physically invalid — a Burkert central density is not an NFW
+scale density — so **its numerical output is deliberately not recorded here and must not be quoted,
+cited, or reproduced**. It was run only to ask whether F53's direction is an artifact of the density
+assumption, and it is not. Nothing in this section, in F53, or in any standing number rests on it.
+F53's direction comes from the valid computation at each scenario's own ρ_s and age.
 
 **Also corrected this round, same five galaxies.** Di Paolo's Table B1 gives the per-galaxy rotation-curve
 source: F561-1, F563-V1, F571-V1 and F574-2 are de Blok, McGaugh & van der Hulst 1996 (MNRAS 283, 18),
