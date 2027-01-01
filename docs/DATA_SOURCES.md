@@ -1201,6 +1201,97 @@ all five to de Blok 1996.
 `docs/papers/download_papers.sh`; `v0.3-prelim/code/channels_lsb_core.py`
 (`KITAZAWA_LSB_TABLE`, `KITAZAWA_SCENARIOS`). Finding: `docs/INTEGRITY_FINDINGS_2026-11-04.md` F54.
 
+### 7.14 Totani 2025 — the 20 GeV Milky Way HALO excess, and why it is a watch item (2026-12-31)
+
+**What was asked.** The owner surfaced a JCAP paper reporting a 20 GeV halo-like excess in the
+Galactic diffuse emission and asked whether it is useful. It is — as a tension check, not as a channel.
+
+**Fetched and read end-to-end.** Totani 2025, JCAP **2025**(11), 080, DOI
+`10.1088/1475-7516/2025/11/080` (venue confirmed against the Crossref API, not memory). arXiv:2507.07209v3,
+32 pages, 6,970,948 bytes, sha256
+`c55be871faa35db87c12c27364fd14dc689a4666627910609bdd5496259ef575`. KB entry:
+`docs/papers/to_verify/2507.07209_totani_2025_20gev_halo_excess.md`. A fetch line was added to
+`docs/papers/download_papers.sh`.
+
+**THE TITLE TRAP.** The "20 GeV" is a **photon energy**, not a particle mass. The fitted dark-matter
+mass is 0.5-0.8 TeV (bb) or 40-80 GeV (tau). This repo already has an unrelated "20 GeV": the heavy
+scalar mediator `m_Phi_h` in `T185_two_mediator.py` and `T189_beam_dump.py`. They must not be connected.
+
+**The claim.** 15 years of Fermi-LAT Pass 8 UltraClean, 13 log-spaced bins 1.51-814 GeV, region
+`|l| <= 60 deg`, `10 deg <= |b| <= 60 deg` — the MW halo, excluding the Galactic centre and disk.
+A spherically symmetric excess peaking near 20 GeV, consistent with zero below 2 GeV and above 200 GeV.
+Significance 13-19 sigma at the 21 GeV bin in the baseline; 9.1 sigma with a flat bubble template;
+6.7 / 7.4 / 5.1 sigma at 12 / 21 / 35 GeV measured against the LAT's own GIEM background model.
+Morphology prefers NFW-rho^2 (smooth annihilation) over NFW-rho^2.5 (GC-excess) or NFW-rho^1
+(subhalos/decay).
+
+| Channel | m_chi | <sigma v> |
+|---|---|---|
+| b bbar, W+W- | 0.5-0.8 TeV | (5-8) x 10^-25 cm^3/s |
+| tau+tau- | 40-80 GeV | (7-9) x 10^-26 cm^3/s |
+
+**The observation: Totani's requirement is ABOVE this repo's own live dwarf ceiling.** Measured with
+`t32_real_likelihood.loglike_fermi_real()` — the real McDaniel+ 2024 2D TS profiles, **not** the
+deprecated `FERMI_95CL_LIMITS` stub that `t32_fermi_dwarf_channel.py`'s own comment marks as retained
+only for backward compatibility:
+
+| m_chi | channel | live ceiling (ll >= 0) | Totani requires | ratio |
+|---|---|---|---|---|
+| 500 GeV | bb | 1.69e-25 | 5.0e-25 – 8.0e-25 | **3.0x – 4.7x above** |
+| 800 GeV | bb | 2.40e-25 | 5.0e-25 – 8.0e-25 | **2.1x – 3.3x above** |
+| 40 GeV | tau | 1.84e-26 | 7.0e-26 – 9.0e-26 | **3.8x – 4.9x above** |
+| 80 GeV | tau | 2.94e-26 | 7.0e-26 – 9.0e-26 | **2.4x – 3.1x above** |
+
+Log-likelihoods at Totani's own values (`measured=True`): bb 500 GeV at 5.0e-25 -> -18.07, at 8.0e-25
+-> -33.78; bb 800 GeV -> -7.63 / -17.25; tau 40 GeV -> -27.08 / -36.81; tau 80 GeV -> -8.74 / -13.33.
+**Every required cross section is disfavoured by 2-5x in cross section and 8-37 in log-likelihood.**
+
+This is not a contradiction the paper hides. Section 4.3.2 states the value exceeds the dwarf limits
+and is "several times larger than the 95% containment region" of McDaniel et al. 2024 (PRD 109,
+063024) — **the same paper this repo's Fermi channel is built on** — and is more than an order of
+magnitude above the canonical thermal relic. His stated escape is the MW halo density profile
+uncertainty, with the note that the GC-excess dark-matter reading sits in similar tension and is
+likewise not considered excluded.
+
+**How it sits against the standing points.** m_chi 383.4 GeV (MAP) and 461.1 GeV (median) sit **below**
+Totani's bb window, and the project's annihilation rate at MAP (4.13e-26 cm^3/s, dark-photon path,
+xi^2 weighted) is **12-19x too low** to produce the excess. This is a test the model does not match,
+not a confirmation of it.
+
+**A correction to a figure first quoted from the wrong object.** The controller's initial read of this
+paper compared Totani's requirement against `FERMI_95CL_LIMITS` and reported 9-14.5x above the ceiling
+at 500 GeV. That grid is the deprecated backward-compat stub, not the live likelihood, and the tau
+rows had been evaluated with the bb channel. Re-measured against `loglike_fermi_real` the figures are
+the 2-5x above. The stub-derived numbers should not be quoted.
+
+**rho_sun is NOT a third anchor here.** Totani's 0.42 GeV/cm^3 is **derived** from a Via Lactea II NFW
+fit (r_s = 21 kpc, rho_s = 8.1e6 Msun/kpc^3, R_sun = 8 kpc), not measured — reproduced from his own
+parameters: `rho_s / (x (1+x)^2)` at `x = 8/21` gives 0.4233 GeV/cm^3, 100.8% of the stated value.
+The registry already holds two **measured** values (0.32 +/- 0.18 direct, 0.47 +/- 0.05 averaged,
+arXiv:2305.13358). Totani's number corroborates the 0.4 assumption's plausibility but adds no
+independent measurement.
+
+**What it does not provide.** No sigma/m constraint — it constrains the annihilation plane
+(m_chi, <sigma v>), and converting would need the declared-alpha bridge, which F51 records as not the
+contact relation and wired into no standing fit. No SIDM content (`self interacting` 0,
+`self interaction` 0, `SIDM` 0 occurrences). No independent confirmation.
+
+**Why it is not a channel.** The 13-19 sigma is measured against a template model the author built
+himself, including bubble templates constructed from his own fit residuals; the systematic tests
+reduce it to 5-7 sigma against the LAT's own background model. It has not been reproduced by the
+Fermi-LAT collaboration or by an independent analysis, and the required cross section is in
+acknowledged tension with the dwarf limits this repo uses. The author states plainly that "the signal
+from the MW halo alone does not constitute the definitive proof of dark matter annihilation".
+Adding it as a likelihood term would import a contested claim into a fit whose other channels are
+published measurements.
+
+**No standing number changes.** This is a watch item: the tension is documented, nothing is fitted,
+and no channel verdict, count string or parameter moves.
+
+**Reproduce.** `docs/papers/to_verify/2507.07209_totani_2025_20gev_halo_excess.{pdf,md}`;
+`docs/papers/download_papers.sh`; `v0.3-prelim/code/t32_real_likelihood.py`
+(`loglike_fermi_real`).
+
 ---
 
 ## Citation hygiene notes

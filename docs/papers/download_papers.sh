@@ -135,6 +135,25 @@ for pair in "1805.07165v2|1805.07165_dipaolo_2019_urc_lsbg_iv.pdf"; do
   fi
 done
 
+# --- 2026-12-31: Totani 2025, the 20 GeV Milky Way HALO excess (WATCH ITEM, not a channel) ---
+# Totani, JCAP 2025(11) 080, DOI 10.1088/1475-7516/2025/11/080, arXiv:2507.07209v3.
+# NOTE: the "20 GeV" in the title is a PHOTON energy, not a particle mass; the fitted
+# m_chi is 0.5-0.8 TeV (bb) or 40-80 GeV (tau). Unrelated to this repo's own
+# "20 GeV" heavy scalar Phi_h in T185_two_mediator.py / T189_beam_dump.py.
+# Single-author analysis, not reproduced by the Fermi-LAT collaboration; its required
+# <sigma v> is 2-5x ABOVE this repo's live McDaniel-derived dwarf ceiling.
+# Downloaded as v3 (32 pp, 6,970,948 bytes,
+# sha256 c55be871faa35db87c12c27364fd14dc689a4666627910609bdd5496259ef575).
+for pair in "2507.07209v3|2507.07209_totani_2025_20gev_halo_excess.pdf"; do
+  url_id="${pair%%|*}"; out="${pair##*|}"
+  if [ -f "$out" ]; then
+    echo "  [skip] $out already exists"
+  else
+    curl -sL "https://arxiv.org/pdf/${url_id}" -o "$out"
+    echo "  Downloaded ${url_id} -> $out ($(stat -c%s "$out" 2>/dev/null || stat -f%z "$out") bytes)"
+  fi
+done
+
 # --- 2026-11-17 (option-4 intake from kaggle.docx): local DM density reference ---
 # Cited-candidate only. Gives a citable band for the uncited rho_sun = 0.4 GeV/cm^3
 # assumption in t196_v18_lz_event_rate.py:68 and dampe_cre_forward_model.py:105.
