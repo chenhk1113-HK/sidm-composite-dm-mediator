@@ -1,0 +1,107 @@
+{
+ "artifact": "totani_ceiling_bisection_20270101",
+ "seed_note": "deterministic; no RNG (bisection on t32_real_likelihood)",
+ "method": "bisection on ll = TS/2 = 0 crossing, log10(sigma_v), 100 iterations, brackets (1e-29, 1e-22) and (1e-27, 1e-23); data = McDaniel+ 2024 real TS profiles, Jprior on, 55 dSphs (fixed 1 GeV - 10 TeV mass axis)",
+ "docs_governed": [
+  "docs/DATA_SOURCES.md section 7.14",
+  "docs/papers/to_verify/2507.07209_totani_2025_20gev_halo_excess.md"
+ ],
+ "cases": {
+  "bb_500": {
+   "m_chi_GeV": 500.0,
+   "channel": "bb",
+   "ceiling_cm3_per_s": 1.7155650654966554e-25,
+   "bracket_alt": [
+    1e-27,
+    1e-23
+   ],
+   "ceiling_alt_bracket": 1.7155650654966554e-25,
+   "bracket_dependence_rel": 0.0,
+   "peak_ll": 5.241794411205122,
+   "peak_sigma_v": 5.561135055345541e-26,
+   "grid_n": 1500,
+   "grid_max_ll_ge0": 1.7014553120374643e-25,
+   "grid_bias_pct": -0.8224551631975761,
+   "totani_lo": 5e-25,
+   "totani_hi": 8e-25,
+   "ratio_lo": 2.9144916159460856,
+   "ratio_hi": 4.6631865855137375,
+   "ll_at_lo": -18.068614223640914,
+   "ll_at_hi": -33.78147755852724,
+   "superseded_grid80": 1.69e-25,
+   "grid80_bias_pct": -1.4901833810222922
+  },
+  "bb_800": {
+   "m_chi_GeV": 800.0,
+   "channel": "bb",
+   "ceiling_cm3_per_s": 2.5371267828442457e-25,
+   "bracket_alt": [
+    1e-27,
+    1e-23
+   ],
+   "ceiling_alt_bracket": 2.5371267828442457e-25,
+   "bracket_dependence_rel": 0.0,
+   "peak_ll": 3.944482318771957,
+   "peak_sigma_v": 8.925524693164146e-26,
+   "grid_n": 1500,
+   "grid_max_ll_ge0": 2.53280877180723e-25,
+   "grid_bias_pct": -0.17019295473184431,
+   "totani_lo": 5e-25,
+   "totani_hi": 8e-25,
+   "ratio_lo": 1.9707332064796346,
+   "ratio_hi": 3.1531731303674153,
+   "ll_at_lo": -7.630639335139426,
+   "ll_at_hi": -17.250541317014914,
+   "superseded_grid80": 2.4e-25,
+   "grid80_bias_pct": -5.4048060889775345
+  },
+  "tau_40": {
+   "m_chi_GeV": 40.0,
+   "channel": "tau",
+   "ceiling_cm3_per_s": 1.9051867953435905e-26,
+   "bracket_alt": [
+    1e-27,
+    1e-23
+   ],
+   "ceiling_alt_bracket": 1.9051867953435905e-26,
+   "bracket_dependence_rel": 0.0,
+   "peak_ll": 5.756019845847305,
+   "peak_sigma_v": 5.3352089663891874e-27,
+   "grid_n": 1500,
+   "grid_max_ll_ge0": 1.897516045370036e-26,
+   "grid_bias_pct": -0.4026245611350227,
+   "totani_lo": 7e-26,
+   "totani_hi": 9e-26,
+   "ratio_lo": 3.674180409557996,
+   "ratio_hi": 4.723946240860281,
+   "ll_at_lo": -27.081299582913555,
+   "ll_at_hi": -36.808382054840365,
+   "superseded_grid80": 1.84e-26,
+   "grid80_bias_pct": -3.4215435201898132
+  },
+  "tau_80": {
+   "m_chi_GeV": 80.0,
+   "channel": "tau",
+   "ceiling_cm3_per_s": 3.166213263475356e-26,
+   "bracket_alt": [
+    1e-27,
+    1e-23
+   ],
+   "ceiling_alt_bracket": 3.166213263475356e-26,
+   "bracket_dependence_rel": 0.0,
+   "peak_ll": 3.8194325177678614,
+   "peak_sigma_v": 6.759064503701017e-27,
+   "grid_n": 1500,
+   "grid_max_ll_ge0": 3.1453219814711756e-26,
+   "grid_bias_pct": -0.6598191677477003,
+   "totani_lo": 7e-26,
+   "totani_hi": 9e-26,
+   "ratio_lo": 2.210842864171611,
+   "ratio_hi": 2.8425122539349283,
+   "ll_at_lo": -8.739590249149517,
+   "ll_at_hi": -13.330658699508806,
+   "superseded_grid80": 2.94e-26,
+   "grid80_bias_pct": -7.1445997047923235
+  }
+ }
+}
